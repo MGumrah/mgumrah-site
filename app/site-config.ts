@@ -15,6 +15,17 @@ export function hasOwnShell(pathname: string | null) {
   return OWN_SHELL_ROUTES.some((route) => pathname === route || pathname?.startsWith(`${route}/`));
 }
 
+/**
+ * Routes where only the top bar (name + "Apps / Websites / GitHub" nav) steps
+ * aside; the footer stays. /ilan/note is Nissan Note's sale listing for a
+ * different seller, so the site owner's name above it would be misleading.
+ */
+const HEADERLESS_ROUTES = ["/ilan/note"];
+
+export function hidesHeader(pathname: string | null) {
+  return HEADERLESS_ROUTES.some((route) => pathname === route || pathname?.startsWith(`${route}/`));
+}
+
 export const links = {
   github: "https://github.com/MGumrah",
   youtube: "https://www.youtube.com/@MGumrah",

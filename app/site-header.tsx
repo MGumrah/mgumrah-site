@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import BrandLink from "./brand-link";
 import MainNav from "./main-nav";
-import { hasOwnShell } from "./site-config";
+import { hasOwnShell, hidesHeader } from "./site-config";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -17,7 +17,7 @@ export default function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (hasOwnShell(pathname)) return null;
+  if (hasOwnShell(pathname) || hidesHeader(pathname)) return null;
 
   return (
     <header className={`site-header${scrolled ? " scrolled" : ""}`}>
