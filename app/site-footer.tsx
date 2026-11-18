@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { hasOwnShell, links } from "./site-config";
+import { hasOwnShell, isBareRoute, links } from "./site-config";
 import { localeFromPath } from "./locale";
 
 const copy = {
@@ -19,7 +19,7 @@ export default function SiteFooter() {
   const pathname = usePathname();
   const t = copy[localeFromPath(pathname)];
 
-  if (hasOwnShell(pathname)) return null;
+  if (hasOwnShell(pathname) || isBareRoute(pathname)) return null;
 
   return (
     <footer className="site-footer">

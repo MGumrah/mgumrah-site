@@ -16,14 +16,16 @@ export function hasOwnShell(pathname: string | null) {
 }
 
 /**
- * Routes where only the top bar (name + "Apps / Websites / GitHub" nav) steps
- * aside; the footer stays. /ilan/note is Nissan Note's sale listing for a
- * different seller, so the site owner's name above it would be misleading.
+ * Routes that carry no trace of the personal site: no header (name + nav), no
+ * footer, and no "| Mehmet Gümrah" in the tab title or share preview (see
+ * `ilanMetadata`). /ilan/note is Nissan Note's sale listing for a different
+ * seller, so the site owner's name on it would be misleading — only the
+ * listing should show.
  */
-const HEADERLESS_ROUTES = ["/ilan/note"];
+const BARE_ROUTES = ["/ilan/note"];
 
-export function hidesHeader(pathname: string | null) {
-  return HEADERLESS_ROUTES.some((route) => pathname === route || pathname?.startsWith(`${route}/`));
+export function isBareRoute(pathname: string | null) {
+  return BARE_ROUTES.some((route) => pathname === route || pathname?.startsWith(`${route}/`));
 }
 
 export const links = {

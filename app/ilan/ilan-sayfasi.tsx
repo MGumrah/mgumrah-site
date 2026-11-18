@@ -1,6 +1,7 @@
 import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { isBareRoute } from "../site-config";
 import { SITE_NAME, SITE_URL } from "../site-metadata";
 import Galeri from "./galeri";
 import HasarSemasi from "./hasar-semasi";
@@ -42,8 +43,12 @@ export function ilanMetadata(ilan: Ilan): Metadata {
     ? { url: `${SITE_URL}/images/${ilan.slug}/og.jpg`, width: 1200, height: 630, alt: baslik }
     : null;
 
+  // Kişisel izi olmayan ilanlarda sekme başlığı "… | Mehmet Gümrah" eki almaz
+  // ve paylaşım önizlemesi site adıyla imzalanmaz (bkz. site-config BARE_ROUTES).
+  const adsiz = isBareRoute(`/ilan/${ilan.slug}/`);
+
   return {
-    title: baslik,
+    title: adsiz ? { absolute: baslik } : baslik,
     description: aciklama,
     // Tek tek gönderilen bir satış bağlantısı, sitenin bir sayfası değil: /brief
     // gibi dizin dışında ve site haritasında yok. Araç satılınca sayfa kalkar;
@@ -56,7 +61,7 @@ export function ilanMetadata(ilan: Ilan): Metadata {
       title: baslik,
       description: aciklama,
       url: adres,
-      siteName: SITE_NAME,
+      ...(adsiz ? {} : { siteName: SITE_NAME }),
       locale: "tr_TR",
       type: "website",
       ...(kapak && { images: [kapak] })
