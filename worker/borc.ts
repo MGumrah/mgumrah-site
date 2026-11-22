@@ -29,11 +29,13 @@
 
 import { SINIR, VARSAYILAN_AYARLAR } from "../app/borc/ortak";
 import { BORC_TABLOLARI, GecersizGirdi, borcUcu, govdeOku, veriOku, type CekirdekAyari, type D1Veritabani } from "./borc-cekirdek";
+import { borcBildirimUcu, type BorcBildirimEnv } from "./borc-bildirim";
 
-export type BorcEnv = {
-  /** Yoksa /api/borc 503 döner; wrangler.jsonc'taki d1_databases kaydı. */
-  BORC_DB?: D1Veritabani;
-};
+/**
+ * `BORC_DB` yoksa /api/borc 503 döner (wrangler.jsonc'taki d1_databases kaydı). Son ödeme hatırlatmasının
+ * (push) isteğe bağlı VAPID secret'ları da burada: worker/borc-bildirim.ts.
+ */
+export type BorcEnv = BorcBildirimEnv;
 
 /** /borc'un kendi D1'i: tablolar öneksiz, kur için tahmini bir başlangıç değeri var. */
 const CEKIRDEK: CekirdekAyari = { tablolar: BORC_TABLOLARI, varsayilanKur: VARSAYILAN_AYARLAR.usdTry };
@@ -130,7 +132,7 @@ const oturumCerezi = (jeton: string, url: URL) =>
 const cerezSil = (url: URL) =>
   `${CEREZ}=; Path=${CEREZ_YOLU}; Max-Age=0; HttpOnly;${yerelMi(url) ? "" : " Secure;"} SameSite=Strict`;
 
-type Oturum = { kullaniciAdi: string; anahtar: string; jeton: string; tazele: boolean };
+type Oturum = { kullaniciId: number; kullaniciAdi: string; anahtar: string; jeton: string; tazele: boolean };
 
 async function oturumBul(request: Request, db: D1Veritabani): Promise<Oturum | null> {
   const jeton = cerezOku(request);
@@ -139,12 +141,12 @@ async function oturumBul(request: Request, db: D1Veritabani): Promise<Oturum | n
   const anahtar = await sha256Hex(jeton);
   const satir = await db
     .prepare(
-      `SELECT k.kullanici_adi, o.olusturuldu, o.son_gorulme
+      `SELECT k.id AS kullanici_id, k.kullanici_adi, o.olusturuldu, o.son_gorulme
          FROM oturumlar o JOIN kullanicilar k ON k.id = o.kullanici_id
         WHERE o.anahtar = ?`
     )
     .bind(anahtar)
-    .first<{ kullanici_adi: string; olusturuldu: string; son_gorulme: string }>();
+    .first<{ kullanici_id: number; kullanici_adi: string; olusturuldu: string; son_gorulme: string }>();
   if (!satir) return null;
 
   const simdiMs = Date.now();
@@ -157,7 +159,7 @@ async function oturumBul(request: Request, db: D1Veritabani): Promise<Oturum | n
 
   const tazele = bos > TAZELEME_MS;
   if (tazele) await db.prepare("UPDATE oturumlar SET son_gorulme = ? WHERE anahtar = ?").bind(simdi(), anahtar).run();
-  return { kullaniciAdi: satir.kullanici_adi, anahtar, jeton, tazele };
+  return { kullaniciId: satir.kullanici_id, kullaniciAdi: satir.kullanici_adi, anahtar, jeton, tazele };
 }
 
 async function girisYap(request: Request, db: D1Veritabani, url: URL) {
@@ -214,7 +216,8 @@ export async function borcApi(request: Request, env: BorcEnv, path: string): Pro
   const yontem = request.method.toUpperCase();
   const [, , , kaynak = "", kayitMetni] = path.split("/"); // ["", "api", "borc", kaynak, id]
   const kayitId = kayitMetni !== undefined && /^\d{1,12}$/.test(kayitMetni) ? Number(kayitMetni) : null;
-  if (kayitMetni !== undefined && kayitId === null) return hata(404, "Bulunamadı.");
+  // bildirim/<durum|deneme>: son parça bir kayıt numarası değil, işlemin adı (worker/borc-bildirim.ts).
+  if (kaynak !== "bildirim" && kayitMetni !== undefined && kayitId === null) return hata(404, "Bulunamadı.");
 
   try {
     // CSRF'in ikinci katı (SameSite=Strict zaten birinci): tarayıcı Origin gönderiyorsa bizim olmalı.
@@ -235,6 +238,10 @@ export async function borcApi(request: Request, env: BorcEnv, path: string): Pro
       if (kaynak === "cikis" && yontem === "POST") {
         await db.prepare("DELETE FROM oturumlar WHERE anahtar = ?").bind(oturum.anahtar).run();
         return json({ ok: true }, 200, { "set-cookie": cerezSil(url) });
+      }
+      if (kaynak === "bildirim") {
+        const b = await borcBildirimUcu(db, env, request, kayitMetni, oturum.kullaniciId);
+        return json(b.govde, b.durum);
       }
 
       // Yazma uçları ortak çekirdekte (Balım › Borçlar da aynısını kullanır).

@@ -16,6 +16,7 @@
 
 import { balimApi, balimHatirlatmalari, balimYonlendirmesi, type BalimEnv } from "./balim";
 import { borcApi, type BorcEnv } from "./borc";
+import { borcHatirlatmalari } from "./borc-bildirim";
 import { panelKapisi } from "./panel-host";
 
 type AssetFetcher = { fetch(request: Request): Promise<Response> };
@@ -421,8 +422,14 @@ export default {
     return env.ASSETS.fetch(request);
   },
 
-  /** The one cron in wrangler.jsonc: /balim's morning reminders (rent due, tasks due today). */
-  async scheduled(_event: { cron: string; scheduledTime: number }, env: Env, ctx: ExecutionContext): Promise<void> {
+  /**
+   * The one cron in wrangler.jsonc (06:00 UTC = 09:00 Istanbul), two independent jobs: /balim's morning
+   * reminders (rent due, tasks due today) and /borc's card due-date reminder (worker/borc-bildirim.ts;
+   * never throws, silent while its tables or VAPID key are missing). Separate waitUntil calls, so one
+   * failing does not stop the other.
+   */
+  async scheduled(event: { cron: string; scheduledTime: number }, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(balimHatirlatmalari(env));
+    ctx.waitUntil(borcHatirlatmalari(env, new Date(event.scheduledTime)));
   }
 };

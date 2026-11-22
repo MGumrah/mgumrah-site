@@ -21,6 +21,23 @@ Cloudflare should build the Next.js static export before deployment. Use this de
 npm run build && npx wrangler deploy
 ```
 
+## Static assets and caching
+
+`public/_headers` sets the `Cache-Control` of static files (it applies to what the Worker hands to `ASSETS.fetch` too,
+see "It only works if the Worker runs first" below):
+
+| Path | Cache-Control | Why |
+| --- | --- | --- |
+| `/_next/static/*` | 1 year, `immutable` | content-hashed names |
+| `/images/*`, `/belgeler/*` | 7 days + `stale-while-revalidate` 1 day | file names are NOT hashed |
+| `/merve/ingilizce/*.js` | 5 minutes | unhashed scripts of an always-revalidated page |
+| everything else | Cloudflare default (`max-age=0, must-revalidate`) | |
+
+**If you change a photo, screenshot or PDF, give the new file a new name** (and update the reference); replacing a file
+under the same name leaves the old copy in browsers/edge for up to a week (+ a day of stale-while-revalidate).
+`node scripts/statik-baslik-test.mjs` checks which `Cache-Control` each path gets (photos/PDFs a week, `/borc` still
+`no-store`, `/balim/sw.js` and the manifests untouched).
+
 ## /brief
 
 `/brief` is a private scoping form. The site is a static export, so the answers

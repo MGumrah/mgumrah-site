@@ -86,11 +86,20 @@ export function borcApiOlustur(taban: string, surumBildir?: (surum: number) => v
 
 export type BorcApi = ReturnType<typeof borcApiOlustur>;
 
+/** Bu cihazın son ödeme hatırlatması durumu (worker/borc-bildirim.ts). `hazir` false ise sunucuda tablo ya da VAPID anahtarı yok. */
+export type BildirimDurumu = { ok: true; hazir: boolean; sebep?: "tablo" | "anahtar"; acikAnahtar: string | null; kayitli: boolean };
+
 /** mgumrah.com/borc: kendi girişi ve oturumu var. */
 const kisisel = borcApiOlustur("/api/borc/");
 export const api = {
   ...kisisel,
   giris: (kullaniciAdi: string, sifre: string) => kisisel.istek<{ ok: true }>("giris", kisisel.jsonIle("POST", { kullaniciAdi, sifre })),
   cikis: () => kisisel.istek<{ ok: true }>("cikis", kisisel.jsonIle("POST", {})),
-  veri: () => kisisel.istek<VeriYaniti & { kullanici: Oturum }>("veri")
+  veri: () => kisisel.istek<VeriYaniti & { kullanici: Oturum }>("veri"),
+
+  // Son ödeme hatırlatması (yalnızca kişisel /borc; Balım › Borçlar'da push yok).
+  bildirimDurum: (endpoint: string) => kisisel.istek<BildirimDurumu>("bildirim/durum", kisisel.jsonIle("POST", { endpoint })),
+  bildirimAc: (abonelik: PushSubscriptionJSON) => kisisel.istek<{ ok: true }>("bildirim", kisisel.jsonIle("PUT", { abonelik })),
+  bildirimKapat: (endpoint: string) => kisisel.istek<{ ok: true }>("bildirim", kisisel.jsonIle("DELETE", { endpoint })),
+  bildirimDene: (endpoint: string) => kisisel.istek<{ ok: true }>("bildirim/deneme", kisisel.jsonIle("POST", { endpoint }))
 };

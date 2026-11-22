@@ -72,7 +72,8 @@
     }
   ],
   // 06:00 UTC = 09:00 İstanbul: Balım'ın sabah hatırlatmaları (yaklaşan kira
-  // günü, bugün biten iş). worker/index.ts → scheduled.
+  // günü, bugün biten iş) ve /borc'un son ödeme günü hatırlatması (bugün/yarın
+  // son ödeme günü olan kart sayısı; tutar yok). worker/index.ts → scheduled.
   "triggers": {
     "crons": ["0 6 * * *"]
   },

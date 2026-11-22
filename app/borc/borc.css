@@ -1539,3 +1539,41 @@
   margin: 40px auto;
   text-align: center;
 }
+
+/* ── Son ödeme hatırlatması (yalnızca kişisel /borc; üst şerit zili) ── */
+.borc .hatirlatma {
+  position: relative;
+}
+.borc .hatirlatma-kart {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: 16px;
+  padding: 14px 16px 12px;
+  box-shadow: var(--golge);
+  display: grid;
+  gap: 10px;
+}
+.borc .hatirlatma-kart header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.borc .hatirlatma-kart h2 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.borc .hatirlatma-kart .not,
+.borc .hatirlatma-kart .hata {
+  margin: 0;
+}
+.borc .hatirlatma-dugmeler {
+  display: grid;
+  gap: 8px;
+}

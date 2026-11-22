@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, ApiHatasi } from "./api";
 import { tarihKisa } from "./bicim";
+import Hatirlatma from "./bildirim";
 import Giris from "./giris";
 import { istanbulBugun } from "./hesap";
 import type { Oturum, Veri } from "./ortak";
@@ -172,6 +173,7 @@ export default function Uygulama() {
           <p className="alt-yazi">{guncelTarih ? `Son ölçüm ${tarihKisa(guncelTarih)}` : "Henüz ölçüm yok"}</p>
         </div>
         <div className="ust-dugmeler">
+          <Hatirlatma />
           <button type="button" className="ikon-dugme" onClick={gizliDegistir} aria-pressed={gizli} aria-label={gizli ? "Rakamları göster" : "Rakamları gizle"} title={gizli ? "Rakamları göster" : "Rakamları gizle"}>
             {gizli ? "◌" : "◉"}
           </button>

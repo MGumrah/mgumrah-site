@@ -617,6 +617,64 @@ export function takvimOlaylari(veri: Veri, bugun: string, gun: number = 75): Tak
   return olaylar.sort((a, b) => Number(b.gecikmis) - Number(a.gecikmis) || a.tarih.localeCompare(b.tarih) || a.baslik.localeCompare(b.baslik, "tr"));
 }
 
+/* ── Son ödeme hatırlatması ────────────────────────────────────────────── */
+
+export type SonOdemeHatirlatmasi = {
+  hesapId: number;
+  /** Son ödeme günü; bugün ya da yarın. */
+  tarih: string;
+  kalanGun: 0 | 1;
+  /** Tarih bankanın yazdığı kesin gün değil, kesim ve son ödeme gününden türetildi. */
+  tahmini: boolean;
+};
+
+/**
+ * Kesim gününden son ödeme gününe en uzun aralık ~31 gündür; hafta sonu kayması için pay bırakılır.
+ * Bu kadar geriye bakılır ki "ekstresi kesilmiş" ekstrenin son ödemesi de bulunsun.
+ */
+const HATIRLATMA_GERI_GUN = 35;
+
+/**
+ * Bu kartta ödenecek bir borç var mı? Yalnızca "yok" olduğu AÇIKÇA bilinen kart elenir: kesilen
+ * ekstre 0 (kesin tarihli olay için) ya da borç 0 ve ondan sonra harcama girilmemiş. Hiç ölçüm ve
+ * harcama yoksa da borca dair bir kanıt yoktur. Şüphede hatırlatılır: gereksiz bir hatırlatma bir
+ * bakışlık iştir, kaçan bir son ödeme faizdir.
+ */
+function odenecekBorcVar(veri: Veri, durum: Durum | undefined, hesapId: number, tahmini: boolean): boolean {
+  const harcamaVar = (sonra: string | null) => veri.islemler.some((i) => i.hesapId === hesapId && (sonra === null || i.tarih > sonra));
+  if (!durum) return harcamaVar(null);
+  if (!tahmini && durum.ekstre === 0) return false;
+  return durum.borc > 0 || harcamaVar(durum.tarih);
+}
+
+/**
+ * Bugün ya da yarın son ödeme günü olan kartlar (kart başına en çok bir satır).
+ *
+ * `takvimOlaylari` bu iş için tek başına YETMEZ: kesilmiş bir ekstrenin son ödemesini yalnızca bankanın
+ * yazdığı kesin tarih girilmişse gösterir; girilmemişse yalnızca HENÜZ KESİLMEMİŞ ekstrelerin tarihini
+ * tahmin eder — oysa yaklaşan son ödeme tam da kesilmiş ekstrenindir. Bu yüzden aynı fonksiyon
+ * geçmişteki bir günden çağrılır: o gün için "henüz kesilmemiş" olan ekstreler bugünün kesilmişleridir.
+ * Böylece tarih kuralları (kesin tarih önceliği, ±6 gün tekilleştirme, ay sonu/Şubat, ertesi aya
+ * sarkan son ödeme) tek yerde kalır ve takvimle aynı davranır.
+ *
+ * Bilinen sınır: "ödendi" diye bir kayıt yok, bu yüzden ödenmiş ama ölçümü güncellenmemiş kart yine
+ * hatırlatılır (ekstre/borç 0 girilince susar). Ertelenmiş ödeme kavramı da yok.
+ */
+export function sonOdemeHatirlatmalari(veri: Veri, bugun: string): SonOdemeHatirlatmasi[] {
+  const yarin = gunEkle(bugun, 1);
+  const guncel = guncelDurumlar(veri.durum);
+  const kartlar = new Map<number, SonOdemeHatirlatmasi>();
+
+  for (const o of takvimOlaylari(veri, gunEkle(bugun, -HATIRLATMA_GERI_GUN), HATIRLATMA_GERI_GUN + 1)) {
+    if (o.tur !== "sonOdeme" || o.hesapId === undefined) continue;
+    if (o.tarih !== bugun && o.tarih !== yarin) continue;
+    if (kartlar.has(o.hesapId)) continue; // olaylar tarih sıralı: aynı karttan önce bugünkü kalır
+    if (!odenecekBorcVar(veri, guncel.get(o.hesapId), o.hesapId, o.tahmini)) continue;
+    kartlar.set(o.hesapId, { hesapId: o.hesapId, tarih: o.tarih, kalanGun: o.tarih === bugun ? 0 : 1, tahmini: o.tahmini });
+  }
+  return [...kartlar.values()];
+}
+
 /* ── Faiz yardımcıları ─────────────────────────────────────────────────── */
 
 /** Devreden kart borcunun bir aylık tahmini faizi (vergiler dahil), kuruş. */

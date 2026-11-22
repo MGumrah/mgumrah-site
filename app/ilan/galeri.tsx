@@ -13,6 +13,9 @@ const genislik = (foto: Foto, uzunKenar: number) => (foto.dikey ? (uzunKenar * 3
 const srcSet = (klasor: string, foto: Foto) =>
   `${yol(klasor, foto, "md")} ${genislik(foto, 960)}w, ${yol(klasor, foto, "lg")} ${genislik(foto, 1600)}w`;
 
+/** Küçük resim şeridinde hemen yüklenen kare sayısı; sonrakiler `loading="lazy"`. */
+const KUCUK_ILK_ADET = 6;
+
 const azHareket = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Eski karelerde tarih görsel etiketle birlikte ekran okuyucuya da söylensin. */
@@ -179,7 +182,15 @@ export default function Galeri({ fotograflar, klasor }: { fotograflar: Foto[]; k
             aria-current={i === sira}
             onClick={() => git(sahne.current, i)}
           >
-            <img src={yol(klasor, foto, "sm")} alt="" width={genislik(foto, 320)} height={foto.dikey ? 320 : 240} decoding="async" />
+            <img
+              src={yol(klasor, foto, "sm")}
+              alt=""
+              width={genislik(foto, 320)}
+              height={foto.dikey ? 320 : 240}
+              // İlk altısı şeridin ilk ekranında görünür; gerisi kaydırıldıkça yüklensin.
+              loading={i < KUCUK_ILK_ADET ? undefined : "lazy"}
+              decoding="async"
+            />
           </button>
         ))}
       </div>

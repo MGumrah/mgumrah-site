@@ -2,6 +2,23 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Photos, screenshots and PDFs keep their file name when they are replaced, so
+# they cannot be "immutable": a week in the browser/edge, then a day of serving
+# the old copy while it is refreshed in the background. Without this rule
+# Cloudflare's default is "max-age=0, must-revalidate" — a round trip per image
+# per visit (the /ilan pages alone carry ~5 MB per listing). The cost: a file
+# replaced under the SAME name can look old for up to a week — give a changed
+# photo a NEW name instead (README → "Static assets and caching").
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/belgeler/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# /merve/ingilizce scripts have no hash in their name and are loaded by a page
+# that is always revalidated, so keep them fresh: five minutes, no more.
+/merve/ingilizce/*.js
+  Cache-Control: public, max-age=300
+
 # Baseline security headers for every response.
 # The HSTS year keeps a browser that has been here once from ever asking for
 # http:// again — the plain-http copy of every page is a duplicate Google has
