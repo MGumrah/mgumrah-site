@@ -6,11 +6,11 @@ import { localeFromPath } from "./locale";
 
 const copy = {
   tr: {
-    rights: "© 2026 MEHMET GÜMRAH",
+    rights: "© 2026 MEHMET GÜMRAH · ŞAHIS İŞLETMESİ",
     build: "DENİZLİ'DE YAPILDI"
   },
   en: {
-    rights: "© 2026 MEHMET GUMRAH",
+    rights: "© 2026 MEHMET GUMRAH · SOLE PROPRIETORSHIP",
     build: "BUILT IN DENIZLI"
   }
 };
