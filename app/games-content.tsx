@@ -1,14 +1,23 @@
 import Link from "next/link";
 import type { Locale } from "./locale";
-import { links } from "./site-config";
+import { links, halkaLinks } from "./site-config";
+import { StoreBadge } from "./store-badges";
 
 const copy = {
   tr: {
     crumbHome: "Anasayfa",
     crumbGames: "Oyunlar",
     gamesTitle: "Oyunlar",
-    gamesIntro: "Geliştirdiğim oyunlar burada toplanacak.",
+    gamesIntro: "Geliştirdiğim oyunlar.",
     gamesListLabel: "Oyun listesi",
+    halkaEyebrow: "Refleks · iPhone ve iPad",
+    halkaName: "Halka Rush",
+    halkaIconAlt: "Halka Rush oyun simgesi",
+    halkaBody:
+      "Tek parmakla oynanan hızlı bir refleks oyunu: top iki halka arasında dönerken ekrana dokunup iç ve dış halka arasında geç, kırmızı yaylardan kaç, altınları topla. Çevrimdışı oynanır, hesap gerekmez.",
+    halkaPlatform: "iOS · Yayında",
+    halkaPreviewLabel: "Tek dokunuşlu refleks",
+    halkaPreviewMeta: "iPhone · iPad · Yayında",
     arenaEyebrow: "Tepeden nişancı · iPhone",
     arenaName: "ARENA 2D",
     arenaIconAlt: "ARENA 2D oyun simgesi",
@@ -25,8 +34,16 @@ const copy = {
     crumbHome: "Home",
     crumbGames: "Games",
     gamesTitle: "Games",
-    gamesIntro: "The games I build will live here.",
+    gamesIntro: "The games I build.",
     gamesListLabel: "Game list",
+    halkaEyebrow: "Reflex · iPhone and iPad",
+    halkaName: "Halka Rush",
+    halkaIconAlt: "Halka Rush game icon",
+    halkaBody:
+      "A fast one-finger reflex game: your ball circles between two rings; tap to switch between the inner and outer ring, dodge the red arcs and collect gold. Plays offline, no account needed.",
+    halkaPlatform: "iOS · Live",
+    halkaPreviewLabel: "One-tap reflex",
+    halkaPreviewMeta: "iPhone · iPad · Live",
     arenaEyebrow: "Top-down shooter · iPhone",
     arenaName: "ARENA 2D",
     arenaIconAlt: "ARENA 2D game icon",
@@ -57,6 +74,66 @@ export function GamesIndex({ locale }: { locale: Locale }) {
       </header>
 
       <section className="feat-grid" aria-label={t.gamesListLabel}>
+        <article className="feat-card">
+          <div className="app-tile">
+            <img
+              className="app-tile-icon lg"
+              src="/images/halka-icon.png"
+              alt={t.halkaIconAlt}
+              width={512}
+              height={512}
+            />
+            <div className="app-meta">
+              <span className="sub">{t.halkaEyebrow}</span>
+              <span className="name">{t.halkaName}</span>
+            </div>
+          </div>
+          <p>{t.halkaBody}</p>
+          <div className="platform-row" aria-label={t.platformsLabel}>
+            <span className="platform-chip live">{t.halkaPlatform}</span>
+          </div>
+          <div className="actions-row">
+            <a className="store-badge-link" href={halkaLinks.appStore}>
+              <StoreBadge platform="ios" locale={locale} />
+            </a>
+            <Link className="btn" href={`/${locale}/games/halka/privacy/`}>
+              {t.privacyCta}
+            </Link>
+            <Link className="btn" href={`/${locale}/games/halka/support/`}>
+              {t.supportCta}
+            </Link>
+          </div>
+        </article>
+
+        <aside className="preview-card" aria-hidden="true">
+          <div className="grid-bg" />
+          <div className="preview-card-inner">
+            <img
+              src="/images/halka-icon.png"
+              alt=""
+              width={512}
+              height={512}
+              loading="lazy"
+              decoding="async"
+              style={{
+                width: "clamp(120px, 45%, 176px)",
+                height: "auto",
+                filter: "drop-shadow(0 24px 48px rgba(8, 24, 56, 0.22))"
+              }}
+            />
+            <div className="preview-meta">
+              <span>{t.halkaPreviewLabel}</span>
+              <span>{t.halkaPreviewMeta}</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section
+        className="feat-grid"
+        aria-label={t.arenaName}
+        style={{ marginTop: "clamp(2rem, 5vw, 3.5rem)" }}
+      >
         <article className="feat-card">
           <div className="app-tile">
             <img

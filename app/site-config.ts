@@ -28,6 +28,11 @@ export function isBareRoute(pathname: string | null) {
   return BARE_ROUTES.some((route) => pathname === route || pathname?.startsWith(`${route}/`));
 }
 
+/** Halka Rush (iOS oyunu) — App Store'da yayında (Apple ID 6817398204). */
+export const halkaLinks = {
+  appStore: "https://apps.apple.com/tr/app/halka-rush/id6817398204"
+};
+
 export const links = {
   github: "https://github.com/MGumrah",
   youtube: "https://www.youtube.com/@MGumrah",
