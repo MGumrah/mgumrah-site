@@ -200,14 +200,14 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
     tr: {
       name: "ARENA 2D",
       intro:
-        "ARENA 2D oyunu (iPhone) için geçerlidir; App Store’da “ARENA 2D: Top-Down Shooter” adıyla yayımlanır. Hesap gerekmez; ilerlemeniz ve ayarlarınız yalnızca kendi cihazınızda saklanır. Oyun reklam ve isteğe bağlı satın alım içerir: reklamları Unity LevelPlay ve ona bağlı reklam ağları sunar, satın alımları Apple işler.",
-      lastUpdated: "Yürürlük tarihi: 4 Kasım 2026"
+        "ARENA 2D oyunu (iPhone) için geçerlidir; App Store’da “ARENA 2D: Top-Down Shooter” adıyla yayımlanır. Hesap gerekmez; ilerlemeniz ve ayarlarınız yalnızca kendi cihazınızda saklanır. Oyunda reklam ve satın alma yoktur; sizden veri toplanmaz.",
+      lastUpdated: "Yürürlük tarihi: 10 Aralık 2026"
     },
     en: {
       name: "ARENA 2D",
       intro:
-        "Applies to the ARENA 2D game (iPhone), published on the App Store as “ARENA 2D: Top-Down Shooter”. No account is required; your progress and settings are stored only on your own device. The game contains ads and optional in-app purchases: ads are served by Unity LevelPlay and the ad networks connected to it, and purchases are processed by Apple.",
-      lastUpdated: "Effective date: 4 November 2026"
+        "Applies to the ARENA 2D game (iPhone), published on the App Store as “ARENA 2D: Top-Down Shooter”. No account is required; your progress and settings are stored only on your own device. The game has no ads and no purchases, and does not collect your data.",
+      lastUpdated: "Effective date: 10 December 2026"
     }
   }
 };
