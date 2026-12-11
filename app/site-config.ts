@@ -33,6 +33,11 @@ export const halkaLinks = {
   appStore: "https://apps.apple.com/tr/app/halka-rush/id6817398204"
 };
 
+/** Tomar PDF (Windows) — yalnızca Microsoft Store üzerinden dağıtılır. */
+export const tomarLinks = {
+  microsoftStore: "https://apps.microsoft.com/detail/9P58G2SSZK1H"
+};
+
 export const links = {
   github: "https://github.com/MGumrah",
   youtube: "https://www.youtube.com/@MGumrah",

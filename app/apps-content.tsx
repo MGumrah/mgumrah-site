@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowIcon } from "./icons";
 import { StoreBadge } from "./store-badges";
 import { InstallButton } from "./install-button";
-import { links, portalLinks, portalBadgeless, portalAndroidTest, gumrahSahaLinks } from "./site-config";
+import { links, portalLinks, portalBadgeless, portalAndroidTest, gumrahSahaLinks, tomarLinks } from "./site-config";
 import type { Locale } from "./locale";
 import { AndroidTesterForm } from "./android-tester-form";
 import { AndroidTesterJoin } from "./android-tester-join";
@@ -761,7 +761,7 @@ const gumrahSahaCopy = {
 };
 
 /**
- * Tomar — a Windows desktop PDF viewer/editor (currently in development).
+ * Tomar — a Windows desktop PDF viewer/editor, live on the Microsoft Store.
  * Kept in its own copy table so the TeknoSales strings above stay untouched.
  */
 const tomarCopy = {
@@ -770,7 +770,8 @@ const tomarCopy = {
     cardEyebrow: "Windows masaüstü · PDF düzenleyici",
     cardBody:
       "Sık kullanılan PDF işlerini tek pencerede toplayan hafif bir masaüstü düzenleyici: metin arama, kalem/vurgu, sayfa düzenleme, birleştirme/bölme, resme aktarma ve yazdırma. Verileriniz cihazınızda kalır.",
-    platformDev: "Windows · Geliştiriliyor",
+    platformLive: "Windows · Yayında",
+    installHint: "Windows 10 / 11 için Microsoft Store'da ücretsiz.",
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewMeta: "PDF · Windows",
@@ -782,7 +783,7 @@ const tomarCopy = {
     crumbApps: "Uygulamalar",
     crumbSupport: "Destek",
     detailIntro:
-      "Tomar; Adobe Acrobat'a hafif bir alternatif olarak sık kullanılan PDF işlerini tek bir masaüstü penceresinde toplayan, açık kaynak bir PDF motoruyla yazılmış bir görüntüleyici ve düzenleyicidir. Şu anda geliştirme aşamasındadır.",
+      "Tomar; Adobe Acrobat'a hafif bir alternatif olarak sık kullanılan PDF işlerini tek bir masaüstü penceresinde toplayan, açık kaynak bir PDF motoruyla yazılmış bir görüntüleyici ve düzenleyicidir.",
     detailSection: "Uygulama detayları",
     detailBody:
       "Tomar, PySide6 arayüzü ve pypdfium2 + pikepdf + ReportLab tabanlı bir motorla yazılmış bir masaüstü PDF uygulamasıdır. PDF ve görüntü dosyalarını açar, sayfaları düzenler, işaretler, birleştirir/böler ve dışa aktarır — tümü tamamen çevrimdışı, cihazınızda.",
@@ -793,7 +794,7 @@ const tomarCopy = {
     techValue: "Python · PySide6 · pypdfium2 · pikepdf · ReportLab",
     status: "Durum",
     statusValue:
-      "Geliştiriliyor — herkese açık sürüm hazırlanıyor. Yayınlandığında Windows indirme bağlantısı bu sayfaya eklenecek.",
+      "Microsoft Store'da yayında, ücretsiz.",
     featuresSection: "Öne çıkan özellikler",
     features: [
       { label: "Metin arama (Ctrl+F)", value: "Tüm sayfalarda büyük/küçük harf duyarsız arama; eşleşmeler vurgulanır ve aralarında gezinilir." },
@@ -805,7 +806,7 @@ const tomarCopy = {
     ],
     privacySection: "Gizlilik",
     privacyBody:
-      "Tomar tamamen çevrimdışı çalışır: PDF'leriniz internete yüklenmez, uygulamada reklam, izleme, analitik veya telemetri yoktur. Yalnızca isteğe bağlı güncelleme denetimi, yeni sürüm olup olmadığını kontrol etmek için bağlanır.",
+      "Tomar tamamen çevrimdışı çalışır: PDF'leriniz internete yüklenmez, uygulamada reklam, izleme, analitik veya telemetri yoktur. Uygulama hiçbir internet bağlantısı kurmaz; güncellemeleri Microsoft Store yönetir.",
     privacyLink: "Gizlilik politikası",
     // support page
     supportTitle: "Destek",
@@ -827,7 +828,8 @@ const tomarCopy = {
     cardEyebrow: "Windows desktop · PDF editor",
     cardBody:
       "A lightweight desktop editor that brings everyday PDF tasks into one window: text search, pen/highlight, page editing, merge/split, export to image, and printing. Your data stays on your device.",
-    platformDev: "Windows · In development",
+    platformLive: "Windows · Live",
+    installHint: "Free on the Microsoft Store for Windows 10 / 11.",
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewMeta: "PDF · Windows",
@@ -839,7 +841,7 @@ const tomarCopy = {
     crumbApps: "Apps",
     crumbSupport: "Support",
     detailIntro:
-      "Tomar is a desktop PDF viewer and editor — a lightweight alternative to Adobe Acrobat that gathers everyday PDF tasks into one window, built on an open-source PDF engine. It is currently in development.",
+      "Tomar is a desktop PDF viewer and editor — a lightweight alternative to Adobe Acrobat that gathers everyday PDF tasks into one window, built on an open-source PDF engine.",
     detailSection: "App details",
     detailBody:
       "Tomar is a desktop PDF app built with a PySide6 interface and a pypdfium2 + pikepdf + ReportLab engine. It opens PDF and image files, edits pages, marks them up, merges/splits and exports them — all fully offline, on your device.",
@@ -850,7 +852,7 @@ const tomarCopy = {
     techValue: "Python · PySide6 · pypdfium2 · pikepdf · ReportLab",
     status: "Status",
     statusValue:
-      "In development — a public release is being prepared. A Windows download link will be added to this page once it ships.",
+      "Live on the Microsoft Store, free of charge.",
     featuresSection: "Key features",
     features: [
       { label: "Text search (Ctrl+F)", value: "Case-insensitive search across every page; matches are highlighted and you can step through them." },
@@ -862,7 +864,7 @@ const tomarCopy = {
     ],
     privacySection: "Privacy",
     privacyBody:
-      "Tomar works entirely offline: your PDFs are never uploaded, and there are no ads, tracking, analytics or telemetry. Only the optional update check connects out, to see whether a newer version is available.",
+      "Tomar works entirely offline: your PDFs are never uploaded, and there are no ads, tracking, analytics or telemetry. The app makes no internet connections at all; updates are delivered by the Microsoft Store.",
     privacyLink: "Privacy policy",
     // support page
     supportTitle: "Support",
@@ -1113,7 +1115,7 @@ export function AppsIndex({ locale }: { locale: Locale }) {
           </div>
           <p>{tt.cardBody}</p>
           <div className="platform-row" aria-label={tt.platformsLabel}>
-            <span className="platform-chip">{tt.platformDev}</span>
+            <span className="platform-chip live">{tt.platformLive}</span>
           </div>
           <div className="actions-row">
             <Link className="btn primary" href={`/${locale}/apps/tomar/`}>
@@ -2010,12 +2012,19 @@ export function TomarDetail({ locale }: { locale: Locale }) {
         <p className="meta">{t.detailIntro}</p>
 
         <div className="platform-row" aria-label={t.platformsLabel} style={{ marginTop: "1.25rem" }}>
-          <span className="platform-chip">{t.platformDev}</span>
+          <span className="platform-chip live">{t.platformLive}</span>
+        </div>
+
+        <div className="install-row">
+          <a className="install-cta is-badge" href={tomarLinks.microsoftStore}>
+            <StoreBadge platform="windows" locale={locale} />
+          </a>
+          <p className="install-hint">{t.installHint}</p>
         </div>
 
         <div className="actions-row">
-          <Link className="btn primary" href={`/${locale}/apps/tomar/privacy/`}>
-            {t.privacyCta} <ArrowIcon />
+          <Link className="btn" href={`/${locale}/apps/tomar/privacy/`}>
+            {t.privacyCta}
           </Link>
           <Link className="btn" href={`/${locale}/apps/tomar/support/`}>
             {t.supportCta}
