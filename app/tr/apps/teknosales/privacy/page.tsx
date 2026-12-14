@@ -113,14 +113,14 @@ export default function TurkishPrivacyPage() {
         </p>
         <ul>
           <li>
-            <strong>Fotoğraf ve dosyalar:</strong> bir evraka (ör. çek, senet) görsel eklerken, dosya yüklerken ya da
+            <strong>Fotoğraf ve dosyalar:</strong>{" "}bir evraka (ör. çek, senet) görsel eklerken, dosya yüklerken ya da
             asistana belge gönderirken çektiğiniz veya seçtiğiniz fotoğraf ve PDF&apos;ler Uygulamaya gelir. Android&apos;de
             telefonun kendi kamera uygulaması ile sistemin fotoğraf ve dosya seçicisi açılır, Uygulama kamera izni
             istemez; iOS&apos;ta fotoğraf çekmek için kamera izni istenir. Yüklediğiniz dosyalar şirket sunucusuna
             gönderilir; asistana verdikleriniz ayrıca Anthropic&apos;e iletilir (4a. bölüm).
           </li>
           <li>
-            <strong>Sesle yazdırma (asistan):</strong> Android&apos;de telefonun konuşma tanıma hizmeti açılır ve Uygulama
+            <strong>Sesle yazdırma (asistan):</strong>{" "}Android&apos;de telefonun konuşma tanıma hizmeti açılır ve Uygulama
             mikrofon izni istemez. iOS&apos;ta mikrofon ve konuşma tanıma izni istenir; ses, yazıya çevrilmek üzere
             Apple&apos;ın konuşma tanıma hizmetince (cihazda ya da Apple sunucularında) işlenir. İki durumda da ses kaydı
             şirket sunucusuna veya Anthropic&apos;e gönderilmez, yalnızca tanınan metin kullanılır. Telefonun tanıma

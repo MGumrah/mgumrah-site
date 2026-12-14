@@ -116,7 +116,7 @@ export default function EnglishPrivacyPage() {
         </p>
         <ul>
           <li>
-            <strong>Photos and files:</strong> the photos and PDFs you take or choose reach the App when you attach an
+            <strong>Photos and files:</strong>{" "}the photos and PDFs you take or choose reach the App when you attach an
             image to a document (for example a cheque or promissory note), upload a file or send a document to the
             assistant. On Android the phone&apos;s own camera app and the system photo and file pickers are opened and the
             App does not request camera permission; on iOS camera permission is requested to take a photo. Files you
@@ -124,7 +124,7 @@ export default function EnglishPrivacyPage() {
             (section 4a).
           </li>
           <li>
-            <strong>Dictation (assistant):</strong> on Android the phone&apos;s speech recognition service is opened and
+            <strong>Dictation (assistant):</strong>{" "}on Android the phone&apos;s speech recognition service is opened and
             the App does not request microphone permission. On iOS microphone and speech recognition permission is
             requested; the audio is processed by Apple&apos;s speech recognition service (on the device or on Apple&apos;s
             servers) to turn it into text. In both cases no audio recording is sent to the company server or to
