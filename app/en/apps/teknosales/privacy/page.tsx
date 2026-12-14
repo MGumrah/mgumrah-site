@@ -110,9 +110,10 @@ export default function EnglishPrivacyPage() {
         </ul>
 
         <p>
-          The App does not request access to or collect location or contacts data. Fingerprint or face verification for
-          the app lock is done by the phone itself; no biometric data reaches the App. The camera, files and audio are
-          used only for actions you start:
+          The App does not request location or contacts permission; it does not collect contacts data or the precise
+          location of the device. In the Android version, Firebase Analytics derives an approximate location from the IP
+          address. Fingerprint or face verification for the app lock is done by the phone itself; no biometric data
+          reaches the App. The camera, files and audio are used only for actions you start:
         </p>
         <ul>
           <li>

@@ -107,9 +107,10 @@ export default function TurkishPrivacyPage() {
         </ul>
 
         <p>
-          Uygulama konum veya rehber verilerine erişim talep etmez ve bu verileri toplamaz. Uygulama kilidinde parmak izi
-          ya da yüz doğrulamasını telefonun kendisi yapar; biyometrik veri Uygulamaya gelmez. Kamera, dosya ve ses
-          yalnızca sizin başlattığınız işlemlerde kullanılır:
+          Uygulama konum veya rehber izni istemez; rehber verisi ve cihazın kesin konumunu toplamaz. Android sürümünde
+          Firebase Analytics, IP adresinden yaklaşık konum bilgisi çıkarır. Uygulama kilidinde parmak izi ya da yüz
+          doğrulamasını telefonun kendisi yapar; biyometrik veri Uygulamaya gelmez. Kamera, dosya ve ses yalnızca sizin
+          başlattığınız işlemlerde kullanılır:
         </p>
         <ul>
           <li>
