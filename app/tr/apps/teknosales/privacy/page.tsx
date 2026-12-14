@@ -107,10 +107,26 @@ export default function TurkishPrivacyPage() {
         </ul>
 
         <p>
-          Uygulama; konum, kamera, mikrofon, rehber veya kişisel sensör verilerine erişim talep etmez ve bu verileri toplamaz.
-          Uygulamada yer alan harita ekranı yalnızca sabit şirket showroom konumlarını gösterir; cihazın konum verisine
-          erişmez.
+          Uygulama konum veya rehber verilerine erişim talep etmez ve bu verileri toplamaz. Uygulama kilidinde parmak izi
+          ya da yüz doğrulamasını telefonun kendisi yapar; biyometrik veri Uygulamaya gelmez. Kamera, dosya ve ses
+          yalnızca sizin başlattığınız işlemlerde kullanılır:
         </p>
+        <ul>
+          <li>
+            <strong>Fotoğraf ve dosyalar:</strong> bir evraka (ör. çek, senet) görsel eklerken, dosya yüklerken ya da
+            asistana belge gönderirken çektiğiniz veya seçtiğiniz fotoğraf ve PDF&apos;ler Uygulamaya gelir. Android&apos;de
+            telefonun kendi kamera uygulaması ile sistemin fotoğraf ve dosya seçicisi açılır, Uygulama kamera izni
+            istemez; iOS&apos;ta fotoğraf çekmek için kamera izni istenir. Yüklediğiniz dosyalar şirket sunucusuna
+            gönderilir; asistana verdikleriniz ayrıca Anthropic&apos;e iletilir (4a. bölüm).
+          </li>
+          <li>
+            <strong>Sesle yazdırma (asistan):</strong> Android&apos;de telefonun konuşma tanıma hizmeti açılır ve Uygulama
+            mikrofon izni istemez. iOS&apos;ta mikrofon ve konuşma tanıma izni istenir; ses, yazıya çevrilmek üzere
+            Apple&apos;ın konuşma tanıma hizmetince (cihazda ya da Apple sunucularında) işlenir. İki durumda da ses kaydı
+            şirket sunucusuna veya Anthropic&apos;e gönderilmez, yalnızca tanınan metin kullanılır. Telefonun tanıma
+            hizmeti sesi kendi gizlilik koşullarına göre işleyebilir.
+          </li>
+        </ul>
 
         <h2>2. Verilerin Kullanım Amaçları</h2>
         <p>Toplanan veriler aşağıdaki amaçlarla kullanılır:</p>
@@ -240,10 +256,8 @@ export default function TurkishPrivacyPage() {
           ayrıca şirket sunucusuna kaydedilir; konuşmayı silmek bu bildirim kaydını kaldırmaz.
         </p>
         <p>
-          Asistan için uygulama kamera ya da mikrofon izni istemez: fotoğraf, telefonun kendi kamera uygulaması veya
-          fotoğraf seçicisiyle eklenir ve Uygulamaya yalnızca sizin çektiğiniz ya da seçtiğiniz görsel gelir. Sesle
-          yazdırmada telefonun konuşma tanıma hizmeti kullanılır; ses kaydı Uygulamaya ve şirket sunucusuna gelmez,
-          yalnızca tanınan metin gelir. Tanıma hizmeti sesi kendi gizlilik koşullarına göre işleyebilir.
+          Fotoğraf çekme ve sesle yazdırma sırasında istenen izinler 1. bölümde açıklanmıştır. Asistana ses kaydı
+          gönderilmez; yalnızca tanınan metin gider.
         </p>
 
         <h2>5. Veri Aktarımı ve Paylaşımı</h2>
@@ -258,6 +272,13 @@ export default function TurkishPrivacyPage() {
         </p>
 
         <p>Uygulamada aşağıdaki üçüncü taraf servisler kullanılmaktadır:</p>
+
+        <h3>Anthropic (Claude API)</h3>
+        <p>
+          Yapay zekâ asistanının yanıtlarını üretmek için kullanılır. Asistan kullanıldığında mesajlar, eklenen fotoğraf
+          ve PDF sayfaları ile gerekli şirket verileri Anthropic, PBC&apos;ye (ABD) gönderilir; ayrıntılar
+          &ldquo;4a. Yapay Zekâ Asistanı&rdquo; bölümündedir.
+        </p>
 
         <h3>Firebase Cloud Messaging</h3>
         <p>

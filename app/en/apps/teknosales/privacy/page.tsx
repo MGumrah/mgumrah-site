@@ -110,10 +110,28 @@ export default function EnglishPrivacyPage() {
         </ul>
 
         <p>
-          The App does not request access to or collect location, camera, microphone, contacts, or personal sensor data.
-          The map screen in the App only displays fixed company showroom locations and does not access the device&apos;s
-          location data.
+          The App does not request access to or collect location or contacts data. Fingerprint or face verification for
+          the app lock is done by the phone itself; no biometric data reaches the App. The camera, files and audio are
+          used only for actions you start:
         </p>
+        <ul>
+          <li>
+            <strong>Photos and files:</strong> the photos and PDFs you take or choose reach the App when you attach an
+            image to a document (for example a cheque or promissory note), upload a file or send a document to the
+            assistant. On Android the phone&apos;s own camera app and the system photo and file pickers are opened and the
+            App does not request camera permission; on iOS camera permission is requested to take a photo. Files you
+            upload are sent to the company server; those you give to the assistant are also forwarded to Anthropic
+            (section 4a).
+          </li>
+          <li>
+            <strong>Dictation (assistant):</strong> on Android the phone&apos;s speech recognition service is opened and
+            the App does not request microphone permission. On iOS microphone and speech recognition permission is
+            requested; the audio is processed by Apple&apos;s speech recognition service (on the device or on Apple&apos;s
+            servers) to turn it into text. In both cases no audio recording is sent to the company server or to
+            Anthropic; only the recognised text is used. The phone&apos;s recognition service may process audio under its
+            own privacy terms.
+          </li>
+        </ul>
 
         <h2>2. Purposes of Data Use</h2>
         <p>The collected data is used for the following purposes:</p>
@@ -244,10 +262,8 @@ export default function EnglishPrivacyPage() {
           the company server for review; deleting the conversation does not remove this report.
         </p>
         <p>
-          The App does not request camera or microphone permission for the assistant: photos are added with the
-          phone&apos;s own camera app or photo picker, and only the image you take or choose reaches the App. Dictation
-          uses the phone&apos;s speech recognition service; no audio reaches the App or the company server, only the
-          recognised text. The recognition service may process audio under its own privacy terms.
+          The permissions requested for taking photos and dictation are described in section 1. No audio recording is sent
+          to the assistant; only the recognised text is.
         </p>
 
         <h2>5. Data Transfer and Sharing</h2>
@@ -262,6 +278,13 @@ export default function EnglishPrivacyPage() {
         </p>
 
         <p>The following third-party services are used in the App:</p>
+
+        <h3>Anthropic (Claude API)</h3>
+        <p>
+          Used to generate the AI assistant&apos;s replies. When the assistant is used, messages, attached photos and PDF
+          pages and the company data needed are sent to Anthropic, PBC (USA); see &ldquo;4a. AI Assistant&rdquo; for
+          details.
+        </p>
 
         <h3>Firebase Cloud Messaging</h3>
         <p>
