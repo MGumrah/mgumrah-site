@@ -71,13 +71,13 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
       name: "Tekno Satış",
       intro:
         "Tekno Satış B2B mobil uygulaması için geçerlidir. iOS ve Android sürümleri aynı veri işleme prensiplerini kullanır.",
-      lastUpdated: "Son güncelleme: Haziran 2026"
+      lastUpdated: "Son güncelleme: Aralık 2026"
     },
     en: {
       name: "Tekno Sales",
       intro:
         "Applies to the Tekno Satış B2B mobile application. The iOS and Android versions follow the same data processing principles.",
-      lastUpdated: "Last updated: June 2026"
+      lastUpdated: "Last updated: December 2026"
     }
   },
   teknoportal: {

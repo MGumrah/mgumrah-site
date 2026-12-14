@@ -194,6 +194,58 @@ export default function TurkishPrivacyPage() {
           şirket sunucusunda işlenir; taleple ilgili güncellemeler Firebase Cloud Messaging bildirimleriyle iletilebilir.
         </p>
 
+        <h2>4a. Yapay Zekâ Asistanı (Claude)</h2>
+        <p>
+          Uygulamanın asistan bulunan sürümlerinde, yetkisi açılan kullanıcılar yapay zekâ destekli bir asistan
+          kullanabilir. Asistanı kullandığınızda aşağıdaki veriler şirket sunucusu
+          (<strong>api.teknoiklimlendirme.com</strong>) üzerinden Anthropic, PBC&apos;nin (ABD) Claude API hizmetine
+          gönderilir:
+        </p>
+        <ul>
+          <li>Yazdığınız ya da sesle yazdırdığınız mesajlar</li>
+          <li>
+            Eklediğiniz fotoğraflar ve PDF sayfaları (ör. çek, senet, dekont, ürün listesi); bunlarda üçüncü kişilere ait
+            ad, hesap ve vergi bilgisi bulunabilir
+          </li>
+          <li>
+            İsteğinizi yanıtlamak için gereken şirket verileri (cari unvanı ve kodu, iletişim ve vergi bilgisi, bakiye ve
+            hareketler, çek/senet, stok ve fiyat, teklif ve sipariş); şahıs işletmelerinde vergi numarası TC kimlik
+            numarası olabilir
+          </li>
+          <li>Tarih, kullanıcı rolünüz ve o anda açık olan ekran bilgisi</li>
+          <li>
+            Asistan bir işi uygulama ekranında yürütürken, açık olan ya da asistanın açtığı ekranda görünen her şey
+            (telefon, adres, tutar, maliyet, not ve mesajlar dahil)
+          </li>
+        </ul>
+        <p>
+          Asistan uygulamada ekranları açabilir, dokunabilir ve alanları doldurabilir. Giriş, güvenlik, kart ödeme ve
+          yetki ekranlarını okumaz; şifre alanları ve TC kimlik numaraları ekran okumada gizlenir. Hiçbir belgeyi
+          kendiliğinden kaydetmez veya göndermez; Kaydet, Kes, Gönder ve Sil düğmelerine siz basarsınız.
+        </p>
+        <p>
+          Anthropic bu verileri şirket adına, yanıt üretmek için işler. Anthropic&apos;in ticari API koşullarına göre
+          veriler açık izin olmadan model eğitiminde kullanılmaz; girdi ve çıktılar kural olarak 30 gün içinde silinir,
+          kullanım kurallarının ihlali şüphesi veya yasal zorunluluk gibi durumlarda daha uzun saklanabilir (
+          <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic&apos;in açıklaması</a>).
+        </p>
+        <p>
+          Konuşmalar ve eklenen görseller şirket sunucusunda siz silene kadar saklanır; &ldquo;Eski konuşmalar&rdquo;
+          ekranından silebilirsiniz. Silme şirket sunucusundaki konuşma kaydını kaldırır; Anthropic tarafındaki kayıtlar
+          yukarıdaki süreye tabidir.
+        </p>
+        <p>
+          Yanıtlar hatalı olabilir, kontrol edin. Uygunsuz bir yanıtı yanıtın altındaki bayrak simgesiyle (&ldquo;Yanıtı
+          bildir&rdquo;) iletebilirsiniz. Bildirdiğiniz yanıt, notunuz, kullanıcı numaranız ve rolünüz incelenmek üzere
+          ayrıca şirket sunucusuna kaydedilir; konuşmayı silmek bu bildirim kaydını kaldırmaz.
+        </p>
+        <p>
+          Asistan için uygulama kamera ya da mikrofon izni istemez: fotoğraf, telefonun kendi kamera uygulaması veya
+          fotoğraf seçicisiyle eklenir ve Uygulamaya yalnızca sizin çektiğiniz ya da seçtiğiniz görsel gelir. Sesle
+          yazdırmada telefonun konuşma tanıma hizmeti kullanılır; ses kaydı Uygulamaya ve şirket sunucusuna gelmez,
+          yalnızca tanınan metin gelir. Tanıma hizmeti sesi kendi gizlilik koşullarına göre işleyebilir.
+        </p>
+
         <h2>5. Veri Aktarımı ve Paylaşımı</h2>
         <p>
           Uygulama, verileri şirketin kendi sunucularına <strong>api.teknoiklimlendirme.com</strong> adresi üzerinden HTTPS

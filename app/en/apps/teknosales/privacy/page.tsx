@@ -199,6 +199,57 @@ export default function EnglishPrivacyPage() {
           notifications.
         </p>
 
+        <h2>4a. AI Assistant (Claude)</h2>
+        <p>
+          In versions of the App that include the assistant, users who have been granted access can use an AI assistant.
+          When you use it, the following is sent through the company server
+          (<strong>api.teknoiklimlendirme.com</strong>) to the Claude API of Anthropic, PBC (USA):
+        </p>
+        <ul>
+          <li>The messages you type or dictate</li>
+          <li>
+            The photos and PDF pages you attach (for example cheques, promissory notes, bank receipts, product lists),
+            which may contain third parties&apos; names, account and tax details
+          </li>
+          <li>
+            The company data needed to answer (customer names and codes, contact and tax details, balances and
+            transactions, cheques and notes, stock and prices, quotes and orders); for sole proprietorships the tax number
+            may be the Turkish national ID number
+          </li>
+          <li>The date, your user role and information about the screen you are on</li>
+          <li>
+            While the assistant carries out a task in the app, everything shown on the screen that is open or that it opens
+            (including phone numbers, addresses, amounts, costs, notes and messages)
+          </li>
+        </ul>
+        <p>
+          The assistant can open screens in the app, tap and fill in fields. It does not read the sign-in, security, card
+          payment or permission screens; password fields and Turkish national ID numbers are masked when it reads a screen.
+          It never saves or sends a document by itself; you press Save, Issue, Send and Delete.
+        </p>
+        <p>
+          Anthropic processes this data on the company&apos;s behalf to generate replies. Under Anthropic&apos;s
+          commercial API terms the data is not used for model training without express permission; inputs and outputs are
+          deleted within 30 days as a rule and may be kept longer for suspected usage policy violations or legal
+          requirements (<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic&apos;s explanation</a>).
+        </p>
+        <p>
+          Conversations and attached images are stored on the company server until you delete them from &ldquo;Eski
+          konuşmalar&rdquo; (past conversations). Deleting removes the conversation record on the company server; records
+          on Anthropic&apos;s side follow the period above.
+        </p>
+        <p>
+          Replies may be wrong, so check them. You can report an inappropriate reply with the flag icon below it
+          (&ldquo;Yanıtı bildir&rdquo;). The reported reply, your note, your user number and your role are also saved on
+          the company server for review; deleting the conversation does not remove this report.
+        </p>
+        <p>
+          The App does not request camera or microphone permission for the assistant: photos are added with the
+          phone&apos;s own camera app or photo picker, and only the image you take or choose reaches the App. Dictation
+          uses the phone&apos;s speech recognition service; no audio reaches the App or the company server, only the
+          recognised text. The recognition service may process audio under its own privacy terms.
+        </p>
+
         <h2>5. Data Transfer and Sharing</h2>
         <p>
           The App transmits data to the company&apos;s own servers at <strong>api.teknoiklimlendirme.com</strong> over the
