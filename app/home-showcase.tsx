@@ -27,7 +27,7 @@ const l = (tr: string, en: string): L => ({ tr, en });
 type Chip = { label: L; live?: boolean };
 
 type Visual =
-  | { kind: "phones"; shots: string[] }
+  | { kind: "phones"; shots: string[]; height?: number }
   | { kind: "site"; src: string; host: string }
   | { kind: "icon"; src: string }
   | { kind: "shots"; srcs: string[] };
@@ -129,13 +129,30 @@ const SLIDES: Slide[] = [
     visual: { kind: "icon", src: "/images/showcase/halka-icon.webp" }
   },
   {
+    id: "arena2d",
+    accent: "#3a7bd8",
+    eyebrow: l("Oyun · Tepeden nişancı · iPhone", "Game · Top-down shooter · iPhone"),
+    name: "ARENA 2D",
+    body: l(
+      "İki başparmakla oynanan hızlı bir tepeden bakışlı nişancı: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada seni bir boss bekliyor. Çevrimdışı oynanır, hesap gerekmez.",
+      "A fast twin-stick top-down shooter: clear every room, grab the key and walk through the door, with a boss waiting every fifth room. Plays offline, no account needed."
+    ),
+    chips: [{ label: l("iOS · Yakında", "iOS · Soon") }],
+    ctas: [{ label: l("Oyunlar", "Games"), href: "/games/", primary: true }],
+    visual: {
+      kind: "phones",
+      height: 1200,
+      shots: ["/images/showcase/arena2d-1.webp", "/images/showcase/arena2d-3.webp", "/images/showcase/arena2d-2.webp"]
+    }
+  },
+  {
     id: "arena3d",
     accent: "#d8573b",
     eyebrow: l("Oyun · 3B aksiyon", "Game · 3D action"),
     name: "ARENA 3D",
     body: l(
-      "ARENA'nın omuz arkası kameralı 3B sürümü: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada bir boss var. Geliştirme sürüyor.",
-      "The over-the-shoulder 3D take on ARENA: clear the rooms, grab the key, walk through the door; a boss waits every fifth room. In development."
+      "ARENA'nın omuz arkası kameralı 3B sürümü: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada bir boss var. Açık dünyada gezip kamp ve bina temizle. Geliştirme sürüyor.",
+      "The over-the-shoulder 3D take on ARENA: clear the rooms, grab the key, walk through the door; a boss waits every fifth room. Roam an open world and clear camps and buildings. In development."
     ),
     chips: [{ label: l("Geliştirme aşamasında", "In development") }],
     ctas: [{ label: l("Oyunlar", "Games"), href: "/games/", primary: true }],
@@ -210,7 +227,7 @@ function Visual({ v, first }: { v: Visual; first: boolean }) {
             src={src}
             alt=""
             width={540}
-            height={1099}
+            height={v.height ?? 1099}
             loading={lazy}
             decoding="async"
           />
