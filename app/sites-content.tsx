@@ -140,6 +140,35 @@ const balimCopy = {
   }
 };
 
+
+/**
+ * gumrah.app — the web side of the Gümrah product. The root address is a plain
+ * welcome gate; each firm's web client lives on its own sub-domain and needs a
+ * login, so there is no public screenshot — the preview card carries the app icon.
+ */
+const gumrahAppCopy = {
+  tr: {
+    cardEyebrow: "Web platformu · Gümrah Saha",
+    siteName: "gumrah.app",
+    cardBody:
+      "Gümrah Saha'nın web ve lisans altyapısı. Her firma, kendi adresinde (firmakodu.gumrah.app) satış, cari, stok ve tahsilat ekranlarına tarayıcıdan ulaşır; mobil ve masaüstü uygulamalarla aynı sunucuya bağlanır.",
+    appCta: "Gümrah Saha uygulaması",
+    previewLabel: "Web platformu",
+    previewMeta: "gumrah.app",
+    previewAlt: "Gümrah Saha simgesi"
+  },
+  en: {
+    cardEyebrow: "Web platform · Gümrah Saha",
+    siteName: "gumrah.app",
+    cardBody:
+      "The web and licensing backbone of Gümrah Saha. Each firm reaches its sales, accounts, stock and collection screens from the browser at its own address (firmcode.gumrah.app), connected to the same server as the mobile and desktop apps.",
+    appCta: "Gümrah Saha app",
+    previewLabel: "Web platform",
+    previewMeta: "gumrah.app",
+    previewAlt: "Gümrah Saha icon"
+  }
+};
+
 /**
  * Site screenshots ship as a light/dark pair — `<base>.png` and
  * `<base>-dark.png` — and CSS shows whichever matches the active theme, the
@@ -195,6 +224,7 @@ export function SitesIndex({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const mt = mgumrahCopy[locale];
   const bt = balimCopy[locale];
+  const gt = gumrahAppCopy[locale];
 
   return (
     <main className="doc container">
@@ -316,6 +346,58 @@ export function SitesIndex({ locale }: { locale: Locale }) {
           label={t.previewLabel}
           meta="balim.cafe"
         />
+      </section>
+
+      <section
+        className="feat-grid"
+        aria-label={gt.siteName}
+        style={{ marginTop: "clamp(2rem, 5vw, 3.5rem)" }}
+      >
+        <article className="feat-card">
+          <div className="site-tile">
+            <div className="app-meta">
+              <span className="sub">{gt.cardEyebrow}</span>
+              <span className="name">{gt.siteName}</span>
+            </div>
+          </div>
+          <p>{gt.cardBody}</p>
+          <div className="platform-row" aria-label={t.platformsLabel}>
+            <a className="platform-chip live" href={links.gumrahApp} target="_blank" rel="noreferrer">
+              {t.platformWebLive}
+            </a>
+          </div>
+          <div className="actions-row">
+            <a className="btn primary" href={links.gumrahApp} target="_blank" rel="noreferrer">
+              {t.visitCta} <ArrowIcon />
+            </a>
+            <Link className="btn" href={`/${locale}/apps/gumrahsaha/`}>
+              {gt.appCta}
+            </Link>
+          </div>
+        </article>
+
+        <aside className="preview-card" aria-hidden="true">
+          <div className="grid-bg" />
+          <div className="preview-card-inner">
+            <img
+              src="/images/gumrahsaha-icon.png"
+              alt={gt.previewAlt}
+              width={512}
+              height={512}
+              loading="lazy"
+              decoding="async"
+              style={{
+                width: "clamp(120px, 45%, 176px)",
+                height: "auto",
+                filter: "drop-shadow(0 24px 48px rgba(0, 0, 0, 0.2))"
+              }}
+            />
+            <div className="preview-meta">
+              <span>{gt.previewLabel}</span>
+              <span lang="en">{gt.previewMeta}</span>
+            </div>
+          </div>
+        </aside>
       </section>
     </main>
   );

@@ -48,6 +48,8 @@ export const links = {
   windowsDownload: "https://mgumrah.com/teknosales/releases/TeknoSales-win-Setup.exe",
   email: "support@mgumrah.com",
   domain: "mgumrah.com",
+  /** Gümrah ürün platformu: web istemcileri firma alt alan adlarında, kök adres karşılama kapısı. */
+  gumrahApp: "https://gumrah.app",
   sevcanhomeLive: "https://sevcanhome.com",
   sevcanhomeRepo: "https://github.com/MGumrah/sevcanhome-site",
   mgumrahLive: "https://mgumrah.com",

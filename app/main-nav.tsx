@@ -15,7 +15,9 @@ const NAV = {
     sitesHref: "/tr/sites/",
     sitesLabel: "Web Siteleri",
     gamesHref: "/tr/games/",
-    gamesLabel: "Oyunlar"
+    gamesLabel: "Oyunlar",
+    contactHref: "/tr/#iletisim",
+    contactLabel: "İletişim"
   },
   en: {
     appsHref: "/en/apps/",
@@ -23,7 +25,9 @@ const NAV = {
     sitesHref: "/en/sites/",
     sitesLabel: "Websites",
     gamesHref: "/en/games/",
-    gamesLabel: "Games"
+    gamesLabel: "Games",
+    contactHref: "/en/#contact",
+    contactLabel: "Contact"
   }
 } as const;
 
@@ -44,6 +48,9 @@ export default function MainNav() {
       </Link>
       <Link className={`nav-link ${isGamesRoute ? "active" : ""}`} href={nav.gamesHref}>
         {nav.gamesLabel}
+      </Link>
+      <Link className="nav-link" href={nav.contactHref}>
+        {nav.contactLabel}
       </Link>
       <a className="icon-btn" href={links.github} aria-label="GitHub">
         <GithubIcon />

@@ -23,6 +23,14 @@ const copy = {
     arenaIconAlt: "ARENA 2D oyun simgesi",
     arenaBody:
       "İki başparmakla oynanan hızlı bir tepeden bakışlı nişancı oyunu: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada seni bir boss bekliyor. Çevrimdışı oynanır, hesap gerekmez.",
+    arena3dEyebrow: "3B aksiyon · Geliştirme aşamasında",
+    arena3dName: "ARENA 3D",
+    arena3dAlt: "ARENA 3D oyun içi görüntüsü",
+    arena3dBody:
+      "ARENA'nın omuz arkası kameralı 3B sürümü: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada seni bir boss bekliyor. Bıçak, bomba ve ilaçlarla savaş, kazandığın parayla karakterini geliştir.",
+    arena3dPlatform: "Geliştirme aşamasında",
+    arena3dPreviewLabel: "Omuz arkası aksiyon",
+    arena3dPreviewMeta: "Geliştirme aşamasında",
     platformsLabel: "Platformlar",
     arenaPlatform: "iOS · Yakında",
     privacyCta: "Gizlilik",
@@ -49,6 +57,14 @@ const copy = {
     arenaIconAlt: "ARENA 2D game icon",
     arenaBody:
       "A fast twin-stick top-down shooter: clear every room, grab the key and walk through the door, with a boss waiting every fifth room. Plays offline, no account needed.",
+    arena3dEyebrow: "3D action · In development",
+    arena3dName: "ARENA 3D",
+    arena3dAlt: "ARENA 3D gameplay screenshot",
+    arena3dBody:
+      "The over-the-shoulder 3D take on ARENA: clear every room, grab the key and walk through the door, with a boss waiting every fifth room. Fight with knives, bombs and medicine, and upgrade your character with the money you earn.",
+    arena3dPlatform: "In development",
+    arena3dPreviewLabel: "Over-the-shoulder action",
+    arena3dPreviewMeta: "In development",
     platformsLabel: "Platforms",
     arenaPlatform: "iOS · Soon",
     privacyCta: "Privacy",
@@ -183,6 +199,51 @@ export function GamesIndex({ locale }: { locale: Locale }) {
             <div className="preview-meta">
               <span>{t.previewLabel}</span>
               <span>{t.previewMeta}</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section
+        className="feat-grid"
+        aria-label={t.arena3dName}
+        style={{ marginTop: "clamp(2rem, 5vw, 3.5rem)" }}
+      >
+        <article className="feat-card">
+          <div className="site-tile">
+            <div className="app-meta">
+              <span className="sub">{t.arena3dEyebrow}</span>
+              <span className="name">{t.arena3dName}</span>
+            </div>
+          </div>
+          <p>{t.arena3dBody}</p>
+          {/* Not in any store yet and not playable by visitors: a status chip only, no links, and no
+              privacy/support pages exist for it. Add them (and the store badge) when it ships. */}
+          <div className="platform-row" aria-label={t.platformsLabel}>
+            <span className="platform-chip">{t.arena3dPlatform}</span>
+          </div>
+        </article>
+
+        <aside className="preview-card" aria-hidden="true">
+          <div className="grid-bg" />
+          <div className="preview-card-inner">
+            <img
+              src="/images/games/arena3d-1.webp"
+              alt={t.arena3dAlt}
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              style={{
+                width: "100%",
+                height: "auto",
+                borderRadius: "10px",
+                boxShadow: "0 24px 48px rgba(8, 24, 56, 0.28)"
+              }}
+            />
+            <div className="preview-meta">
+              <span>{t.arena3dPreviewLabel}</span>
+              <span>{t.arena3dPreviewMeta}</span>
             </div>
           </div>
         </aside>
