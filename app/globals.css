@@ -195,6 +195,7 @@ a { color: inherit; text-decoration: none; }
 .brand-name { font-size: 0.95rem; }
 
 .nav { display: flex; align-items: center; gap: 0.25rem; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
 .nav-link {
   position: relative;
   padding: 0.5rem 0.85rem;
@@ -3056,4 +3057,65 @@ html:has(.galeri-perde[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .sx-btn, .sx-icon-btn, .sx-dot::after, .browse-card { transition: none; }
   .sx-track { scroll-behavior: auto; }
+}
+
+/* ── Mobil üst menü: tek ince satır (≤56px) ───────────────────────────── */
+
+@media (max-width: 640px) {
+  .hdr-inner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    min-height: 3.25rem;
+  }
+  .hdr-inner > * { flex: 0 1 auto; min-width: 0; }
+  .brand { flex: 0 0 auto; }
+  /* Marka yazısı ekran okuyucuya açık kalır, görselde yalnız "M" işareti görünür. */
+  .brand-name {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 0.15rem;
+  }
+  /* Bağlantılar kaydırılabilir şerit; dil menüsü şeridin dışında kaldığı için kesilmez. */
+  .nav-links {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    /* flex-end + taşma, soldaki bağlantıyı erişilmez kılar; ilk öğenin auto kenar boşluğu aynı sağa yaslamayı verir. */
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 0.9rem);
+    mask-image: linear-gradient(to left, transparent 0, #000 0.9rem);
+  }
+  .nav-links > :first-child { margin-left: auto; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link { flex: 0 0 auto; padding: 0.45rem 0.55rem; font-size: 0.82rem; white-space: nowrap; }
+  .nav-social { display: none; }
+  .nav .icon-btn { width: 32px; height: 32px; flex: 0 0 auto; }
+  .nav .lang-btn { min-width: 40px; padding: 0 0.45rem; }
+  .brand-mark { width: 28px; height: 28px; }
+
+  /* Vitrin noktaları ve denetimler tek satırda kalır (320–430 px). */
+  .sx-bar { flex-wrap: nowrap; }
+  .sx-dots { flex-wrap: nowrap; min-width: 0; gap: 0; }
+  .sx-dot { width: clamp(14px, calc((100vw - 190px) / 9), 20px); flex: 0 0 auto; }
+  .sx-ctrl { flex: 0 0 auto; gap: 0.25rem; }
+  .sx-icon-btn { width: 34px; height: 34px; }
+}
+@media (max-width: 360px) {
+  .sx-icon-btn { width: 32px; height: 32px; }
+  .nav-link { padding: 0.45rem 0.45rem; font-size: 0.8rem; }
 }

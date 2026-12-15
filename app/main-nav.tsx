@@ -40,22 +40,24 @@ export default function MainNav() {
 
   return (
     <nav className="nav" aria-label="Ana menü">
-      <Link className={`nav-link ${isAppsRoute ? "active" : ""}`} href={nav.appsHref}>
-        {nav.appsLabel}
-      </Link>
-      <Link className={`nav-link ${isSitesRoute ? "active" : ""}`} href={nav.sitesHref}>
-        {nav.sitesLabel}
-      </Link>
-      <Link className={`nav-link ${isGamesRoute ? "active" : ""}`} href={nav.gamesHref}>
-        {nav.gamesLabel}
-      </Link>
-      <Link className="nav-link" href={nav.contactHref}>
-        {nav.contactLabel}
-      </Link>
-      <a className="icon-btn" href={links.github} aria-label="GitHub">
+      <div className="nav-links">
+        <Link className={`nav-link ${isAppsRoute ? "active" : ""}`} href={nav.appsHref}>
+          {nav.appsLabel}
+        </Link>
+        <Link className={`nav-link ${isSitesRoute ? "active" : ""}`} href={nav.sitesHref}>
+          {nav.sitesLabel}
+        </Link>
+        <Link className={`nav-link ${isGamesRoute ? "active" : ""}`} href={nav.gamesHref}>
+          {nav.gamesLabel}
+        </Link>
+        <Link className="nav-link" href={nav.contactHref}>
+          {nav.contactLabel}
+        </Link>
+      </div>
+      <a className="icon-btn nav-social" href={links.github} aria-label="GitHub">
         <GithubIcon />
       </a>
-      <a className="icon-btn" href={links.youtube} aria-label="YouTube">
+      <a className="icon-btn nav-social" href={links.youtube} aria-label="YouTube">
         <YoutubeIcon />
       </a>
       <LanguageSwitcher />
