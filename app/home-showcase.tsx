@@ -150,7 +150,7 @@ const SLIDES: Slide[] = [
     visual: {
       kind: "phones",
       height: 1200,
-      shots: ["/images/showcase/arena2d-1.webp", "/images/showcase/arena2d-3.webp", "/images/showcase/arena2d-2.webp"]
+      shots: ["/images/showcase/arena2d-1-v2.webp", "/images/showcase/arena2d-3-v2.webp", "/images/showcase/arena2d-2-v2.webp"]
     }
   },
   {
@@ -164,7 +164,7 @@ const SLIDES: Slide[] = [
     ),
     chips: [{ label: l("Geliştirme aşamasında", "In development") }],
     ctas: [{ label: l("Oyunlar", "Games"), href: "/games/", primary: true }],
-    visual: { kind: "shots", srcs: ["/images/games/arena3d-1.webp", "/images/games/arena3d-2.webp"] }
+    visual: { kind: "shots", srcs: ["/images/games/arena3d-1-v2.webp", "/images/games/arena3d-2-v2.webp"] }
   },
   {
     id: "sevcanhome",
@@ -180,7 +180,7 @@ const SLIDES: Slide[] = [
       { label: l("Detaylar", "Details"), href: "/sites/sevcanhome/", primary: true },
       { label: l("Siteyi aç", "Visit site"), href: "https://sevcanhome.com", external: true }
     ],
-    visual: { kind: "site", src: "/images/showcase/sevcanhome.webp", host: "sevcanhome.com" }
+    visual: { kind: "site", src: "/images/showcase/sevcanhome-v2.webp", host: "sevcanhome.com" }
   },
   {
     id: "balim",
@@ -196,7 +196,7 @@ const SLIDES: Slide[] = [
       { label: l("Detaylar", "Details"), href: "/sites/balim/", primary: true },
       { label: l("Siteyi aç", "Visit site"), href: "https://balim.cafe", external: true }
     ],
-    visual: { kind: "site", src: "/images/showcase/balim.webp", host: "balim.cafe" }
+    visual: { kind: "site", src: "/images/showcase/balim-v2.webp", host: "balim.cafe" }
   }
 ];
 

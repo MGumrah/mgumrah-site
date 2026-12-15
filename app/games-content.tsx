@@ -228,7 +228,7 @@ export function GamesIndex({ locale }: { locale: Locale }) {
           <div className="grid-bg" />
           <div className="preview-card-inner">
             <img
-              src="/images/games/arena3d-1.webp"
+              src="/images/games/arena3d-1-v2.webp"
               alt={t.arena3dAlt}
               width={1280}
               height={720}
