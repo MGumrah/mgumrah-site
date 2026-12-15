@@ -149,8 +149,8 @@ const SLIDES: Slide[] = [
     ctas: [{ label: l("Oyunlar", "Games"), href: "/games/", primary: true }],
     visual: {
       kind: "phones",
-      height: 1200,
-      shots: ["/images/showcase/arena2d-1-v2.webp", "/images/showcase/arena2d-3-v2.webp", "/images/showcase/arena2d-2-v2.webp"]
+      height: 1170,
+      shots: ["/images/showcase/arena2d-savas.webp", "/images/showcase/arena2d-menu.webp", "/images/showcase/arena2d-boss.webp"]
     }
   },
   {
