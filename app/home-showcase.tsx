@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "./icons";
-import { halkaLinks } from "./site-config";
+import { halkaLinks, links } from "./site-config";
 import type { Locale } from "./locale";
 
 /**
@@ -15,10 +15,11 @@ import type { Locale } from "./locale";
  * vitrin ekranda değilken ve kullanıcı bir kez dokunduktan sonra durur.
  * `prefers-reduced-motion` açıksa hiç başlamaz ve geçişler anlıktır.
  *
- * Görseller yalnız sitede var olanlardır: üç iş uygulaması için kişisel verisi
- * bulanıklaştırılmış ekran turu görüntüleri (public/images/screens), iki site
- * önizlemesi, ARENA 3D oyun içi görüntüleri; Tomar ve Halka Rush için mağaza
- * ikonu (ekran görüntüsü sitede yok, uydurulmadı).
+ * Görseller gerçektir: Tekno Satış ve Tekno Portal için kişisel verisi
+ * bulanıklaştırılmış ekran turu görüntüleri (public/images/screens), canlı
+ * sitelerin (sevcanhome.com, balim.cafe, gumrah.app) tarayıcı görüntüleri,
+ * Tomar'ın mağaza betiğiyle üretilen örnek-belgeli pencere görüntüsü, Halka Rush'ın
+ * App Store ekran görüntüleri, ARENA 2D ve ARENA 3D oyun içi görüntüleri.
  */
 
 type L = { tr: string; en: string };
@@ -96,8 +97,11 @@ const SLIDES: Slide[] = [
       { label: l("Android · Yakında", "Android · Soon") },
       { label: l("iOS · Yakında", "iOS · Soon") }
     ],
-    ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/gumrahsaha/", primary: true }],
-    visual: { kind: "phones", shots: [scr("gumrahsaha", "home"), scr("gumrahsaha", "pano1"), scr("gumrahsaha", "cariler")] }
+    ctas: [
+      { label: l("Uygulamayı incele", "View the app"), href: "/apps/gumrahsaha/", primary: true },
+      { label: l("Siteyi aç", "Visit site"), href: links.gumrahApp, external: true }
+    ],
+    visual: { kind: "site", src: "/images/showcase/gumrahapp.webp", host: "gumrah.app" }
   },
   {
     id: "tomar",
@@ -110,7 +114,7 @@ const SLIDES: Slide[] = [
     ),
     chips: [{ label: l("Windows · Yayında", "Windows · Live"), live: true }],
     ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/tomar/", primary: true }],
-    visual: { kind: "icon", src: "/images/showcase/tomar-icon.webp" }
+    visual: { kind: "site", src: "/images/showcase/tomar-pencere.webp", host: "Tomar PDF" }
   },
   {
     id: "halka",
@@ -126,7 +130,11 @@ const SLIDES: Slide[] = [
       { label: l("App Store", "App Store"), href: halkaLinks.appStore, external: true, primary: true },
       { label: l("Tüm oyunlar", "All games"), href: "/games/" }
     ],
-    visual: { kind: "icon", src: "/images/showcase/halka-icon.webp" }
+    visual: {
+      kind: "phones",
+      height: 1173,
+      shots: ["/images/showcase/halka-1.webp", "/images/showcase/halka-2.webp", "/images/showcase/halka-3.webp"]
+    }
   },
   {
     id: "arena2d",
