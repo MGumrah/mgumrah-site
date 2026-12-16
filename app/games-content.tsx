@@ -13,6 +13,7 @@ const copy = {
     halkaEyebrow: "Refleks · iPhone ve iPad",
     halkaName: "Halka Rush",
     halkaIconAlt: "Halka Rush oyun simgesi",
+    halkaShotsAlt: "Halka Rush ekran görüntüleri: oyun, ana menü ve mağaza",
     halkaBody:
       "Tek parmakla oynanan hızlı bir refleks oyunu: top iki halka arasında dönerken ekrana dokunup iç ve dış halka arasında geç, kırmızı yaylardan kaç, altınları topla. Çevrimdışı oynanır, hesap gerekmez.",
     halkaPlatform: "iOS · Yayında",
@@ -21,6 +22,7 @@ const copy = {
     arenaEyebrow: "Tepeden nişancı · iPhone",
     arenaName: "ARENA 2D",
     arenaIconAlt: "ARENA 2D oyun simgesi",
+    arenaShotsAlt: "ARENA 2D ekran görüntüleri: savaş, ana menü ve boss uyarısı",
     arenaBody:
       "İki başparmakla oynanan hızlı bir tepeden bakışlı nişancı oyunu: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada seni bir boss bekliyor. Çevrimdışı oynanır, hesap gerekmez.",
     arena3dEyebrow: "3B aksiyon · Geliştirme aşamasında",
@@ -47,6 +49,7 @@ const copy = {
     halkaEyebrow: "Reflex · iPhone and iPad",
     halkaName: "Halka Rush",
     halkaIconAlt: "Halka Rush game icon",
+    halkaShotsAlt: "Halka Rush screenshots: gameplay, main menu and shop",
     halkaBody:
       "A fast one-finger reflex game: your ball circles between two rings; tap to switch between the inner and outer ring, dodge the red arcs and collect gold. Plays offline, no account needed.",
     halkaPlatform: "iOS · Live",
@@ -55,6 +58,7 @@ const copy = {
     arenaEyebrow: "Top-down shooter · iPhone",
     arenaName: "ARENA 2D",
     arenaIconAlt: "ARENA 2D game icon",
+    arenaShotsAlt: "ARENA 2D screenshots: combat, main menu and boss warning",
     arenaBody:
       "A fast twin-stick top-down shooter: clear every room, grab the key and walk through the door, with a boss waiting every fifth room. Plays offline, no account needed.",
     arena3dEyebrow: "3D action · In development",
@@ -125,17 +129,13 @@ export function GamesIndex({ locale }: { locale: Locale }) {
           <div className="grid-bg" />
           <div className="preview-card-inner">
             <img
-              src="/images/halka-icon.png"
-              alt=""
-              width={512}
-              height={512}
+              src="/images/games/halka-ekran.webp"
+              alt={t.halkaShotsAlt}
+              width={1040}
+              height={845}
               loading="lazy"
               decoding="async"
-              style={{
-                width: "clamp(120px, 45%, 176px)",
-                height: "auto",
-                filter: "drop-shadow(0 24px 48px rgba(8, 24, 56, 0.22))"
-              }}
+              style={{ width: "100%", height: "auto", filter: "drop-shadow(0 24px 48px rgba(8, 24, 56, 0.28))" }}
             />
             <div className="preview-meta">
               <span>{t.halkaPreviewLabel}</span>
@@ -154,7 +154,7 @@ export function GamesIndex({ locale }: { locale: Locale }) {
           <div className="app-tile">
             <img
               className="app-tile-icon lg"
-              src="/images/arena2d-icon.png"
+              src="/images/arena2d-icon-v2.png"
               alt={t.arenaIconAlt}
               width={512}
               height={512}
@@ -184,17 +184,13 @@ export function GamesIndex({ locale }: { locale: Locale }) {
           <div className="grid-bg" />
           <div className="preview-card-inner">
             <img
-              src="/images/arena2d-icon.png"
-              alt=""
-              width={512}
-              height={512}
+              src="/images/games/arena2d-ekran.webp"
+              alt={t.arenaShotsAlt}
+              width={1040}
+              height={843}
               loading="lazy"
               decoding="async"
-              style={{
-                width: "clamp(120px, 45%, 176px)",
-                height: "auto",
-                filter: "drop-shadow(0 24px 48px rgba(8, 24, 56, 0.22))"
-              }}
+              style={{ width: "100%", height: "auto", filter: "drop-shadow(0 24px 48px rgba(8, 24, 56, 0.28))" }}
             />
             <div className="preview-meta">
               <span>{t.previewLabel}</span>

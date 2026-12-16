@@ -142,9 +142,9 @@ const balimCopy = {
 
 
 /**
- * gumrah.app — the web side of the Gümrah product. The root address is a plain
- * welcome gate; each firm's web client lives on its own sub-domain and needs a
- * login, so there is no public screenshot — the preview card carries the app icon.
+ * gumrah.app — the web side of the Gümrah product. The root address is the public
+ * landing page (that is what the preview shows); each firm's web client lives on
+ * its own sub-domain and needs a login.
  */
 const gumrahAppCopy = {
   tr: {
@@ -155,7 +155,7 @@ const gumrahAppCopy = {
     appCta: "Gümrah Saha uygulaması",
     previewLabel: "Web platformu",
     previewMeta: "gumrah.app",
-    previewAlt: "Gümrah Saha simgesi"
+    previewAlt: "gumrah.app sitesi — anasayfa önizleme"
   },
   en: {
     cardEyebrow: "Web platform · Gümrah Saha",
@@ -165,13 +165,13 @@ const gumrahAppCopy = {
     appCta: "Gümrah Saha app",
     previewLabel: "Web platform",
     previewMeta: "gumrah.app",
-    previewAlt: "Gümrah Saha icon"
+    previewAlt: "gumrah.app website — homepage preview"
   }
 };
 
 /**
- * Site screenshots ship as a light/dark pair — `<base>.png` and
- * `<base>-dark.png` — and CSS shows whichever matches the active theme, the
+ * Site screenshots ship as a light/dark pair — `<base>.webp` and
+ * `<base>-dark.webp` — and CSS shows whichever matches the active theme, the
  * same way .phone-img works for the app mockups. Shared by the index and both
  * detail pages so the pairing lives in one place.
  */
@@ -194,7 +194,7 @@ function SitePreview({
       <div className="preview-card-inner">
         <img
           className="site-img is-light"
-          src={`${base}.png`}
+          src={`${base}.webp`}
           alt={alt}
           width={1040}
           height={650}
@@ -203,7 +203,7 @@ function SitePreview({
         />
         <img
           className="site-img is-dark"
-          src={`${base}-dark.png`}
+          src={`${base}-dark.webp`}
           alt={alt}
           width={1040}
           height={650}
@@ -266,7 +266,7 @@ export function SitesIndex({ locale }: { locale: Locale }) {
         </article>
 
         <SitePreview
-          base="/images/sevcanhome-preview"
+          base="/images/sevcanhome-preview-v2"
           alt={t.previewAlt}
           label={t.previewLabel}
           meta={t.previewPlatforms}
@@ -305,7 +305,7 @@ export function SitesIndex({ locale }: { locale: Locale }) {
         </article>
 
         <SitePreview
-          base="/images/mgumrah-preview"
+          base="/images/mgumrah-preview-v2"
           alt={locale === "tr" ? "mgumrah.com sitesi — anasayfa önizleme" : "mgumrah.com website — homepage preview"}
           label={t.previewLabel}
           meta="mgumrah.com"
@@ -341,7 +341,7 @@ export function SitesIndex({ locale }: { locale: Locale }) {
         </article>
 
         <SitePreview
-          base="/images/balim-preview"
+          base="/images/balim-preview-v2"
           alt={bt.previewAlt}
           label={t.previewLabel}
           meta="balim.cafe"
@@ -376,28 +376,12 @@ export function SitesIndex({ locale }: { locale: Locale }) {
           </div>
         </article>
 
-        <aside className="preview-card" aria-hidden="true">
-          <div className="grid-bg" />
-          <div className="preview-card-inner">
-            <img
-              src="/images/gumrahsaha-icon.png"
-              alt={gt.previewAlt}
-              width={512}
-              height={512}
-              loading="lazy"
-              decoding="async"
-              style={{
-                width: "clamp(120px, 45%, 176px)",
-                height: "auto",
-                filter: "drop-shadow(0 24px 48px rgba(0, 0, 0, 0.2))"
-              }}
-            />
-            <div className="preview-meta">
-              <span>{gt.previewLabel}</span>
-              <span lang="en">{gt.previewMeta}</span>
-            </div>
-          </div>
-        </aside>
+        <SitePreview
+          base="/images/gumrahapp-preview-v2"
+          alt={gt.previewAlt}
+          label={gt.previewLabel}
+          meta={gt.previewMeta}
+        />
       </section>
     </main>
   );
@@ -458,7 +442,7 @@ export function SevcanHomeDetail({ locale }: { locale: Locale }) {
         </div>
 
         <SitePreview
-          base="/images/sevcanhome-preview"
+          base="/images/sevcanhome-preview-v2"
           alt={t.previewAlt}
           label={t.previewLabel}
           meta={t.previewPlatforms}
@@ -525,7 +509,7 @@ export function MgumrahDetail({ locale }: { locale: Locale }) {
         </div>
 
         <SitePreview
-          base="/images/mgumrah-preview"
+          base="/images/mgumrah-preview-v2"
           alt={locale === "tr" ? "mgumrah.com sitesi — anasayfa önizleme" : "mgumrah.com website — homepage preview"}
           label={t.previewLabel}
           meta="mgumrah.com"
@@ -588,7 +572,7 @@ export function BalimDetail({ locale }: { locale: Locale }) {
         </div>
 
         <SitePreview
-          base="/images/balim-preview"
+          base="/images/balim-preview-v2"
           alt={bt.previewAlt}
           label={t.previewLabel}
           meta="balim.cafe"
