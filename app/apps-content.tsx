@@ -31,7 +31,7 @@ const copy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewPlatforms: "iOS · Android",
-    previewAlt: "Tekno Satış uygulaması — iPhone önizleme",
+    previewAlt: "Tekno Satış ekranları: ana sayfa, raporlar ve araçlar",
     detailTitle: "Tekno Satış",
     detailIntro:
       "B2B satış operasyonlarında müşteri hesapları, finansal hareketler, tahsilat raporları ve ürün katalogları için geliştirilen tek mobil uygulama. iOS tarafında Tekno Sales, Türkçe kullanımda Tekno Satış adıyla yer alır.",
@@ -122,7 +122,7 @@ const copy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewPlatforms: "iOS · Android",
-    previewAlt: "Tekno Sales app — iPhone preview",
+    previewAlt: "Tekno Sales screens: home, reports and tools",
     detailTitle: "Tekno Sales",
     detailIntro:
       "A single mobile app for B2B sales operations, customer accounts, financial activity, collection reports, and product catalogs. It appears as Tekno Sales in English and Tekno Satış in Turkish.",
@@ -210,7 +210,7 @@ const portalCopy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewMeta: "iOS · Android · Windows",
-    previewAlt: "Tekno Portal uygulama simgesi",
+    previewAlt: "Tekno Portal ekranları: ana sayfa, işlemler ve kataloglar",
     detailCta: "Detaylara bak",
     privacyCta: "Gizlilik",
     supportCta: "Destek",
@@ -370,7 +370,7 @@ const portalCopy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewMeta: "iOS · Android · Windows",
-    previewAlt: "Tekno Portal app icon",
+    previewAlt: "Tekno Portal screens: home, actions and catalogs",
     detailCta: "View details",
     privacyCta: "Privacy",
     supportCta: "Support",
@@ -542,7 +542,7 @@ const gumrahSahaCopy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewMeta: "Android · iOS · Web · Windows",
-    previewAlt: "Gümrah Saha uygulama simgesi",
+    previewAlt: "Gümrah Saha ekranları: ana sayfa, arama ve patron ekranı",
     detailCta: "Detaylara bak",
     privacyCta: "Gizlilik",
     supportCta: "Destek",
@@ -656,7 +656,7 @@ const gumrahSahaCopy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewMeta: "Android · iOS · Web · Windows",
-    previewAlt: "Gümrah Saha app icon",
+    previewAlt: "Gümrah Saha screens: home, search and owner dashboard",
     detailCta: "View details",
     privacyCta: "Privacy",
     supportCta: "Support",
@@ -775,7 +775,7 @@ const tomarCopy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewMeta: "PDF · Windows",
-    previewAlt: "Tomar uygulama simgesi",
+    previewAlt: "Tomar penceresi: açık bir PDF belgesi",
     detailCta: "Detaylara bak",
     privacyCta: "Gizlilik",
     supportCta: "Destek",
@@ -833,7 +833,7 @@ const tomarCopy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewMeta: "PDF · Windows",
-    previewAlt: "Tomar app icon",
+    previewAlt: "The Tomar window with a PDF document open",
     detailCta: "View details",
     privacyCta: "Privacy",
     supportCta: "Support",
@@ -942,21 +942,23 @@ export function AppsIndex({ locale }: { locale: Locale }) {
           <div className="preview-card-inner">
             <img
               className="phone-img is-light"
-              src="/images/teknosales-device.png"
+              src="/images/apps/teknosales-ekran.webp"
               alt={t.previewAlt}
-              width={720}
-              height={960}
+              width={1040}
+              height={845}
               loading="lazy"
               decoding="async"
+              style={{ width: "100%" }}
             />
             <img
               className="phone-img is-dark"
-              src="/images/teknosales-device-dark.png"
+              src="/images/apps/teknosales-ekran-dark.webp"
               alt={t.previewAlt}
-              width={720}
-              height={960}
+              width={1040}
+              height={845}
               loading="lazy"
               decoding="async"
+              style={{ width: "100%" }}
             />
             <div className="preview-meta">
               <span>{t.previewLabel}</span>
@@ -1008,17 +1010,24 @@ export function AppsIndex({ locale }: { locale: Locale }) {
           <div className="grid-bg" />
           <div className="preview-card-inner">
             <img
-              src="/images/teknoportal-icon.png"
+              className="phone-img is-light"
+              src="/images/apps/teknoportal-ekran.webp"
               alt={tp.previewAlt}
-              width={512}
-              height={512}
+              width={1040}
+              height={845}
               loading="lazy"
               decoding="async"
-              style={{
-                width: "clamp(120px, 45%, 176px)",
-                height: "auto",
-                filter: "drop-shadow(0 24px 48px rgba(4, 40, 20, 0.18))"
-              }}
+              style={{ width: "100%" }}
+            />
+            <img
+              className="phone-img is-dark"
+              src="/images/apps/teknoportal-ekran-dark.webp"
+              alt={tp.previewAlt}
+              width={1040}
+              height={845}
+              loading="lazy"
+              decoding="async"
+              style={{ width: "100%" }}
             />
             <div className="preview-meta">
               <span>{tp.previewLabel}</span>
@@ -1074,17 +1083,24 @@ export function AppsIndex({ locale }: { locale: Locale }) {
           <div className="grid-bg" />
           <div className="preview-card-inner">
             <img
-              src="/images/gumrahsaha-icon.png"
+              className="phone-img is-light"
+              src="/images/apps/gumrahsaha-ekran.webp"
               alt={tg.previewAlt}
-              width={512}
-              height={512}
+              width={1040}
+              height={845}
               loading="lazy"
               decoding="async"
-              style={{
-                width: "clamp(120px, 45%, 176px)",
-                height: "auto",
-                filter: "drop-shadow(0 24px 48px rgba(0, 0, 0, 0.2))"
-              }}
+              style={{ width: "100%" }}
+            />
+            <img
+              className="phone-img is-dark"
+              src="/images/apps/gumrahsaha-ekran-dark.webp"
+              alt={tg.previewAlt}
+              width={1040}
+              height={845}
+              loading="lazy"
+              decoding="async"
+              style={{ width: "100%" }}
             />
             <div className="preview-meta">
               <span>{tg.previewLabel}</span>
@@ -1134,15 +1150,16 @@ export function AppsIndex({ locale }: { locale: Locale }) {
           <div className="grid-bg" />
           <div className="preview-card-inner">
             <img
-              src="/images/tomar-icon.png"
+              src="/images/showcase/tomar-pencere.webp"
               alt={tt.previewAlt}
-              width={256}
-              height={256}
+              width={1040}
+              height={650}
               loading="lazy"
               decoding="async"
               style={{
-                width: "clamp(120px, 45%, 176px)",
+                width: "100%",
                 height: "auto",
+                borderRadius: "10px",
                 filter: "drop-shadow(0 24px 48px rgba(20, 8, 0, 0.18))"
               }}
             />

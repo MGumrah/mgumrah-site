@@ -2,7 +2,7 @@
  * Screen-by-screen tours of the three business apps. Pure data: apps-content
  * stays untouched and screens-content.tsx renders whatever is listed here.
  *
- * Images live in /public/images/screens/<slug>/<name>.webp (light theme) and
+ * Images live in /public/images/screens/v2/<slug>/<name>.webp (light theme) and
  * <name>-dark.webp (dark theme); the page shows the one matching the site
  * theme. They are portrait captures from the Android debug builds, status and
  * navigation bars cropped off, with customer names, amounts and other real
@@ -57,7 +57,6 @@ export const teknoSalesTour: TourApp = {
   name: l("Tekno Satış", "Tekno Sales"),
   icon: "/images/teknosales-icon.png",
   iconSize: 1024,
-  lightOnly: ["patron"],
   intro: l(
     "Tekno Satış'ın menüsündeki her ekran, ne işe yaradığını anlatan kısa bir cümleyle. Menü dört sekmeden oluşur: Anasayfa, Araçlar, Raporlar ve Profil.",
     "Every screen in Tekno Sales' menu, with a short sentence on what it is for. The menu has four tabs: Home, Tools, Reports and Profile."
@@ -75,8 +74,8 @@ export const teknoSalesTour: TourApp = {
           id: "home",
           title: l("Ana sayfa", "Home screen"),
           text: l(
-            "Girişten sonra ilk açılan ekran. Toplam cari, borç ve alacak özeti ile rolüne göre sıralanan işlem kartları.",
-            "The first screen after sign-in: total accounts, debt and receivables, then the action cards your role allows."
+            "Girişten sonra ilk açılan ekran. Üstte arama kutusu, bu ayın net satışı ve cari, borç, alacak özeti; altında hızlı işlemler, bekleyen işler ve rolüne göre sıralanan kartlar.",
+            "The first screen after sign-in: a search box, this month's net sales and the account, debt and receivable totals, then quick actions, pending work and the cards your role allows."
           ),
           images: ["home", "home2"]
         },
@@ -84,10 +83,9 @@ export const teknoSalesTour: TourApp = {
           id: "patron",
           title: l("Patron Ekranı", "Owner dashboard"),
           text: l(
-            "Yönetici rollerinde ana sayfanın üstünde kasa, banka, çek-senet ve cari özeti görünür. Patron Ekranı kartı kredi ve cari ayrıntısına da açılır.",
-            "For management roles the top of the home screen shows cash, bank, cheques and notes, and receivables. The Owner dashboard card opens credit and account detail too."
-          ),
-          images: ["patron"]
+            "Yönetici rollerinde Patron Ekranı kartı kasa, banka, çek-senet, kredi ve cari özetini tek panoda toplar.",
+            "For management roles the Owner dashboard card gathers cash, bank, cheques and notes, loans and accounts on one board."
+          )
         }
       ]
     },
@@ -154,8 +152,8 @@ export const teknoSalesTour: TourApp = {
           id: "bekirs",
           title: l("İrsaliyeler", "Waybills"),
           text: l(
-            "Faturaya dönüşmemiş satış ve iade irsaliyeleri iki sekmede. Yeni irsaliye bu ekrandan kesilir.",
-            "Waybills not yet invoiced, with sales and returns on two tabs. New waybills are issued from here."
+            "Faturaya dönüşmemiş irsaliyeler: çıkış, giriş, iade ve gelen sekmeleri. Yeni irsaliye bu ekrandan kesilir.",
+            "Waybills not yet invoiced, on outgoing, incoming, return and received tabs. New waybills are issued from here."
           ),
           images: ["bekirs"]
         },
@@ -203,6 +201,16 @@ export const teknoSalesTour: TourApp = {
             "One-to-one, group and announcement messages with colleagues."
           ),
           images: ["mesajlar"]
+        },
+        {
+          id: "aranacak",
+          title: l("Aranacak Listesi", "Call List"),
+          text: l("Aranacak cariler, ödeme sözleri ve geciken ödemeler.", "Accounts to call, payment promises and overdue payments.")
+        },
+        {
+          id: "tirlar",
+          title: l("Gelen Tırlar", "Incoming Trucks"),
+          text: l("Yoldaki tırlar: gelecek ürünler ve tır içerikleri.", "Trucks on the way: incoming products and what each truck carries.")
         },
         {
           id: "nabiz",
@@ -318,6 +326,21 @@ export const teknoSalesTour: TourApp = {
             "Suggestions, complaints and bug reports from users; managers reply and mark them resolved."
           ),
           images: ["a-geribildirim"]
+        },
+        {
+          id: "kampanyalar",
+          title: l("Kampanyalar", "Campaigns"),
+          text: l("Güncel kampanya kâğıtları; tek dokunuşla paylaşılır.", "Current campaign sheets, shared in one tap.")
+        },
+        {
+          id: "hedefler",
+          title: l("Hedefler", "Targets"),
+          text: l("Plasiyer bazlı aylık ciro ve tahsilat hedefi.", "Monthly revenue and collection targets per sales rep.")
+        },
+        {
+          id: "havaleler",
+          title: l("Havaleler", "Bank Transfers"),
+          text: l("Gelen ve giden bütün havaleler.", "Every incoming and outgoing transfer.")
         }
       ]
     },
@@ -414,6 +437,21 @@ export const teknoSalesTour: TourApp = {
             "Same product, different brand: items are grouped, the system suggests matches, and you confirm or pair them by hand."
           ),
           images: ["muadil"]
+        },
+        {
+          id: "stok-degeri",
+          title: l("Stok Değeri", "Stock Value"),
+          text: l("Seçilen tarihteki stok değeri ve kategori kırılımı.", "Stock value on a chosen date, broken down by category.")
+        },
+        {
+          id: "kdv",
+          title: l("KDV Takip", "VAT Tracking"),
+          text: l("Aylık KDV: bu ay ödeme çıkar mı.", "Monthly VAT: whether a payment is due this month.")
+        },
+        {
+          id: "donusum",
+          title: l("Teklif Dönüşümü", "Quote Conversion"),
+          text: l("Kazanılan ve kaybedilen teklifler, plasiyer kırılımıyla.", "Quotes won and lost, by sales rep.")
         }
       ]
     },
@@ -844,6 +882,11 @@ export const gumrahSahaTour: TourApp = {
       ),
       layout: "list",
       items: [
+        {
+          id: "kampanyalar",
+          title: l("Kampanyalar", "Campaigns"),
+          text: l("Güncel kampanya kâğıtları; tek dokunuşla paylaşılır.", "Current campaign sheets, shared in one tap.")
+        },
         {
           id: "cari-rapor",
           title: l("Cari Raporları", "Account Reports"),

@@ -46,7 +46,7 @@ type Slide = {
   visual: Visual;
 };
 
-const scr = (app: string, name: string) => `/images/screens/${app}/${name}.webp`;
+const scr = (app: string, name: string) => `/images/screens/v2/${app}/${name}.webp`;
 
 const SLIDES: Slide[] = [
   {
@@ -64,7 +64,7 @@ const SLIDES: Slide[] = [
       { label: l("Windows · Yayında", "Windows · Live"), live: true }
     ],
     ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/teknosales/", primary: true }],
-    visual: { kind: "phones", shots: [scr("teknosales", "home"), scr("teknosales", "raporlar"), scr("teknosales", "teklifler")] }
+    visual: { kind: "phones", shots: [scr("teknosales", "raporlar"), scr("teknosales", "home"), scr("teknosales", "araclar")] }
   },
   {
     id: "teknoportal",
@@ -81,7 +81,7 @@ const SLIDES: Slide[] = [
       { label: l("Android · Kapalı test", "Android · Closed testing") }
     ],
     ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/teknoportal/", primary: true }],
-    visual: { kind: "phones", shots: [scr("teknoportal", "home"), scr("teknoportal", "ekstre"), scr("teknoportal", "katalog")] }
+    visual: { kind: "phones", shots: [scr("teknoportal", "home2"), scr("teknoportal", "home"), scr("teknoportal", "katalog")] }
   },
   {
     id: "gumrahsaha",

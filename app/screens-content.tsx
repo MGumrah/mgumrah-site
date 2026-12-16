@@ -41,7 +41,7 @@ function TourCard({ item, app, group, locale }: { item: TourItem; app: TourApp; 
       {shots.length > 0 && (
         <div className="tour-shots">
           {shots.map((name) => {
-            const base = `/images/screens/${app.slug}/${name}`;
+            const base = `/images/screens/v2/${app.slug}/${name}`;
             const alt = `${app.name[locale]} — ${item.title[locale]} ${t.shotAlt}`;
             const lightOnly = app.lightOnly?.includes(name);
             return (
