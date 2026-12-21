@@ -67,13 +67,7 @@ export const links = {
  * Windows'ta hangi yolun önerildiğini ise indirme sayfası belirler.
  */
 export const portalLinks = {
-  /**
-   * Portal'ın kendi Play listelemesi. /portal kısa linki Android'i buraya DEĞİL,
-   * kapalı testin opt-in sayfasına atlatır (`portalAndroidTest.optInUrl`):
-   * kapalı testte bu listeleme yalnız opt-in etmiş hesaba açılır, opt-in sayfası
-   * ise listedeki her hesaba çalışır. Track herkese açıldığı gün atlama hedefi
-   * (app/portal-redirect.tsx → PORTAL_STORE_URLS.android) buraya çevrilir.
-   */
+  /** Portal'ın kendi Play listelemesi — yayında (21.12.2026). /portal kısa linki Android'i buraya atlatır. */
   playStore: "https://play.google.com/store/apps/details?id=com.tekno.portal",
   /** Portal'ın kendi listelemesi — yayında. Uygulama yalnızca TR vitrininde. */
   appStore: "https://apps.apple.com/tr/app/tekno-portal/id6797911628",
@@ -101,81 +95,13 @@ export const portalLinks = {
 } as const;
 
 /**
- * Android kapalı testine giriş yolu — indirme sayfasının hangi ekranı
- * göstereceği.
- *
- * "form": ziyaretçi adresini bırakır, biri Play Console'daki E-POSTA LİSTESİNE
- *   ekler, ziyaretçi o ana kadar bekler. Bu adım otomatikleşmez: Play
- *   Developer API e-posta listelerini yönetmez, `edits.testers` yalnızca
- *   `googleGroups[]` alanını alır.
- * "grup": ziyaretçi GRUBA kendisi katılır ve o anda tester listesine girer.
- *   Hem bekleme hem elle ekleme adımı ortadan kalkar.
- *
- * ⚠ Bu değer bir tercih değil, Play Console → Test → Kapalı test → Test
- * kullanıcıları ekranındaki seçimin AYNASI. Play "E-posta listeleri"ndeyken
- * burayı "grup" yapmak, gruba katılan ziyaretçiyi tester OLMADAN Play'e yollar
- * ve tam da kaçınmak için var olduğu "bulunamadı" ekranına düşürür. Play
- * tarafı gruba geçirildiği gün burası "grup" olur — değişecek tek satır bu.
- *
- * Bugün "form" olmasının sebebi: kanalda hâlâ e-posta listeleri işaretli.
- * Liste tipini üretim başvurusunun 14 günlük penceresi işlerken değiştirmek
- * opt-in'leri düşürme riski taşıdığı için geçiş başvuru sonrasına bırakıldı.
- */
-export const portalAndroidTest: {
-  mode: "form" | "grup";
-  /** Grubun kendi sayfası — üye olmayan ziyaretçi burada "Gruba katıl" görür. */
-  groupUrl: string;
-  /** Sayfadaki "gruba katıl" butonunun gerçekte gittiği yer — bkz. aşağısı. */
-  joinUrl: string;
-  /** Play Console'a yazılan adres: tester listesinin grup yolundaki kimliği. */
-  groupEmail: string;
-  /** Teste opt-in sayfası. Grup üyeliği tek başına yetmez; 12/14 sayacı burayı sayar. */
-  optInUrl: string;
-} = {
-  mode: "grup",
-  // ?hl=tr: Google bu sayfanın dilini hesaba göre seçer, oturum açılmamış
-  // tarayıcıya ise İngilizce verir — bağlantı WhatsApp'tan gelen bir telefonda
-  // açıldığında normal durum bu.
-  groupUrl: "https://groups.google.com/g/teknoportal-test?hl=tr",
-  /**
-   * Grup sayfasına, Google'ın giriş akışının içinden.
-   *
-   * Doğrudan grup adresi oturum açmamış tarayıcıda çalışmıyor: Google Groups
-   * böyle bir ziyaretçiye "Gruba katıl" butonunu göstermiyor, yalnız "Oturum
-   * aç" koyuyor — yani sayfa açılıyor ama katılmanın yolu yok. Telefonda Play
-   * Store'un hesabı açık olsa bile bu değişmiyor; cihaz hesabı ile tarayıcının
-   * web oturumu ayrı şeyler, ve bağlantı WhatsApp gibi bir uygulamanın kendi
-   * tarayıcısında açıldığında web oturumu çoğu kez hiç yok.
-   *
-   * ServiceLogin bunu ziyaretçiye bırakmadan çözüyor: oturum açıksa ara ekran
-   * göstermeden `continue` adresine geçiyor, açık değilse Google'ın kendi giriş
-   * ekranını gösterip girişten SONRA gruba bırakıyor — butonun bulunduğu hâle.
-   * AccountChooser da aynı işi görüyor ama oturum açık olsa bile hesap seçtiriyor.
-   *
-   * Kurulumu açan hesabın Play Store'daki hesapla aynı olması şartı burada da
-   * geçerli; sayfadaki adım metni bunu söylüyor.
-   */
-  joinUrl:
-    "https://accounts.google.com/ServiceLogin?continue=" +
-    encodeURIComponent("https://groups.google.com/g/teknoportal-test?hl=tr") +
-    "&hl=tr",
-  groupEmail: "teknoportal-test@googlegroups.com",
-  // ?hl=tr yalnız bu sayfanın değil, ondan önce gelebilecek giriş ekranının da
-  // dilini belirliyor: Play oturum açmamış ziyaretçiyi kendiliğinden Google'ın
-  // giriş akışına yollayıp buraya geri getiriyor (Groups'un yapmadığı şey), ve
-  // hl'yi o adrese taşıyor.
-  optInUrl: "https://play.google.com/apps/testing/com.tekno.portal?hl=tr"
-};
-
-/**
  * Platforms where Portal's install button keeps its neutral label instead of
  * wearing a store badge, because the route does not end at that store.
  *
  * Windows is here: its button opens the Setup.exe section, and a Microsoft
  * Store badge over that is both a broken promise and a mark used for something
- * it does not name. Android is deliberately absent — its button opens the
- * tester sign-up, but what that sign-up unlocks *is* Google Play, so the badge
- * still names where the route ends, only later than usual.
+ * it does not name. Android is deliberately absent — its button opens Google
+ * Play itself.
  *
  * Lives here rather than next to the button so a server component can read it
  * without importing across the "use client" boundary.

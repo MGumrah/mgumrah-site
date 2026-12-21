@@ -78,7 +78,7 @@ const SLIDES: Slide[] = [
     chips: [
       { label: l("iOS · Yayında", "iOS · Live"), live: true },
       { label: l("Windows · Yayında", "Windows · Live"), live: true },
-      { label: l("Android · Kapalı test", "Android · Closed testing") }
+      { label: l("Android · Yayında", "Android · Live"), live: true }
     ],
     ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/teknoportal/", primary: true }],
     visual: { kind: "phones", shots: [scr("teknoportal", "home2"), scr("teknoportal", "home"), scr("teknoportal", "katalog")] }

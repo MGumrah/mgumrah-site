@@ -16,28 +16,9 @@ import type { StoreUrls } from "./install-button";
  */
 export const PORTAL_WINDOWS_PATH = "/tr/apps/teknoportal/download/#windows";
 
-/**
- * Android's stop before Play: the two-step sign-up section on the download
- * page.
- *
- * Not the group page itself. A visitor whose browser is not signed into Google
- * — the normal state of a phone handed a link in WhatsApp — gets the group in
- * English with no join button at all, only "Sign in"; verified 16.09.2026 by
- * loading it signed out. Not Play's opt-in page either: that answers a
- * non-member with "not eligible" and never names the group.
- *
- * This section is the one place both halves exist in Turkish and in order —
- * join the group, then open the test — so whichever half the visitor is
- * missing, the page in front of them says so.
- */
-export const PORTAL_ANDROID_PATH = "/tr/apps/teknoportal/download/#android-test";
-
 export const PORTAL_STORE_URLS: StoreUrls = {
   ios: portalLinks.appStore,
-  // Neither Play nor the group, but the page that explains both — see
-  // PORTAL_ANDROID_PATH. Closed testing takes two steps and no single Google
-  // page carries them both.
-  android: PORTAL_ANDROID_PATH,
+  android: portalLinks.playStore,
   // Not the Microsoft Store: that listing is live but ships without card
   // payment and IBAN. The full build is the direct download, and it needs its
   // instructions read first — see PORTAL_WINDOWS_PATH.
@@ -53,18 +34,11 @@ type JumpPlatform = keyof StoreUrls;
  * Which platforms are dropped straight into a store — the list site-config
  * defers to.
  *
- * Only iOS qualifies, because only iOS has a single address that finishes the
- * job: the App Store listing installs the app for anyone who taps it.
+ * iOS and Android qualify: each has a single address that finishes the job,
+ * because the App Store and Play listings install the app for anyone who taps
+ * them.
  *
- * Android is off the list even though its listing is Portal's own, because
- * closed testing splits the install in two — join the tester group, then opt
- * in — and no Google page carries both halves. The group shows a signed-out
- * visitor nothing but "Sign in", and Play answers a non-member with "not
- * eligible" while never naming the group. Android therefore lands on the
- * download page's #android-test section (PORTAL_ANDROID_PATH), which walks
- * both steps in Turkish, and the effect below takes it there.
- *
- * Windows is off for a third reason. Its listing is Portal's own and
+ * Windows is off. Its listing is Portal's own and
  * open to everyone, but it is the lesser build: the Microsoft Store version
  * ships without card payment and IBAN, because those need a company developer
  * account. The full build is the Setup.exe served from R2 — and that one is
@@ -74,7 +48,7 @@ type JumpPlatform = keyof StoreUrls;
  * ending in a warning nobody prepared them for. So Windows lands on the
  * install section instead, which says both things before anything downloads.
  */
-export const PORTAL_JUMP_PLATFORMS: readonly JumpPlatform[] = ["ios"];
+export const PORTAL_JUMP_PLATFORMS: readonly JumpPlatform[] = ["ios", "android"];
 
 /**
  * The inline script's own detection, one test per platform: a deliberately
@@ -118,12 +92,12 @@ location.replace(t);
 
 /**
  * The mgumrah.com/portal landing: drops a visitor whose store is listed in
- * PORTAL_JUMP_PLATFORMS straight into it — today iPhone/iPad only, via the App
- * Store — and sends everyone else to the download page, where all three routes
- * sit together. Android and Windows go to that same page but land on their own
- * sections, the tester sign-up and the Setup.exe instructions, rather than the
- * top of it. The inline script above jumps before React loads; the effect
- * below covers the rest, and still jumps if the script never ran.
+ * PORTAL_JUMP_PLATFORMS straight into it — iPhone/iPad via the App Store,
+ * Android via Google Play — and sends everyone else to the download page, where
+ * all three routes sit together. Windows goes to that same page but lands on the
+ * Setup.exe instructions rather than the top of it. The inline script above
+ * jumps before React loads; the effect below covers the rest, and still jumps if
+ * the script never ran.
  *
  * What renders is the fallback, not the main path: a manual store button for
  * when the jump is guarded, blocked, or JavaScript is off.
