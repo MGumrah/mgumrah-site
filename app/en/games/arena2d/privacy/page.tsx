@@ -26,8 +26,8 @@ export default function EnglishArena2dPrivacyPage() {
       <h2>What is stored on your device</h2>
       <p>
         Your game progress, gear, scores and settings are stored only on your own device and are never sent to us.
-        Deleting the app deletes them. If device backup (for example iCloud) is turned on, they may be included in
-        your backup, which is covered by Apple’s privacy policy.
+        Deleting the app deletes them. If device backup (for example iCloud or Google backup) is turned on, they may
+        be included in your backup, which is covered by Apple’s or Google’s privacy policy.
       </p>
       <p>
         The game reads your device’s language setting to choose which language to show. This never leaves your
@@ -37,10 +37,15 @@ export default function EnglishArena2dPrivacyPage() {
       <h2>Permissions</h2>
       <p>The game does not ask for access to your camera, microphone, location, contacts or photos.</p>
 
-      <h2>Apple</h2>
+      <h2>Apple and Google</h2>
       <p>
-        You download the app from the App Store. Download information and crash reports that Apple shares with
-        developers (if you allowed this in your device settings) are covered by Apple’s privacy policy.
+        You download the app from the App Store or Google Play. Download information and crash reports that Apple or
+        Google Play share with developers (if you allowed this in your device settings) are covered by Apple’s or
+        Google’s privacy policy.
+      </p>
+      <p>
+        If you join a test version (TestFlight or Google Play closed testing), we see the feedback you send through
+        those tools, and your email address if you join the Google test group. We use them only to run the test.
       </p>
 
       <h2>If you write to us</h2>

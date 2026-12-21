@@ -200,14 +200,14 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
     tr: {
       name: "Baron’s City",
       intro:
-        "Baron’s City oyunu (iPhone) için geçerlidir; App Store’da “Baron’s City” adıyla yayımlanır. Hesap gerekmez; ilerlemeniz ve ayarlarınız yalnızca kendi cihazınızda saklanır. Oyunda reklam ve satın alma yoktur; sizden veri toplanmaz.",
-      lastUpdated: "Yürürlük tarihi: 10 Aralık 2026"
+        "Baron’s City oyunu (iPhone ve Android) için geçerlidir; test sürümleri dahil App Store ve Google Play üzerinden “Baron’s City” adıyla dağıtılır. Hesap gerekmez; ilerlemeniz ve ayarlarınız yalnızca kendi cihazınızda saklanır. Oyunda reklam ve satın alma yoktur; sizden veri toplanmaz.",
+      lastUpdated: "Yürürlük tarihi: 21 Aralık 2026"
     },
     en: {
       name: "Baron’s City",
       intro:
-        "Applies to the Baron’s City game (iPhone), published on the App Store as “Baron’s City”. No account is required; your progress and settings are stored only on your own device. The game has no ads and no purchases, and does not collect your data.",
-      lastUpdated: "Effective date: 10 December 2026"
+        "Applies to the Baron’s City game (iPhone and Android), distributed as “Baron’s City” through the App Store and Google Play, including test versions. No account is required; your progress and settings are stored only on your own device. The game has no ads and no purchases, and does not collect your data.",
+      lastUpdated: "Effective date: 21 December 2026"
     }
   }
 };

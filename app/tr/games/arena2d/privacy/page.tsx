@@ -26,8 +26,8 @@ export default function TurkishArena2dPrivacyPage() {
       <h2>Cihazınızda saklananlar</h2>
       <p>
         Oyun ilerlemeniz, eşyalarınız, skorlarınız ve ayarlarınız yalnızca kendi cihazınızda saklanır; bize
-        gönderilmez. Uygulamayı silince bu bilgiler de silinir. Cihaz yedeklemesi (örneğin iCloud) açıksa
-        yedeğinize girebilir; o yedek Apple’ın gizlilik politikasına tabidir.
+        gönderilmez. Uygulamayı silince bu bilgiler de silinir. Cihaz yedeklemesi (örneğin iCloud ya da Google
+        yedeklemesi) açıksa yedeğinize girebilir; o yedek Apple’ın ya da Google’ın gizlilik politikasına tabidir.
       </p>
       <p>
         Oyun, hangi dilde açılacağını seçmek için cihazınızın dil ayarını okur. Bu bilgi cihazınızdan çıkmaz.
@@ -36,10 +36,16 @@ export default function TurkishArena2dPrivacyPage() {
       <h2>İzinler</h2>
       <p>Oyun kamera, mikrofon, konum, rehber ya da fotoğraf izni istemez.</p>
 
-      <h2>Apple</h2>
+      <h2>Apple ve Google</h2>
       <p>
-        Uygulamayı App Store’dan indirirsiniz. İndirme bilgileri ve (cihaz ayarlarınızda izin verdiyseniz)
-        Apple’ın geliştiricilerle paylaştığı çökme raporları Apple’ın gizlilik politikasına tabidir.
+        Uygulamayı App Store’dan ya da Google Play’den indirirsiniz. İndirme bilgileri ve (cihaz ayarlarınızda izin
+        verdiyseniz) Apple’ın ya da Google Play’in geliştiricilerle paylaştığı çökme raporları Apple’ın ya da
+        Google’ın gizlilik politikasına tabidir.
+      </p>
+      <p>
+        Test sürümüne (TestFlight ya da Google Play kapalı testi) katılırsanız bu araçlardan gönderdiğiniz geri
+        bildirimi, Google test grubuna katılırsanız e-posta adresinizi görürüz. Bunları yalnızca testi yürütmek için
+        kullanırız.
       </p>
 
       <h2>Bize yazarsanız</h2>
