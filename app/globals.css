@@ -1251,6 +1251,13 @@ a { color: inherit; text-decoration: none; }
   max-width: 62ch;
 }
 
+/* ── Baron’s City kapalı beta (/beta) — .tester kartlarını kullanır. ─────── */
+.beta-kartlar { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1rem; }
+/* Dar ekranda sütun düzeninde meta-stack'in 16rem taban genişliği yüksekliğe dönüp boşluk bırakıyordu. */
+.beta-hero .meta-stack { flex-basis: auto; }
+/* Adresi henüz olmayan düğme: "Yakında", tıklanmaz. */
+.btn.is-soon { opacity: 0.55; pointer-events: none; cursor: default; }
+
 /* ── Windows install (Tekno Portal download page) ──────────────────────── */
 /* Same card treatment as .tester, for the same reason: on Windows the install
    is a route with a step in front of it, not a badge. The step here is the
