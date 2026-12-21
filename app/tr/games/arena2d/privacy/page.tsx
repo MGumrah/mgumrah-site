@@ -4,9 +4,9 @@ import { buildMetadata } from "../../../../site-metadata";
 export const metadata = buildMetadata({
   locale: "tr",
   path: "/games/arena2d/privacy",
-  title: "ARENA 2D Gizlilik Politikası",
+  title: "Baron’s City Gizlilik Politikası",
   description:
-    "ARENA 2D oyunu için gizlilik politikası. ARENA 2D sizden veri toplamaz: hesap, reklam, satın alma ve takip yoktur; ilerlemeniz cihazınızda kalır."
+    "Baron’s City oyunu için gizlilik politikası. Baron’s City sizden veri toplamaz: hesap, reklam, satın alma ve takip yoktur; ilerlemeniz cihazınızda kalır."
 });
 
 // App Store'a bildirilen gizlilik adresi (oyundaki GİZLİLİK POLİTİKASI düğmesi de buraya açılır: oyun deposunda
@@ -19,7 +19,7 @@ export default function TurkishArena2dPrivacyPage() {
     <PrivacyDocument locale="tr" app="arena2d">
       <h2>Özet</h2>
       <p>
-        <strong>ARENA 2D sizden veri toplamaz.</strong> Hesap açmanız gerekmez, oyunda reklam ve satın alma yoktur,
+        <strong>Baron’s City sizden veri toplamaz.</strong> Hesap açmanız gerekmez, oyunda reklam ve satın alma yoktur,
         sizi takip etmeyiz. Oyun internet bağlantısı olmadan çalışır.
       </p>
 

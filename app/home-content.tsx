@@ -40,7 +40,7 @@ const copy = {
     browseEyebrow: "Keşfet",
     browse: [
       { title: "Uygulamalar", text: "Tekno Satış, Tekno Portal, Gümrah Saha ve Tomar PDF.", href: "/apps/" },
-      { title: "Oyunlar", text: "Halka Rush, ARENA 2D ve ARENA 3D.", href: "/games/" },
+      { title: "Oyunlar", text: "Halka Rush, Baron’s City ve ARENA 3D.", href: "/games/" },
       { title: "Web Siteleri", text: "Sevcan Home, Balım Kafe, gumrah.app ve mgumrah.com.", href: "/sites/" }
     ],
 
@@ -89,7 +89,7 @@ const copy = {
     browseEyebrow: "Explore",
     browse: [
       { title: "Apps", text: "Tekno Sales, Tekno Portal, Gümrah Saha and Tomar PDF.", href: "/apps/" },
-      { title: "Games", text: "Halka Rush, ARENA 2D and ARENA 3D.", href: "/games/" },
+      { title: "Games", text: "Halka Rush, Baron’s City and ARENA 3D.", href: "/games/" },
       { title: "Websites", text: "Sevcan Home, Balım Kafe, gumrah.app and mgumrah.com.", href: "/sites/" }
     ],
 

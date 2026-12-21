@@ -20,9 +20,9 @@ const copy = {
     halkaPreviewLabel: "Tek dokunuşlu refleks",
     halkaPreviewMeta: "iPhone · iPad · Yayında",
     arenaEyebrow: "Tepeden nişancı · iPhone",
-    arenaName: "ARENA 2D",
-    arenaIconAlt: "ARENA 2D oyun simgesi",
-    arenaShotsAlt: "ARENA 2D ekran görüntüleri: savaş, ana menü ve boss uyarısı",
+    arenaName: "Baron’s City",
+    arenaIconAlt: "Baron’s City oyun simgesi",
+    arenaShotsAlt: "Baron’s City ekran görüntüleri: savaş, ana menü ve boss uyarısı",
     arenaBody:
       "İki başparmakla oynanan hızlı bir tepeden bakışlı nişancı oyunu: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada seni bir boss bekliyor. Çevrimdışı oynanır, hesap gerekmez.",
     arena3dEyebrow: "3B aksiyon · Geliştirme aşamasında",
@@ -56,9 +56,9 @@ const copy = {
     halkaPreviewLabel: "One-tap reflex",
     halkaPreviewMeta: "iPhone · iPad · Live",
     arenaEyebrow: "Top-down shooter · iPhone",
-    arenaName: "ARENA 2D",
-    arenaIconAlt: "ARENA 2D game icon",
-    arenaShotsAlt: "ARENA 2D screenshots: combat, main menu and boss warning",
+    arenaName: "Baron’s City",
+    arenaIconAlt: "Baron’s City game icon",
+    arenaShotsAlt: "Baron’s City screenshots: combat, main menu and boss warning",
     arenaBody:
       "A fast twin-stick top-down shooter: clear every room, grab the key and walk through the door, with a boss waiting every fifth room. Plays offline, no account needed.",
     arena3dEyebrow: "3D action · In development",
@@ -252,12 +252,12 @@ const arena2dCopy = {
   tr: {
     crumbHome: "Anasayfa",
     crumbGames: "Oyunlar",
-    gameName: "ARENA 2D",
+    gameName: "Baron’s City",
     crumbSupport: "Destek",
     supportTitle: "Destek",
     supportTitleIt: "Kanalları",
     supportIntro:
-      "ARENA 2D ile ilgili bir sorununuz, öneriniz ya da geri bildiriminiz varsa bize yazın. Sık sorulan soruların yanıtlarını aşağıda bulabilirsiniz.",
+      "Baron’s City ile ilgili bir sorununuz, öneriniz ya da geri bildiriminiz varsa bize yazın. Sık sorulan soruların yanıtlarını aşağıda bulabilirsiniz.",
     supportSectionLabel: "Destek kanalları",
     supportDeveloper: "Geliştirici",
     supportDeveloperName: "Mehmet Gümrah",
@@ -268,12 +268,12 @@ const arena2dCopy = {
     supportResponseText: "Talepler iş günleri içinde, genellikle aynı gün değerlendirilir.",
     privacyCta: "Gizlilik",
     supportPrivacyText:
-      "ARENA 2D hesap gerektirmez, reklam ve satın alma içermez ve sizden veri toplamaz; ilerlemeniz yalnızca cihazınızda saklanır. Ayrıntılar için gizlilik sayfasına bakın.",
+      "Baron’s City hesap gerektirmez, reklam ve satın alma içermez ve sizden veri toplamaz; ilerlemeniz yalnızca cihazınızda saklanır. Ayrıntılar için gizlilik sayfasına bakın.",
     faqHeading: "Sık sorulan sorular",
     faq: [
       {
         q: "Oynamak için hesap açmam gerekir mi? İnternetsiz oynayabilir miyim?",
-        a: "Hayır. ARENA 2D’de hesap, kayıt ya da giriş yoktur; indirip hemen oynayabilirsiniz. Oyun tamamen çevrimdışı oynanır."
+        a: "Hayır. Baron’s City’de hesap, kayıt ya da giriş yoktur; indirip hemen oynayabilirsiniz. Oyun tamamen çevrimdışı oynanır."
       },
       {
         q: "Oyunda reklam ya da gerçek parayla satın alma var mı?",
@@ -312,12 +312,12 @@ const arena2dCopy = {
   en: {
     crumbHome: "Home",
     crumbGames: "Games",
-    gameName: "ARENA 2D",
+    gameName: "Baron’s City",
     crumbSupport: "Support",
     supportTitle: "Support",
     supportTitleIt: "Channels",
     supportIntro:
-      "If you have a problem, a suggestion or feedback about ARENA 2D, write to us. You will find answers to frequently asked questions below.",
+      "If you have a problem, a suggestion or feedback about Baron’s City, write to us. You will find answers to frequently asked questions below.",
     supportSectionLabel: "Support channels",
     supportDeveloper: "Developer",
     supportDeveloperName: "Mehmet Gümrah",
@@ -328,12 +328,12 @@ const arena2dCopy = {
     supportResponseText: "Requests are reviewed during business days, usually within the same day.",
     privacyCta: "Privacy",
     supportPrivacyText:
-      "ARENA 2D needs no account, has no ads or purchases and does not collect your data; your progress stays on your device. See the privacy page for details.",
+      "Baron’s City needs no account, has no ads or purchases and does not collect your data; your progress stays on your device. See the privacy page for details.",
     faqHeading: "Frequently asked questions",
     faq: [
       {
         q: "Do I need an account to play? Can I play offline?",
-        a: "No. ARENA 2D has no accounts, sign-up or login; download it and play right away. The game is fully playable offline."
+        a: "No. Baron’s City has no accounts, sign-up or login; download it and play right away. The game is fully playable offline."
       },
       {
         q: "Does the game have ads or real-money purchases?",
@@ -372,7 +372,7 @@ const arena2dCopy = {
 };
 
 /**
- * Support page for ARENA 2D, the address given to the App Store as the support URL. Same skeleton as TuglaSupport
+ * Support page for Baron’s City, the address given to the App Store as the support URL. Same skeleton as TuglaSupport
  * (three cards) plus the FAQ section; the game has no page of its own yet, so its name in the breadcrumb is plain
  * text. The FAQ describes the first release (no ads, purchases or online features: ReleaseScope.cs in the game repo);
  * when that changes update the Turkish and English copy above and the privacy pages together.

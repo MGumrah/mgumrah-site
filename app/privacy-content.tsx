@@ -198,15 +198,15 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
   },
   arena2d: {
     tr: {
-      name: "ARENA 2D",
+      name: "Baron’s City",
       intro:
-        "ARENA 2D oyunu (iPhone) için geçerlidir; App Store’da “ARENA 2D: Top-Down Shooter” adıyla yayımlanır. Hesap gerekmez; ilerlemeniz ve ayarlarınız yalnızca kendi cihazınızda saklanır. Oyunda reklam ve satın alma yoktur; sizden veri toplanmaz.",
+        "Baron’s City oyunu (iPhone) için geçerlidir; App Store’da “Baron’s City” adıyla yayımlanır. Hesap gerekmez; ilerlemeniz ve ayarlarınız yalnızca kendi cihazınızda saklanır. Oyunda reklam ve satın alma yoktur; sizden veri toplanmaz.",
       lastUpdated: "Yürürlük tarihi: 10 Aralık 2026"
     },
     en: {
-      name: "ARENA 2D",
+      name: "Baron’s City",
       intro:
-        "Applies to the ARENA 2D game (iPhone), published on the App Store as “ARENA 2D: Top-Down Shooter”. No account is required; your progress and settings are stored only on your own device. The game has no ads and no purchases, and does not collect your data.",
+        "Applies to the Baron’s City game (iPhone), published on the App Store as “Baron’s City”. No account is required; your progress and settings are stored only on your own device. The game has no ads and no purchases, and does not collect your data.",
       lastUpdated: "Effective date: 10 December 2026"
     }
   }

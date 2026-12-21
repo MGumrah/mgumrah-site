@@ -4,8 +4,8 @@ import { buildMetadata } from "../../../../site-metadata";
 export const metadata = buildMetadata({
   locale: "en",
   path: "/games/arena2d/support",
-  title: "ARENA 2D Support",
-  description: "Support information, frequently asked questions and contact for the ARENA 2D game."
+  title: "Baron’s City Support",
+  description: "Support information, frequently asked questions and contact for the Baron’s City game."
 });
 
 export default function EnglishArena2dSupportPage() {

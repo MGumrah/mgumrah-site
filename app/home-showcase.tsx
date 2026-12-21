@@ -19,7 +19,7 @@ import type { Locale } from "./locale";
  * bulanıklaştırılmış ekran turu görüntüleri (public/images/screens), canlı
  * sitelerin (sevcanhome.com, balim.cafe, gumrah.app) tarayıcı görüntüleri,
  * Tomar'ın mağaza betiğiyle üretilen örnek-belgeli pencere görüntüsü, Halka Rush'ın
- * App Store ekran görüntüleri, ARENA 2D ve ARENA 3D oyun içi görüntüleri.
+ * App Store ekran görüntüleri, Baron’s City ve ARENA 3D oyun içi görüntüleri.
  */
 
 type L = { tr: string; en: string };
@@ -140,7 +140,7 @@ const SLIDES: Slide[] = [
     id: "arena2d",
     accent: "#3a7bd8",
     eyebrow: l("Oyun · Tepeden nişancı · iPhone", "Game · Top-down shooter · iPhone"),
-    name: "ARENA 2D",
+    name: "Baron’s City",
     body: l(
       "İki başparmakla oynanan hızlı bir tepeden bakışlı nişancı: odaları temizle, anahtarı al, kapıdan geç; her beşinci odada seni bir boss bekliyor. Çevrimdışı oynanır, hesap gerekmez.",
       "A fast twin-stick top-down shooter: clear every room, grab the key and walk through the door, with a boss waiting every fifth room. Plays offline, no account needed."

@@ -4,9 +4,9 @@ import { buildMetadata } from "../../../../site-metadata";
 export const metadata = buildMetadata({
   locale: "en",
   path: "/games/arena2d/privacy",
-  title: "ARENA 2D Privacy Policy",
+  title: "Baron’s City Privacy Policy",
   description:
-    "Privacy policy for the ARENA 2D game. ARENA 2D does not collect your data: no account, no ads, no purchases and no tracking; your progress stays on your device."
+    "Privacy policy for the Baron’s City game. Baron’s City does not collect your data: no account, no ads, no purchases and no tracking; your progress stays on your device."
 });
 
 // The privacy address given to the App Store (the game's PRIVACY POLICY button opens it too: AppLinks.PrivacyPolicyUrl in
@@ -19,7 +19,7 @@ export default function EnglishArena2dPrivacyPage() {
     <PrivacyDocument locale="en" app="arena2d">
       <h2>Summary</h2>
       <p>
-        <strong>ARENA 2D does not collect your data.</strong> You do not need an account, the game has no ads and
+        <strong>Baron’s City does not collect your data.</strong> You do not need an account, the game has no ads and
         no purchases, and we do not track you. The game works without an internet connection.
       </p>
 
