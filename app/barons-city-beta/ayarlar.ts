@@ -8,11 +8,9 @@
 export const TESTFLIGHT_DAVET: string = "https://testflight.apple.com/join/br8gREXr";
 
 /**
- * Google Grubunun adı (adresin @googlegroups.com'dan önceki kısmı). Planlanan ad: "baronscity-test" — grup HENÜZ
- * AÇILMADI. Doldurmadan önce grup "herkes katılabilir" olmalı ve Play Console → Kapalı test → Test kullanıcıları'nda
- * seçili olmalı; yoksa gruba katılan kişi Play'de "test kullanıcısı değilsiniz" görür. Boşken Android adımlarının
- * üçü de "Yakında" görünür (grup olmadan diğer ikisi de çalışmaz).
+ * Google Grubunun adı (adresin @googlegroups.com'dan önceki kısmı). Grup "herkes katılabilir" ve Play Console →
+ * Kapalı test → Test kullanıcıları'nda seçili. Boşaltılırsa Android adımlarının üçü de "Yakında" görünür.
  */
-export const ANDROID_GRUBU: string = "";
+export const ANDROID_GRUBU: string = "baronscity-test";
 
 export const ANDROID_PAKETI = "com.gumrah.game.arena2d";
