@@ -9,7 +9,7 @@ export const metadata = buildMetadata({
     "Halka oyunu için gizlilik politikası. Hesap gerekmez, ilerleme cihazınızda kalır; reklamları Google AdMob gösterir."
 });
 
-// App Store'a bildirilen gizlilik adresi. Oyun 1.1'den beri Google AdMob ile reklam gösterir; bu metin, App Store
+// App Store ve Google Play'e bildirilen gizlilik adresi. Oyun 1.1'den beri Google AdMob ile reklam gösterir; bu metin, App Store
 // Connect'teki gizlilik beyanıyla (App Privacy) AYNI olmalıdır: reklam ağı, onay formu (UMP), izleme izni (ATT),
 // gerçek parayla satın alma ya da analitik değişirse bu metni, İngilizce karşılığını ve App Privacy cevaplarını
 // birlikte güncelleyin. Bağımsız yedek: Oyunlar deposu, halka/store/privacy.html.
@@ -21,9 +21,10 @@ export default function TurkishHalkaPrivacyPage() {
         Halka hesap açmanızı istemez; adınızı, e-posta adresinizi ya da konumunuzu{" "}
         <strong>biz toplamayız</strong> ve oyun ilerlemeniz yalnızca cihazınızda kalır. Ancak oyun{" "}
         <strong>Google AdMob</strong> ile reklam gösterir: reklamları sunmak ve ölçmek için Google; cihazınızdan
-        reklam kimliğinizi (IDFA), IP adresinizi ve cihaz/kullanım verilerini alabilir. Reklam kimliğiniz
-        yalnızca <strong>izin verirseniz</strong> kullanılır (iOS “izleme” izni; yasaların gerektirdiği
-        bölgelerde ayrıca Google’ın onay formu). Ayrıntılar aşağıdadır.
+        reklam kimliğinizi (iOS’ta IDFA, Android’de reklam kimliği), IP adresinizi ve cihaz/kullanım verilerini
+        alabilir. iOS’ta reklam kimliğiniz yalnızca <strong>izin verirseniz</strong> kullanılır (“izleme”
+        izni); Android’de cihaz ayarlarından silebilir ya da sıfırlayabilirsiniz. Yasaların gerektirdiği
+        bölgelerde ayrıca Google’ın onay formu gösterilir. Ayrıntılar aşağıdadır.
       </p>
 
       <h2>Cihazınızda saklanan bilgiler</h2>
@@ -48,7 +49,7 @@ export default function TurkishHalkaPrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Cihaz tanımlayıcıları:</strong> reklam kimliğiniz (IDFA; yalnızca izin verirseniz) ya da
+          <strong>Cihaz tanımlayıcıları:</strong> reklam kimliğiniz (iOS’ta IDFA, yalnızca izin verirseniz; Android’de reklam kimliği) ya da
           uygulamaya/geliştiriciye özgü cihaz tanımlayıcıları;
         </li>
         <li>
@@ -86,6 +87,12 @@ export default function TurkishHalkaPrivacyPage() {
         <em>Ayarlar › Gizlilik ve Güvenlik › İzleme</em> bölümünden değiştirebilirsiniz.
       </p>
       <p>
+        <strong>Android reklam kimliği.</strong> Android’de reklam kimliğinizi cihaz ayarlarındaki
+        “Reklamlar” bölümünden (çoğu cihazda <em>Ayarlar › Google › Reklamlar</em> ya da{" "}
+        <em>Ayarlar › Gizlilik › Reklamlar</em>) silebilir veya sıfırlayabilirsiniz. Sildiğinizde oyun ve
+        ödüllü reklamlar çalışmaya devam eder.
+      </p>
+      <p>
         <strong>
           Onay formu (Avrupa Ekonomik Alanı, Birleşik Krallık ve yasaların gerektirdiği diğer bölgeler).
         </strong>{" "}
@@ -98,7 +105,8 @@ export default function TurkishHalkaPrivacyPage() {
 
       <h2>Dünya skor tablosu (isteğe bağlı)</h2>
       <p>
-        Oyunun dünya skor tablosu <strong>Apple Game Center</strong> üzerinden çalışır. Game Center’da oturum
+        iOS ve iPadOS’ta oyunun dünya skor tablosu <strong>Apple Game Center</strong> üzerinden çalışır; Android
+        sürümünde dünya skor tablosu yoktur, skorlar cihazınızda kalır. Game Center’da oturum
         açtıysanız en iyi skorunuz Apple’a gönderilir ve Game Center’ın kurallarına göre oyuncu adınızla
         gösterilir. Bu veriyi Apple kendi gizlilik politikasına göre işler; biz herhangi bir kişisel veri
         almayız.
@@ -107,15 +115,16 @@ export default function TurkishHalkaPrivacyPage() {
       <h2>İzinler</h2>
       <p>
         Halka kamera, mikrofon, konum, kişiler veya fotoğraflar gibi hiçbir izin istemez. Tek istisna, yukarıda
-        anlatılan iOS “izleme” iznidir (reklam kimliği için; reddedebilirsiniz). Titreşim yalnızca cihazınızın
-        titreşim motorunu yerel olarak çalıştırır.
+        anlatılan iOS “izleme” iznidir (reklam kimliği için; reddedebilirsiniz). Android sürümü, sormadan
+        verilen olağan izinleri kullanır: reklamlar için internet ve ağ durumu ile reklam kimliği, ayrıca
+        titreşim. Titreşim yalnızca cihazınızın titreşim motorunu yerel olarak çalıştırır.
       </p>
 
       <h2>Üçüncü taraflar</h2>
       <p>
         Halka şu üçüncü taraf yazılımları içerir: <strong>Google Mobile Ads SDK</strong> (AdMob reklamları) ve{" "}
         <strong>Google User Messaging Platform SDK</strong> (onay formu). İkisi de Google’a aittir ve yukarıdaki
-        verileri Google’ın kendi gizlilik politikasına göre işler. Skor tablosu için Apple Game Center
+        verileri Google’ın kendi gizlilik politikasına göre işler. iOS’ta skor tablosu için Apple Game Center
         kullanılır (yukarıya bakın). Oyun, MIT lisanslı Godot oyun motoruyla geliştirilmiştir; motor veri
         toplamaz. Başka bir reklam ağı, analitik ya da izleme yazılımı yoktur.
       </p>
@@ -124,7 +133,7 @@ export default function TurkishHalkaPrivacyPage() {
       <p>
         Halka 13 yaşından küçük çocuklara özel olarak yönelik değildir ve çocuklardan bilerek kişisel veri
         toplamaz. Oyunda şiddet, kumar ya da yetişkin içeriği olmadığı için App Store’da 4+ olarak
-        derecelendirilmiştir; bu, oyunun çocuklara yönelik olduğu anlamına gelmez. Reklam isteklerinde,
+        derecelendirilmiştir (Google Play’deki derecelendirme mağaza sayfasında görünür); bu, oyunun çocuklara yönelik olduğu anlamına gelmez. Reklam isteklerinde,
         Google’ın içerik sınıflandırmasına göre en çok “G” (genel izleyici) düzeyindeki reklamlar istenir. 13
         yaşından küçükseniz (ya da bulunduğunuz yerde dijital rıza yaşı daha yüksekse) izleme ve onay
         isteklerini ebeveyninizle birlikte yanıtlayın. Çocuğunuzun bize veri sağladığını düşünüyorsanız{" "}

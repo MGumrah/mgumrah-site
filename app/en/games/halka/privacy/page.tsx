@@ -9,7 +9,7 @@ export const metadata = buildMetadata({
     "Privacy policy for the Halka game. No account is required and progress stays on your device; ads are served by Google AdMob."
 });
 
-// The privacy address given to the App Store. Since version 1.1 the game shows ads through Google AdMob; this text
+// The privacy address given to the App Store and Google Play. Since version 1.1 the game shows ads through Google AdMob; this text
 // must match the App Store Connect privacy declaration (App Privacy): if the ad network, the consent form (UMP), the
 // tracking prompt (ATT), real-money purchases or analytics change, update this text, its Turkish twin and the App
 // Privacy answers together. Standalone backup: the Oyunlar repo, halka/store/privacy.html.
@@ -21,9 +21,10 @@ export default function EnglishHalkaPrivacyPage() {
         Halka does not ask you to create an account, <strong>we do not collect</strong> your name, email address
         or location, and your game progress stays on your device. The game does, however, show ads through{" "}
         <strong>Google AdMob</strong>: to serve and measure those ads, Google may receive your advertising
-        identifier (IDFA), IP address and device/usage data from your device. Your advertising identifier is used{" "}
-        <strong>only if you allow it</strong> (the iOS “tracking” permission; in regions where the law requires
-        it, also Google’s consent form). Details are below.
+        identifier (IDFA on iOS, the advertising ID on Android), IP address and device/usage data from your device.
+        On iOS your advertising identifier is used <strong>only if you allow it</strong> (the “tracking”
+        permission); on Android you can delete or reset it in your device settings. In regions where the law
+        requires it, Google’s consent form is also shown. Details are below.
       </p>
 
       <h2>Information stored on your device</h2>
@@ -48,7 +49,7 @@ export default function EnglishHalkaPrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Device identifiers:</strong> your advertising identifier (IDFA; only if you allow it) or app-
+          <strong>Device identifiers:</strong> your advertising identifier (IDFA on iOS, only if you allow it; the advertising ID on Android) or app-
           or developer-specific device identifiers;
         </li>
         <li>
@@ -86,6 +87,11 @@ export default function EnglishHalkaPrivacyPage() {
         <em>Settings › Privacy &amp; Security › Tracking</em>.
       </p>
       <p>
+        <strong>Android advertising ID.</strong> On Android you can delete or reset your advertising ID in the
+        “Ads” section of your device settings (on most devices <em>Settings › Google › Ads</em> or{" "}
+        <em>Settings › Privacy › Ads</em>). The game and rewarded ads keep working if you delete it.
+      </p>
+      <p>
         <strong>
           Consent form (European Economic Area, United Kingdom and other regions where the law requires it).
         </strong>{" "}
@@ -98,7 +104,8 @@ export default function EnglishHalkaPrivacyPage() {
 
       <h2>World leaderboard (optional)</h2>
       <p>
-        The world leaderboard runs on <strong>Apple Game Center</strong>. If you are signed in to Game Center,
+        On iOS and iPadOS the world leaderboard runs on <strong>Apple Game Center</strong>; the Android version has
+        no world leaderboard and scores stay on your device. If you are signed in to Game Center,
         your best score is submitted to Apple and shown with your player name according to Game Center’s rules.
         Apple processes that data under its own privacy policy; we do not receive any personal data.
       </p>
@@ -107,14 +114,16 @@ export default function EnglishHalkaPrivacyPage() {
       <p>
         Halka does not request any permissions such as camera, microphone, location, contacts or photos. The only
         exception is the iOS “tracking” permission described above (for the advertising identifier; you may
-        decline). Vibration only runs your device’s haptic motor locally.
+        decline). The Android version uses the usual permissions that are granted without a prompt: internet,
+        network state and advertising ID for ads, and vibration. Vibration only runs your device’s haptic motor
+        locally.
       </p>
 
       <h2>Third parties</h2>
       <p>
         Halka contains the following third-party software: the <strong>Google Mobile Ads SDK</strong> (AdMob
         ads) and the <strong>Google User Messaging Platform SDK</strong> (consent form). Both belong to Google
-        and process the data above under Google’s own privacy policy. Apple Game Center is used for the
+        and process the data above under Google’s own privacy policy. On iOS, Apple Game Center is used for the
         leaderboard (see above). The game is built with the MIT-licensed Godot game engine, which does not
         collect data. There is no other advertising network, analytics or tracking software.
       </p>
@@ -123,7 +132,7 @@ export default function EnglishHalkaPrivacyPage() {
       <p>
         Halka is not specifically directed to children under 13 and does not knowingly collect personal data
         from children. The game contains no violence, gambling or adult content, so it is rated 4+ on the App
-        Store; this does not mean the game is directed to children. Ad requests ask for ads rated no higher than
+        Store (the Google Play rating is shown on the store page); this does not mean the game is directed to children. Ad requests ask for ads rated no higher than
         “G” (general audiences) in Google’s content classification. If you are under 13 (or under the age of
         digital consent where you live), answer the tracking and consent prompts together with a parent. If you
         believe a child has provided data to us, write to{" "}
