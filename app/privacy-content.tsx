@@ -26,7 +26,9 @@ export type PrivacyApp =
   | "prismfit"
   | "tugla"
   | "halka"
-  | "arena2d";
+  | "arena2d"
+  | "arena2d-delete-account"
+  | "arena2d-terms";
 
 type PrivacyCopy = {
   name: string;
@@ -62,7 +64,9 @@ const routes: Record<
   prismfit: { app: "prismfit", segment: "privacy", section: "games", noDetailPage: true },
   tugla: { app: "tugla", segment: "privacy", section: "games", noDetailPage: true },
   halka: { app: "halka", segment: "privacy", section: "games", noDetailPage: true },
-  arena2d: { app: "arena2d", segment: "privacy", section: "games", noDetailPage: true }
+  arena2d: { app: "arena2d", segment: "privacy", section: "games", noDetailPage: true },
+  "arena2d-delete-account": { app: "arena2d", segment: "delete-account", section: "games", noDetailPage: true },
+  "arena2d-terms": { app: "arena2d", segment: "terms", section: "games", noDetailPage: true }
 };
 
 const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
@@ -200,14 +204,46 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
     tr: {
       name: "Baron’s City",
       intro:
-        "Baron’s City oyunu (iPhone ve Android) için geçerlidir; test sürümleri dahil App Store ve Google Play üzerinden “Baron’s City” adıyla dağıtılır. Hesap gerekmez; ilerlemeniz ve ayarlarınız yalnızca kendi cihazınızda saklanır. Oyunda reklam ve satın alma yoktur; sizden veri toplanmaz.",
-      lastUpdated: "Yürürlük tarihi: 21 Aralık 2026"
+        "Baron’s City oyunu (iPhone, iPad ve Android) için geçerlidir; test sürümleri dahil App Store ve Google Play üzerinden “Baron’s City” adıyla dağıtılır. Hesap açmadan oynanır, reklam yoktur, isteğe bağlı satın alma vardır. Android’de isteğe bağlı çevrimiçi özellikler bulunur.",
+      lastUpdated: "Yürürlük tarihi: 24 Aralık 2026"
     },
     en: {
       name: "Baron’s City",
       intro:
-        "Applies to the Baron’s City game (iPhone and Android), distributed as “Baron’s City” through the App Store and Google Play, including test versions. No account is required; your progress and settings are stored only on your own device. The game has no ads and no purchases, and does not collect your data.",
-      lastUpdated: "Effective date: 21 December 2026"
+        "Applies to the Baron’s City game (iPhone, iPad and Android), distributed as “Baron’s City” through the App Store and Google Play, including test versions. It can be played without an account, has no ads and has optional purchases. The Android version has optional online features.",
+      lastUpdated: "Effective date: 24 December 2026"
+    }
+  },
+  "arena2d-delete-account": {
+    tr: {
+      name: "Baron’s City",
+      heading: "Hesap ve Veri Silme",
+      crumb: "Hesap silme",
+      intro: "Baron’s City çevrimiçi hesabınızı ve sunucudaki verilerinizi buradaki yollarla silebilirsiniz.",
+      lastUpdated: "Son güncelleme: 24 Aralık 2026"
+    },
+    en: {
+      name: "Baron’s City",
+      heading: "Account and Data Deletion",
+      crumb: "Delete account",
+      intro: "Here is how to delete your Baron’s City online account and the data on our server.",
+      lastUpdated: "Last updated: 24 December 2026"
+    }
+  },
+  "arena2d-terms": {
+    tr: {
+      name: "Baron’s City",
+      heading: "Kullanım Koşulları",
+      crumb: "Koşullar",
+      intro: "Baron’s City’nin çevrimiçi özelliklerini kullanırken uyulacak kurallar.",
+      lastUpdated: "Yürürlük tarihi: 24 Aralık 2026"
+    },
+    en: {
+      name: "Baron’s City",
+      heading: "Terms of Use",
+      crumb: "Terms",
+      intro: "The rules for using the online features of Baron’s City.",
+      lastUpdated: "Effective date: 24 December 2026"
     }
   }
 };

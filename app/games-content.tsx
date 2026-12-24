@@ -268,16 +268,16 @@ const arena2dCopy = {
     supportResponseText: "Talepler iş günleri içinde, genellikle aynı gün değerlendirilir.",
     privacyCta: "Gizlilik",
     supportPrivacyText:
-      "Baron’s City hesap gerektirmez, reklam ve satın alma içermez ve sizden veri toplamaz; ilerlemeniz yalnızca cihazınızda saklanır. Ayrıntılar için gizlilik sayfasına bakın.",
+      "Baron’s City hesap açmadan oynanır ve reklam göstermez. Android’de isteğe bağlı çevrimiçi özellikler katılırsanız bazı verileri sunucumuzda saklar. Ayrıntılar için gizlilik sayfasına bakın.",
     faqHeading: "Sık sorulan sorular",
     faq: [
       {
         q: "Oynamak için hesap açmam gerekir mi? İnternetsiz oynayabilir miyim?",
-        a: "Hayır. Baron’s City’de hesap, kayıt ya da giriş yoktur; indirip hemen oynayabilirsiniz. Oyun tamamen çevrimdışı oynanır."
+        a: "Hayır, hesap gerekmez ve oyun internetsiz oynanır. Android’de sıralama, arkadaşlar, bulut kaydı ve pazar için isterseniz takma adla çevrimiçine katılabilirsiniz; bunlar internet ister."
       },
       {
         q: "Oyunda reklam ya da gerçek parayla satın alma var mı?",
-        a: "Hayır. Reklam ve satın alma yoktur; her şey oynayarak kazanılır."
+        a: "Reklam yoktur. İsteğe bağlı satın alma vardır; ödemeyi App Store ya da Google Play alır."
       },
       {
         q: "Oyun nasıl oynanır?",
@@ -289,7 +289,7 @@ const arena2dCopy = {
       },
       {
         q: "Para ne işe yarar? Nasıl kazanılır?",
-        a: "Parayı oynayarak, görevlerden ve günlük ödülden kazanırsınız; ana menüdeki geliştirmelerde ve markette harcarsınız. Gerçek parayla satın alınmaz."
+        a: "Parayı oynayarak, görevlerden ve günlük ödülden kazanırsınız; ana menüdeki geliştirmelerde ve markette harcarsınız. İsterseniz mağazadan da alabilirsiniz."
       },
       {
         q: "Oyunu yarıda kapatırsam ne olur?",
@@ -297,7 +297,7 @@ const arena2dCopy = {
       },
       {
         q: "İlerlemem nerede saklanıyor? Uygulamayı silersem ya da yeni telefona geçersem ne olur?",
-        a: "İlerlemeniz ve ayarlarınız yalnızca cihazınızda saklanır; bir hesaba ya da sunucuya bağlı değildir. Uygulamayı silerseniz bu veriler de silinir ve cihaz yedeğinden geri yükleme dışında geri getirilemez. Yeni telefonu eski telefonunuzun yedeğinden (iCloud ya da bilgisayar) kurarsanız, uygulamanın verileri yedeğe dahil edildiği ölçüde ilerlemeniz de gelebilir; bunu garanti edemeyiz."
+        a: "İlerlemeniz cihazınızda saklanır; oyunu silerseniz cihaz yedeği dışında geri gelmez. Android’de çevrimiçine katıldıysanız KAYIT sekmesindeki bulut yedeğiyle yeni telefona taşıyabilirsiniz. Oyunu silmek sunucudaki hesabı silmez; silmek için mgumrah.com/tr/games/arena2d/delete-account adresine bakın."
       },
       {
         q: "Sesi, titreşimi ya da dili nasıl değiştiririm?",
@@ -328,16 +328,16 @@ const arena2dCopy = {
     supportResponseText: "Requests are reviewed during business days, usually within the same day.",
     privacyCta: "Privacy",
     supportPrivacyText:
-      "Baron’s City needs no account, has no ads or purchases and does not collect your data; your progress stays on your device. See the privacy page for details.",
+      "Baron’s City can be played without an account and shows no ads. On Android, the optional online features store some data on our server if you join. See the privacy page for details.",
     faqHeading: "Frequently asked questions",
     faq: [
       {
         q: "Do I need an account to play? Can I play offline?",
-        a: "No. Baron’s City has no accounts, sign-up or login; download it and play right away. The game is fully playable offline."
+        a: "No, you do not need an account and the game plays offline. On Android you can optionally join online with a nickname for the ranking, friends, cloud save and market; those need an internet connection."
       },
       {
         q: "Does the game have ads or real-money purchases?",
-        a: "No. There are no ads and no purchases; everything is earned by playing."
+        a: "There are no ads. There are optional purchases, paid through the App Store or Google Play."
       },
       {
         q: "How do I play?",
@@ -349,7 +349,7 @@ const arena2dCopy = {
       },
       {
         q: "What are coins for? How do I earn them?",
-        a: "You earn coins by playing, from missions and from the daily reward, and spend them on upgrades from the main menu and in the market. They cannot be bought with real money."
+        a: "You earn coins by playing, from missions and from the daily reward, and spend them on upgrades from the main menu and in the market. You can also buy them in the shop if you wish."
       },
       {
         q: "What happens if I close the game in the middle of a run?",
@@ -357,7 +357,7 @@ const arena2dCopy = {
       },
       {
         q: "Where is my progress stored? What happens if I delete the app or switch phones?",
-        a: "Your progress and settings are stored only on your device; they are not tied to an account or a server. If you delete the app, this data is deleted too and cannot be recovered except by restoring a device backup. If you set up a new phone from your old phone’s backup (iCloud or a computer), your progress may come along to the extent the app’s data is included in that backup, but we cannot guarantee it."
+        a: "Your progress is stored on your device; if you delete the game it only comes back from a device backup. On Android, if you joined online, you can move it to a new phone with the cloud backup in the BACKUP tab. Deleting the game does not delete the account on the server; see mgumrah.com/en/games/arena2d/delete-account."
       },
       {
         q: "How do I change the sound, vibration or language?",
@@ -374,7 +374,7 @@ const arena2dCopy = {
 /**
  * Support page for Baron’s City, the address given to the App Store as the support URL. Same skeleton as TuglaSupport
  * (three cards) plus the FAQ section; the game has no page of its own yet, so its name in the breadcrumb is plain
- * text. The FAQ describes the first release (no ads, purchases or online features: ReleaseScope.cs in the game repo);
+ * text. The FAQ describes the first release (optional purchases, online features on Android only: ReleaseScope.cs in the game repo);
  * when that changes update the Turkish and English copy above and the privacy pages together.
  */
 export function Arena2dSupport({ locale }: { locale: Locale }) {

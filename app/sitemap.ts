@@ -30,6 +30,8 @@ const paths = [
   "/sites/balim/",
   "/games/",
   "/games/arena2d/privacy/",
+  "/games/arena2d/delete-account/",
+  "/games/arena2d/terms/",
   "/games/arena2d/support/",
   "/games/gezegen/privacy/",
   "/games/gezegen/support/",

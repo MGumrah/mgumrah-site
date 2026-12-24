@@ -6,70 +6,89 @@ export const metadata = buildMetadata({
   path: "/games/arena2d/privacy",
   title: "Baron’s City Gizlilik Politikası",
   description:
-    "Baron’s City oyunu için gizlilik politikası. Baron’s City sizden veri toplamaz: hesap, reklam, satın alma ve takip yoktur; ilerlemeniz cihazınızda kalır."
+    "Baron’s City gizlilik politikası: hesapsız oynanır, reklam ve takip yoktur; Android’de isteğe bağlı çevrimiçi özelliklerde hangi verilerin ne kadar saklandığı."
 });
 
-// App Store'a bildirilen gizlilik adresi (oyundaki GİZLİLİK POLİTİKASI düğmesi de buraya açılır: oyun deposunda
-// AppLinks.PrivacyPolicyUrl). Bu metin ilk (sade) sürümü anlatır: hesap, reklam, satın alma ve çevrimiçi özellik yok;
-// App Store Connect'teki App Privacy cevabı da "veri toplanmıyor" olmalıdır. Oyuna reklam, satın alma ya da çevrimiçi
-// özellik eklenirse (oyun deposunda ReleaseScope.cs) bu metni, İngilizce karşılığını, privacy-content.tsx'teki girişi,
-// destek sayfasını ve App Privacy cevaplarını o sürüm yayınlanmadan ÖNCE birlikte güncelleyin.
+// Metnin kaynağı oyun deposu: Release/09-GIZLILIK-TASLAK.md. Oyun yeni veri toplarsa bu sayfayı İngilizce karşılığıyla
+// birlikte o sürümden ÖNCE güncelleyin.
 export default function TurkishArena2dPrivacyPage() {
   return (
     <PrivacyDocument locale="tr" app="arena2d">
-      <h2>Özet</h2>
-      <p>
-        <strong>Baron’s City sizden veri toplamaz.</strong> Hesap açmanız gerekmez, oyunda reklam ve satın alma yoktur,
-        sizi takip etmeyiz. Oyun internet bağlantısı olmadan çalışır.
-      </p>
+      <h2>Kısaca</h2>
+      <p>Baron’s City (eski adıyla ARENA 2D) hesap açmadan oynanır. Reklam yoktur, sizi takip etmeyiz. İsteğe bağlı satın alma vardır.</p>
+      <ul>
+        <li><strong>iPhone ve iPad:</strong> çevrimiçi özellik yoktur; oyun ilerlemeniz bize gönderilmez.</li>
+        <li><strong>Android:</strong> yalnız siz isterseniz çevrimiçi özelliklere katılırsınız (takma ad, arkadaşlar, sıralama, bulut kaydı, hediye, pazar). Katılırsanız aşağıda yazılanlar sunucumuzda saklanır. KATIL’a basmadan ya da Google ile girişi seçmeden sunucumuza bir şey gönderilmez.</li>
+      </ul>
+      <p>Gerçek adınızı, adresinizi, telefon numaranızı ya da konumunuzu istemeyiz; e-posta adresinizi oyunda kaydetmeyiz.</p>
 
       <h2>Cihazınızda saklananlar</h2>
-      <p>
-        Oyun ilerlemeniz, eşyalarınız, skorlarınız ve ayarlarınız yalnızca kendi cihazınızda saklanır; bize
-        gönderilmez. Uygulamayı silince bu bilgiler de silinir. Cihaz yedeklemesi (örneğin iCloud ya da Google
-        yedeklemesi) açıksa yedeğinize girebilir; o yedek Apple’ın ya da Google’ın gizlilik politikasına tabidir.
-      </p>
-      <p>
-        Oyun, hangi dilde açılacağını seçmek için cihazınızın dil ayarını okur. Bu bilgi cihazınızdan çıkmaz.
-      </p>
+      <p>İlerlemeniz, eşyalarınız ve ayarlarınız cihazınızda saklanır. Oyunu silince bunlar da silinir. Cihaz yedeklemesi (Google ya da iCloud) açıksa yedeğinizde kalabilir ve oyunu yeniden kurunca geri gelebilir.</p>
+      <p>Oyun, açılacağı dili seçmek için cihazınızın dil ayarını okur. Kamera, mikrofon, konum, rehber ya da fotoğraf izni istemez.</p>
 
-      <h2>İzinler</h2>
-      <p>Oyun kamera, mikrofon, konum, rehber ya da fotoğraf izni istemez.</p>
+      <h2>Çevrimiçi özelliklerde sakladıklarımız (yalnız Android)</h2>
+      <ul>
+        <li>rastgele üretilen bir oyuncu kimliği; giriş anahtarınızın ve kurtarma kodunuzun yalnız özeti (kendileri saklanmaz);</li>
+        <li>yazdığınız takma ad, hesabın açıldığı ve son güncellendiği zaman;</li>
+        <li>karakterinizin görünümü ve gücü (seviye, can, hasar, atış hızı);</li>
+        <li>haftalık en iyi koşularınız (oda, süre, zorluk) ve ne kadar ilerlediğinizin kaydı (hileye karşı);</li>
+        <li>oyun kaydınızın yedeği ve bir önceki yedek (ilerleme, altın, eşyalar, görevler, seçtiğiniz karakter);</li>
+        <li>arkadaşlarınız, gönderdiğiniz ve size gelen istekler, engelledikleriniz;</li>
+        <li>takas: sunucunun ürettiği eşyalar, satış ilanlarınız, hediye kutunuz, takas paranız, günlük işlem sayılarınız;</li>
+        <li>kullandığınız promosyon kodları ve kullanım zamanı.</li>
+      </ul>
 
-      <h2>Apple ve Google</h2>
-      <p>
-        Uygulamayı App Store’dan ya da Google Play’den indirirsiniz. İndirme bilgileri ve (cihaz ayarlarınızda izin
-        verdiyseniz) Apple’ın ya da Google Play’in geliştiricilerle paylaştığı çökme raporları Apple’ın ya da
-        Google’ın gizlilik politikasına tabidir.
-      </p>
-      <p>
-        Test sürümüne (TestFlight ya da Google Play kapalı testi) katılırsanız bu araçlardan gönderdiğiniz geri
-        bildirimi, Google test grubuna katılırsanız e-posta adresinizi görürüz. Bunları yalnızca testi yürütmek için
-        kullanırız.
-      </p>
+      <h2>Başka oyuncular ne görür</h2>
+      <ul>
+        <li><strong>Herkes:</strong> haftalık sıralamada takma adınızı, ulaştığınız odayı, zorluğu ve süreyi.</li>
+        <li><strong>Pazarda:</strong> satışa koyduğunuz eşyayla birlikte takma adınızı.</li>
+        <li><strong>Arkadaşlık isteği gönderdiğiniz kişi:</strong> takma adınızı.</li>
+        <li><strong>Kabul ettiğiniz arkadaşlar:</strong> ayrıca karakterinizin görünümünü ve gücünü, en ileri odanızı ve haftalık sıranızı. Sizi yoldaş olarak çağırabilirler.</li>
+      </ul>
+      <p>Takma ad olarak gerçek adınızı yazmayın. Uygunsuz bir ad görürseniz oyuncuyu gizleyebilir, engelleyebilir ya da bize bildirebilirsiniz. “Bildir” e-posta uygulamanızı açar; gönderip göndermemek size kalır.</p>
 
-      <h2>Bize yazarsanız</h2>
-      <p>
-        <a href="mailto:support@mgumrah.com">support@mgumrah.com</a> adresine yazarsanız e-posta adresinizi ve
-        yazdıklarınızı yalnızca size cevap vermek için kullanırız. İsterseniz sileriz.
-      </p>
+      <h2>Google ile giriş (isteğe bağlı)</h2>
+      <p>Giriş yaparsanız kaydınızı başka bir Android cihaza getirebilirsiniz; hediye göndermek için de giriş gerekir. Giriş penceresini Google açar; şifrenizi biz görmeyiz. Google’ın bize verdiği kimlik belirtecinde adınız ve e-posta adresiniz de bulunabilir. Sunucumuz belirteci doğrular ve yalnız Google kullanıcı numaranızın geri döndürülemeyen özetini saklar; adınızı, e-postanızı ve fotoğrafınızı kaydetmez.</p>
+
+      <h2>Satın alma</h2>
+      <p>Ödemeyi Google Play (iPhone’da App Store) alır; kart bilginiz bize gelmez. Mağaza, geliştirici panelinde bize sipariş bilgisini (sipariş numarası, ürün, tutar, ülke) gösterir.</p>
+      <p>Android’de çevrimiçi hesabınız varken sandık satın alırsanız mağazanın imzalı makbuzu doğrulama için sunucumuza gider. Sunucuda yalnız satın alma numarasının özeti, hesabınız, sandıktan çıkanlar ve tarih saklanır.</p>
+
+      <h2>IP adresi ve teknik veriler</h2>
+      <p>IP adresinizin kendisini kaydetmeyiz. Kötüye kullanımı önlemek için ondan üretilen kısa bir özeti istek saymakta kullanırız; bu sayaçlar genellikle bir saat içinde silinir.</p>
+
+      <h2>Kimlerden hizmet alıyoruz</h2>
+      <ul>
+        <li><strong>Cloudflare:</strong> çevrimiçi özelliklerin sunucusu ve veritabanı. Veriler yurt dışındaki sunucularda tutulabilir.</li>
+        <li><strong>Google ve Apple:</strong> uygulama mağazası, ödeme ve (Android’de) Google ile giriş. Mağazaların paylaştığı çökme raporlarını görebiliriz.</li>
+        <li><strong>Unity:</strong> oyun motoru ve satın alma kitaplığı. Unity’ye göre satın alma kitaplığı teknik tanı ve başarım verisi gönderebilir.</li>
+      </ul>
+      <p>Verilerinizi satmayız ve reklam için kimseyle paylaşmayız.</p>
+
+      <h2>Ne kadar saklıyoruz</h2>
+      <ul>
+        <li>Takma ad, kayıt yedeği, arkadaşlar, skorlar (eski haftalar dahil), takas verileri: hesabınızı silene kadar.</li>
+        <li>Koşu kimlikleri yaklaşık 14 gün, işlem tekrar kayıtları yaklaşık 7 gün.</li>
+        <li>IP özetli sayaçlar: genellikle en çok bir saat.</li>
+        <li>Hesap silindikten sonra veritabanı yedeklerinde: en çok 30 gün.</li>
+        <li>Doğrulanmış satın almanın özeti: süresiz (hesapla bağı silinir).</li>
+      </ul>
+
+      <h2>Silme ve haklarınız</h2>
+      <p>Oyun içinden: <strong>ÇEVRİMİÇİ › KAYIT › “ÇEVRİMİÇİ VERİLERİMİ SİL”</strong>. Oyun yüklü değilse <a href="/tr/games/arena2d/delete-account/">hesap silme sayfasındaki</a> yolu kullanın.</p>
+      <p>Verilerinize erişmek, düzeltilmesini ya da silinmesini istemek için (örneğin KVKK ve GDPR kapsamında) bize yazın.</p>
+
+      <h2>Test sürümü ve e-posta</h2>
+      <p>Test sürümüne (TestFlight ya da Google Play testi) katılırsanız gönderdiğiniz geri bildirimi, Google test grubuna katılırsanız e-posta adresinizi görürüz; yalnız testi yürütmek için kullanırız. Bize e-posta yazarsanız adresinizi ve yazdıklarınızı size cevap vermek için kullanırız; isterseniz sileriz.</p>
 
       <h2>Çocuklar</h2>
-      <p>Hiçbir yaş grubundan kişisel veri toplamayız.</p>
+      <p>Oyun 13 yaş ve üzeri içindir. Çocuğunuz oynuyorsa takma ad olarak gerçek adını yazmamasını söyleyin. Bir çocuğun verisinin silinmesini isterseniz bize yazın.</p>
 
       <h2>Değişiklikler</h2>
-      <p>
-        İleride oyuna reklam, satın alma ya da çevrimiçi özellik eklersek, bu sayfayı o sürüm yayınlanmadan önce
-        güncelleriz.
-      </p>
+      <p>Oyuna yeni veri toplayan bir özellik ya da reklam eklersek bu sayfayı o sürüm yayınlanmadan önce güncelleriz.</p>
 
       <h2>İletişim</h2>
-      <p>
-        <strong>Geliştirici:</strong> Mehmet Gümrah<br />
-        <strong>E-posta:</strong> <a href="mailto:support@mgumrah.com">support@mgumrah.com</a>
-        <br />
-        <strong>Web:</strong> <a href="https://mgumrah.com">mgumrah.com</a>
-      </p>
+      <p><strong>Geliştirici:</strong> Mehmet Gümrah · <strong>E-posta:</strong> <a href="mailto:support@mgumrah.com">support@mgumrah.com</a> · <strong>Web:</strong> <a href="https://mgumrah.com">mgumrah.com</a></p>
     </PrivacyDocument>
   );
 }
