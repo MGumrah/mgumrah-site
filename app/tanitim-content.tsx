@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowIcon } from "./icons";
+import type { Locale } from "./locale";
 import { links } from "./site-config";
 import type { Kart, KartBolumu } from "./tanitim-gorsel";
+import { tanitimMetni } from "./tanitim-metin";
 import Sunum from "./tanitim-sunum";
 import ThemeToggle from "./theme-toggle";
 
@@ -26,7 +28,21 @@ function OynatIkonu() {
   );
 }
 
-export default function Tanitim({ bolumler, kapak }: { bolumler: KartBolumu[]; kapak: Kart[] }) {
+export default function Tanitim({
+  bolumler,
+  kapak,
+  locale = "tr",
+  ust,
+  alt
+}: {
+  bolumler: KartBolumu[];
+  kapak: Kart[];
+  locale?: Locale;
+  /** Sitenin kendi üst menüsü olan sayfada (ekran turu) marka satırının yerini alır. */
+  ust?: ReactNode;
+  alt?: ReactNode;
+}) {
+  const t = tanitimMetni[locale];
   const kartlar = bolumler.flatMap((bolum) => bolum.kartlar);
   const [sunum, setSunum] = useState<number | null>(null);
   const [aktifBolum, setAktifBolum] = useState(bolumler[0]?.id);
@@ -115,8 +131,8 @@ export default function Tanitim({ bolumler, kapak }: { bolumler: KartBolumu[]; k
 
   return (
     <>
-      <main className="tn" id="ust">
-        <div className="tn-ust container">
+      <main className={ust ? "tn tn-gomulu" : "tn"} id="ust">
+        {ust ? <Fragment key="ust">{ust}</Fragment> : <div className="tn-ust container">
           <a className="brand" href="#ust">
             <span className="brand-mark" aria-hidden="true">
               M
@@ -124,18 +140,18 @@ export default function Tanitim({ bolumler, kapak }: { bolumler: KartBolumu[]; k
             <span className="brand-name">MGumrah</span>
           </a>
           <ThemeToggle />
-        </div>
+        </div>}
 
         <header className="tn-giris container">
           <div className="tn-giris-yazi">
-            <h1>Satış, sevkiyat ve finans tek uygulamada</h1>
-            <p>Ekibiniz müşteriye, stoğa, teklife, faturaya ve tahsilata telefondan ya da bilgisayardan ulaşır.</p>
+            <h1>{t.baslik}</h1>
+            <p>{t.giris}</p>
             {kartlar.length > 0 && (
               <div className="tn-giris-eylem">
                 <button type="button" className="btn primary" onClick={() => baslat(kartlar[0].id)}>
-                  <OynatIkonu /> Sunumu başlat
+                  <OynatIkonu /> {t.sunumuBaslat}
                 </button>
-                <span>{kartlar.length} ekran</span>
+                <span>{t.ekranSayisi(kartlar.length)}</span>
               </div>
             )}
           </div>
@@ -148,7 +164,7 @@ export default function Tanitim({ bolumler, kapak }: { bolumler: KartBolumu[]; k
           )}
         </header>
 
-        <nav className="tn-gezinme" aria-label="Bölümler" ref={gezinme}>
+        <nav className="tn-gezinme" aria-label={t.bolumler} ref={gezinme}>
           <div className="container">
             {bolumler.map((bolum) => (
               <a key={bolum.id} href={`#${bolum.id}`} aria-current={bolum.id === aktifBolum}>
@@ -162,15 +178,15 @@ export default function Tanitim({ bolumler, kapak }: { bolumler: KartBolumu[]; k
           <section key={bolum.id} id={bolum.id} className="tn-bolum container" aria-labelledby={`${bolum.id}-baslik`}>
             <div className="tn-bolum-bas">
               <h2 id={`${bolum.id}-baslik`}>{bolum.ad}</h2>
-              <button type="button" className="tn-sun" onClick={() => baslat(bolum.kartlar[0].id)} aria-label={`Buradan başlat: ${bolum.ad}`}>
-                <OynatIkonu /> Buradan başlat
+              <button type="button" className="tn-sun" onClick={() => baslat(bolum.kartlar[0].id)} aria-label={`${t.buradan}: ${bolum.ad}`}>
+                <OynatIkonu /> {t.buradan}
               </button>
             </div>
             <div className="tn-kartlar" tabIndex={-1}>
               {bolum.kartlar.map((kart) => (
                 <article className="tn-kart" key={kart.id}>
-                  <button type="button" onClick={() => baslat(kart.id)} aria-label={`${kart.baslik}: tam ekran göster`}>
-                    <img src={kart.src} alt={`${kart.baslik} ekranı`} width={kart.en} height={kart.boy} loading="lazy" decoding="async" />
+                  <button type="button" onClick={() => baslat(kart.id)} aria-label={t.tamEkran(kart.baslik)}>
+                    <img src={kart.src} alt={t.alt(kart.baslik)} width={kart.en} height={kart.boy} loading="lazy" decoding="async" />
                   </button>
                   <h3>{kart.baslik}</h3>
                   <p>{kart.metin}</p>
@@ -183,8 +199,8 @@ export default function Tanitim({ bolumler, kapak }: { bolumler: KartBolumu[]; k
         <section className="tn-kapanis container" aria-labelledby="iletisim-baslik">
           <div className="contact-panel">
             <div className="contact-copy">
-              <h2 id="iletisim-baslik">iPhone, Android ve Windows&apos;ta çalışır</h2>
-              <p>Telefonda ve bilgisayarda aynı bilgileri görürsünüz. Sorularınız için bize yazın.</p>
+              <h2 id="iletisim-baslik">{t.sonBaslik}</h2>
+              <p>{t.sonMetin}</p>
               <a className="contact-mail" href={`mailto:${links.email}`}>
                 {links.email}
                 <ArrowIcon />
@@ -193,11 +209,11 @@ export default function Tanitim({ bolumler, kapak }: { bolumler: KartBolumu[]; k
           </div>
         </section>
 
-        <div className="tn-imza container">© 2026 Mehmet Gümrah · Denizli</div>
+        {ust ? <Fragment key="alt">{alt}</Fragment> : <div className="tn-imza container">© 2026 Mehmet Gümrah · Denizli</div>}
       </main>
 
       {sunum !== null && kartlar.length > 0 && (
-        <Sunum bolumler={bolumler} baslangic={sunum} onKart={kartDegisti} onKapat={kapat} />
+        <Sunum bolumler={bolumler} locale={locale} baslangic={sunum} onKart={kartDegisti} onKapat={kapat} />
       )}
     </>
   );

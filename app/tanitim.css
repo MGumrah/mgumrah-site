@@ -120,6 +120,15 @@
   background: var(--acc);
 }
 
+/* Ekran turu sayfası: sitenin yapışkan üst menüsü var, bölüm çubuğu onun altında durur. */
+.tn-gomulu { --tn-menu: 68px; }
+@media (max-width: 700px) { .tn-gomulu { --tn-menu: 52px; } }
+.tn-gomulu .breadcrumb { padding-top: 1.5rem; }
+.tn-gomulu .tn-giris { padding-top: clamp(1rem, 3vw, 2rem); }
+.tn-gomulu .tn-gezinme { top: var(--tn-menu); }
+.tn-gomulu .tn-bolum { scroll-margin-top: calc(var(--tn-menu) + 3rem); }
+.tn-baglantilar { padding-block: 1.5rem 0.5rem; }
+
 /* ── Bölümler ──────────────────────────────────────────────────────────── */
 
 .tn-bolum {

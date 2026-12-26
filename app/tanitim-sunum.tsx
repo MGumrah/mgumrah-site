@@ -2,8 +2,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject, type UIEvent } from "react";
 import { ArrowIcon } from "./icons";
+import type { Locale } from "./locale";
 import { links } from "./site-config";
 import type { Kart, KartBolumu } from "./tanitim-gorsel";
+import { tanitimMetni } from "./tanitim-metin";
 
 const azHareket = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -20,7 +22,7 @@ function OkIkonu({ yon }: { yon: "sol" | "sag" }) {
  * kısmı, gerçek uygulamadaki gibi aşağı kaydırılarak görülür. Büyük ekranda
  * görüntünün tamamı sığar ve kaydırma kalmaz.
  */
-function Slayt({ kart, yakin, aktif }: { kart: Kart; yakin: boolean; aktif: boolean }) {
+function Slayt({ kart, alt, yakin, aktif }: { kart: Kart; alt: string; yakin: boolean; aktif: boolean }) {
   const ekran = useRef<HTMLDivElement>(null);
   const [altiVar, setAltiVar] = useState(false);
 
@@ -52,7 +54,7 @@ function Slayt({ kart, yakin, aktif }: { kart: Kart; yakin: boolean; aktif: bool
         <div className="tn-ekran" ref={ekran} onScroll={olc}>
           <img
             src={kart.src}
-            alt={`${kart.baslik} ekranı`}
+            alt={alt}
             width={kart.en}
             height={kart.boy}
             loading={yakin ? "eager" : "lazy"}
@@ -76,16 +78,19 @@ function Slayt({ kart, yakin, aktif }: { kart: Kart; yakin: boolean; aktif: bool
  */
 export default function Sunum({
   bolumler,
+  locale,
   baslangic,
   onKart,
   onKapat
 }: {
   bolumler: KartBolumu[];
+  locale: Locale;
   baslangic: number;
   /** Görünen kart değişti; adres çubuğundaki #sunum-… bununla güncellenir. */
   onKart: (id: string) => void;
   onKapat: () => void;
 }) {
+  const t = tanitimMetni[locale];
   const kartlar = bolumler.flatMap((bolum) => bolum.kartlar.map((kart) => ({ kart, bolum })));
   const son = kartlar.length; // kapanış kartının sırası
   const [sira, setSira] = useState(baslangic);
@@ -166,7 +171,7 @@ export default function Sunum({
     <dialog
       ref={pencere}
       className="tn-sunum"
-      aria-label="Sunum"
+      aria-label={t.sunum}
       onKeyDown={tus}
       onCancel={(e) => {
         // Esc: pencereyi tarayıcı değil, geri düğmesiyle aynı yol kapatsın.
@@ -178,7 +183,7 @@ export default function Sunum({
         if (!pencere.current?.open) onKapat();
       }}
     >
-      <button type="button" className="tn-yuvarlak tn-kapat" aria-label="Sunumu kapat" onClick={onKapat}>
+      <button type="button" className="tn-yuvarlak tn-kapat" aria-label={t.kapat} onClick={onKapat}>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d="M18 6 6 18M6 6l12 12" />
         </svg>
@@ -187,18 +192,18 @@ export default function Sunum({
       <div className="tn-serit" ref={serit} tabIndex={-1} onScroll={kaydiriliyor}>
         {kartlar.map(({ kart }, i) => (
           // Sıradaki iki kartın görüntüsü önceden iner; geçince beklenmez.
-          <Slayt key={kart.id} kart={kart} yakin={i >= sira - 1 && i <= sira + 2} aktif={i === sira} />
+          <Slayt key={kart.id} kart={kart} alt={t.alt(kart.baslik)} yakin={i >= sira - 1 && i <= sira + 2} aktif={i === sira} />
         ))}
-        <section className="tn-slayt tn-slayt-son" aria-hidden={sira !== son} aria-label="Kapanış">
+        <section className="tn-slayt tn-slayt-son" aria-hidden={sira !== son} aria-label={t.kapanis}>
           <div className="tn-slayt-yazi">
-            <h2>iPhone, Android ve Windows&apos;ta çalışır</h2>
-            <p>Telefonda ve bilgisayarda aynı bilgileri görürsünüz. Sorularınız için bize yazın.</p>
+            <h2>{t.sonBaslik}</h2>
+            <p>{t.sonMetin}</p>
             <div className="tn-son-eylemler">
               <a className="btn primary" href={`mailto:${links.email}`} tabIndex={sira === son ? 0 : -1}>
                 {links.email} <ArrowIcon />
               </a>
               <button type="button" className="btn" onClick={() => git(0)} tabIndex={sira === son ? 0 : -1}>
-                Başa dön
+                {t.basaDon}
               </button>
             </div>
           </div>
@@ -216,7 +221,7 @@ export default function Sunum({
                 key={b.id}
                 type="button"
                 style={{ flexGrow: b.kartlar.length }}
-                aria-label={`${b.ad} bölümüne git`}
+                aria-label={t.bolumeGit(b.ad)}
                 aria-current={b.id === bolum?.id}
                 onClick={() => git(bas)}
               >
@@ -226,18 +231,18 @@ export default function Sunum({
           })}
         </div>
         <div className="tn-kumanda">
-          <button type="button" className="tn-yuvarlak" aria-label="Önceki" disabled={sira === 0} onClick={() => git(hedef.current - 1)}>
+          <button type="button" className="tn-yuvarlak" aria-label={t.onceki} disabled={sira === 0} onClick={() => git(hedef.current - 1)}>
             <OkIkonu yon="sol" />
           </button>
           <p className="tn-konum" aria-live="polite">
-            <strong>{bolum?.ad ?? "İletişim"}</strong>
+            <strong>{bolum?.ad ?? t.iletisim}</strong>
             {sira < son && (
               <span>
                 {sira + 1} / {son}
               </span>
             )}
           </p>
-          <button type="button" className="tn-yuvarlak" aria-label="Sonraki" disabled={sira === son} onClick={() => git(hedef.current + 1)}>
+          <button type="button" className="tn-yuvarlak" aria-label={t.sonraki} disabled={sira === son} onClick={() => git(hedef.current + 1)}>
             <OkIkonu yon="sag" />
           </button>
         </div>

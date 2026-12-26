@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Tanitim from "../../tanitim-content";
-import { KAPAK_EKRANLARI } from "../../tanitim-data";
-import { gorunenBolumler } from "../../tanitim-gorsel";
+import { gorunenBolumler, kapakKartlari } from "../../tanitim-gorsel";
 import { SITE_URL } from "../../site-metadata";
 import "../../tanitim.css";
 
@@ -32,9 +31,5 @@ export const metadata: Metadata = {
 
 export default function TanitimSayfasi() {
   const bolumler = gorunenBolumler();
-  const kartlar = bolumler.flatMap((bolum) => bolum.kartlar);
-  // İlk üçü çizilir; listedeki sonuncu, öndekilerden birinin görüntüsü yoksa yerini doldurur.
-  const kapak = KAPAK_EKRANLARI.flatMap((id) => kartlar.find((k) => k.id === id) ?? []).slice(0, 3);
-
-  return <Tanitim bolumler={bolumler} kapak={kapak} />;
+  return <Tanitim bolumler={bolumler} kapak={kapakKartlari(bolumler)} />;
 }

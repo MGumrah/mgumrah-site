@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { GORSEL_SURUMU, tanitimBolumleri, type TanitimEkrani } from "./tanitim-data";
+import type { Locale } from "./locale";
+import { GORSEL_SURUMU, KAPAK_EKRANLARI, tanitimBolumleri, type TanitimEkrani } from "./tanitim-data";
+import { ingilizceBolumler, ingilizceEkranlar } from "./tanitim-metin";
 
 /**
  * Derleme sırasında çalışır (statik çıktı): içerik listesini diskteki
@@ -26,23 +28,31 @@ function webpOlcusu(yol: string): { en: number; boy: number } {
   throw new Error(`WebP okunamadı: ${yol}`);
 }
 
-export function gorunenBolumler(): KartBolumu[] {
+export function gorunenBolumler(locale: Locale = "tr"): KartBolumu[] {
   const eksik: string[] = [];
   const bolumler = tanitimBolumleri
     .map(({ id, ad, ekranlar }) => ({
       id,
-      ad,
+      ad: locale === "en" ? ingilizceBolumler[id] : ad,
       kartlar: ekranlar.flatMap((ekran): Kart[] => {
         const yol = join(klasor, `${ekran.id}.webp`);
         if (!existsSync(yol)) {
           eksik.push(ekran.id);
           return [];
         }
-        return [{ ...ekran, src: `/images/tanitim/${GORSEL_SURUMU}/${ekran.id}.webp`, ...webpOlcusu(yol) }];
+        if (locale === "en" && !ingilizceEkranlar[ekran.id]) throw new Error(`Tanıtım: İngilizcesi eksik ekran: ${ekran.id}`);
+        const [baslik, metin] = locale === "en" ? ingilizceEkranlar[ekran.id] : [ekran.baslik, ekran.metin];
+        return [{ id: ekran.id, baslik, metin, src: `/images/tanitim/${GORSEL_SURUMU}/${ekran.id}.webp`, ...webpOlcusu(yol) }];
       })
     }))
     .filter((bolum) => bolum.kartlar.length > 0);
 
   if (eksik.length > 0) console.log(`Tanıtım: görüntüsü olmadığı için gizlenen ekranlar: ${eksik.join(", ")}`);
   return bolumler;
+}
+
+/** Kapaktaki üçlü: ilk üçü çizilir; listedeki sonuncu, öndekilerden birinin görüntüsü yoksa yerini doldurur. */
+export function kapakKartlari(bolumler: KartBolumu[]): Kart[] {
+  const kartlar = bolumler.flatMap((bolum) => bolum.kartlar);
+  return KAPAK_EKRANLARI.flatMap((id) => kartlar.find((k) => k.id === id) ?? []).slice(0, 3);
 }
