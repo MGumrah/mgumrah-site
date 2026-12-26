@@ -15,7 +15,7 @@ import type { Locale } from "./locale";
  * vitrin ekranda değilken ve kullanıcı bir kez dokunduktan sonra durur.
  * `prefers-reduced-motion` açıksa hiç başlamaz ve geçişler anlıktır.
  *
- * Görseller gerçektir: Tekno Satış ve Tekno Portal için kişisel verisi
+ * Görseller gerçektir: Tekno Satış demo verili, Tekno Portal kişisel verisi
  * bulanıklaştırılmış ekran turu görüntüleri (public/images/screens), canlı
  * sitelerin (sevcanhome.com, balim.cafe, gumrah.app) tarayıcı görüntüleri,
  * Tomar'ın mağaza betiğiyle üretilen örnek-belgeli pencere görüntüsü, Halka Rush'ın
@@ -47,6 +47,8 @@ type Slide = {
 };
 
 const scr = (app: string, name: string) => `/images/screens/v2/${app}/${name}.webp`;
+/** Tekno Satış: demo sunucusunun uydurma verili görüntüleri (/tr/tanitim ile ortak). */
+const demo = (name: string) => `/images/tanitim/v1/${name}.webp`;
 
 const SLIDES: Slide[] = [
   {
@@ -64,7 +66,7 @@ const SLIDES: Slide[] = [
       { label: l("Windows · Yayında", "Windows · Live"), live: true }
     ],
     ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/teknosales/", primary: true }],
-    visual: { kind: "phones", shots: [scr("teknosales", "raporlar"), scr("teknosales", "home"), scr("teknosales", "araclar")] }
+    visual: { kind: "phones", height: 1140, shots: [demo("teklif-hazirla"), demo("ana-sayfa"), demo("kar-zarar")] }
   },
   {
     id: "teknoportal",

@@ -29,7 +29,7 @@ const copy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewPlatforms: "iOS · Android",
-    previewAlt: "Tekno Satış ekranları: ana sayfa, raporlar ve araçlar",
+    previewAlt: "Tekno Satış ekranları: ana sayfa, teklif hazırlama ve kâr / zarar",
     detailTitle: "Tekno Satış",
     detailIntro:
       "B2B satış operasyonlarında müşteri hesapları, finansal hareketler, tahsilat raporları ve ürün katalogları için geliştirilen tek mobil uygulama. iOS tarafında Tekno Sales, Türkçe kullanımda Tekno Satış adıyla yer alır.",
@@ -120,7 +120,7 @@ const copy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewPlatforms: "iOS · Android",
-    previewAlt: "Tekno Sales screens: home, reports and tools",
+    previewAlt: "Tekno Sales screens: home, quote and profit / loss",
     detailTitle: "Tekno Sales",
     detailIntro:
       "A single mobile app for B2B sales operations, customer accounts, financial activity, collection reports, and product catalogs. It appears as Tekno Sales in English and Tekno Satış in Turkish.",
@@ -935,18 +935,8 @@ export function AppsIndex({ locale }: { locale: Locale }) {
           <div className="grid-bg" />
           <div className="preview-card-inner">
             <img
-              className="phone-img is-light"
-              src="/images/apps/teknosales-ekran.webp"
-              alt={t.previewAlt}
-              width={1040}
-              height={845}
-              loading="lazy"
-              decoding="async"
-              style={{ width: "100%" }}
-            />
-            <img
-              className="phone-img is-dark"
-              src="/images/apps/teknosales-ekran-dark.webp"
+              className="phone-img"
+              src="/images/apps/teknosales-demo.webp"
               alt={t.previewAlt}
               width={1040}
               height={845}

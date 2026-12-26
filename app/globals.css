@@ -2805,7 +2805,7 @@ html:has(.galeri-perde[open]) { overflow: hidden; }
 .sx-phone {
   position: absolute;
   height: auto;
-  border-radius: 7.5cqw 7.5cqw 0 0;
+  border-radius: 4cqw 4cqw 0 0;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.16);
   background: #fff;
 }
