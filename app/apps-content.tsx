@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon } from "./icons";
+import { PhoneTrio, portalShots, portalShotsDark, sahaShots, sahaShotsDark, salesShots } from "./phone-frame";
 import { StoreBadge } from "./store-badges";
 import { InstallButton } from "./install-button";
 import { links, portalLinks, portalBadgeless, gumrahSahaLinks, tomarLinks } from "./site-config";
@@ -29,7 +30,6 @@ const copy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewPlatforms: "iOS · Android",
-    previewAlt: "Tekno Satış ekranları: ana sayfa, teklif hazırlama ve kâr / zarar",
     detailTitle: "Tekno Satış",
     detailIntro:
       "B2B satış operasyonlarında müşteri hesapları, finansal hareketler, tahsilat raporları ve ürün katalogları için geliştirilen tek mobil uygulama. iOS tarafında Tekno Sales, Türkçe kullanımda Tekno Satış adıyla yer alır.",
@@ -120,7 +120,6 @@ const copy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewPlatforms: "iOS · Android",
-    previewAlt: "Tekno Sales screens: home, quote and profit / loss",
     detailTitle: "Tekno Sales",
     detailIntro:
       "A single mobile app for B2B sales operations, customer accounts, financial activity, collection reports, and product catalogs. It appears as Tekno Sales in English and Tekno Satış in Turkish.",
@@ -208,7 +207,6 @@ const portalCopy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewMeta: "iOS · Android · Windows",
-    previewAlt: "Tekno Portal ekranları: ana sayfa, işlemler ve kataloglar",
     detailCta: "Detaylara bak",
     privacyCta: "Gizlilik",
     supportCta: "Destek",
@@ -366,7 +364,6 @@ const portalCopy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewMeta: "iOS · Android · Windows",
-    previewAlt: "Tekno Portal screens: home, actions and catalogs",
     detailCta: "View details",
     privacyCta: "Privacy",
     supportCta: "Support",
@@ -536,7 +533,6 @@ const gumrahSahaCopy = {
     platformsLabel: "Desteklenen platformlar",
     previewLabel: "Önizleme",
     previewMeta: "Android · iOS · Web · Windows",
-    previewAlt: "Gümrah Saha ekranları: ana sayfa, arama ve patron ekranı",
     detailCta: "Detaylara bak",
     privacyCta: "Gizlilik",
     supportCta: "Destek",
@@ -650,7 +646,6 @@ const gumrahSahaCopy = {
     platformsLabel: "Supported platforms",
     previewLabel: "Preview",
     previewMeta: "Android · iOS · Web · Windows",
-    previewAlt: "Gümrah Saha screens: home, search and owner dashboard",
     detailCta: "View details",
     privacyCta: "Privacy",
     supportCta: "Support",
@@ -934,16 +929,7 @@ export function AppsIndex({ locale }: { locale: Locale }) {
         <aside className="preview-card" aria-hidden="true">
           <div className="grid-bg" />
           <div className="preview-card-inner">
-            <img
-              className="phone-img"
-              src="/images/apps/teknosales-demo.webp"
-              alt={t.previewAlt}
-              width={1040}
-              height={845}
-              loading="lazy"
-              decoding="async"
-              style={{ width: "100%" }}
-            />
+            <PhoneTrio shots={salesShots} />
             <div className="preview-meta">
               <span>{t.previewLabel}</span>
               <span>{t.previewPlatforms}</span>
@@ -993,26 +979,8 @@ export function AppsIndex({ locale }: { locale: Locale }) {
         <aside className="preview-card" aria-hidden="true">
           <div className="grid-bg" />
           <div className="preview-card-inner">
-            <img
-              className="phone-img is-light"
-              src="/images/apps/teknoportal-ekran.webp"
-              alt={tp.previewAlt}
-              width={1040}
-              height={845}
-              loading="lazy"
-              decoding="async"
-              style={{ width: "100%" }}
-            />
-            <img
-              className="phone-img is-dark"
-              src="/images/apps/teknoportal-ekran-dark.webp"
-              alt={tp.previewAlt}
-              width={1040}
-              height={845}
-              loading="lazy"
-              decoding="async"
-              style={{ width: "100%" }}
-            />
+            <PhoneTrio shots={portalShots} className="is-light" />
+            <PhoneTrio shots={portalShotsDark} className="is-dark" />
             <div className="preview-meta">
               <span>{tp.previewLabel}</span>
               <span>{tp.previewMeta}</span>
@@ -1066,26 +1034,8 @@ export function AppsIndex({ locale }: { locale: Locale }) {
         <aside className="preview-card" aria-hidden="true">
           <div className="grid-bg" />
           <div className="preview-card-inner">
-            <img
-              className="phone-img is-light"
-              src="/images/apps/gumrahsaha-ekran.webp"
-              alt={tg.previewAlt}
-              width={1040}
-              height={845}
-              loading="lazy"
-              decoding="async"
-              style={{ width: "100%" }}
-            />
-            <img
-              className="phone-img is-dark"
-              src="/images/apps/gumrahsaha-ekran-dark.webp"
-              alt={tg.previewAlt}
-              width={1040}
-              height={845}
-              loading="lazy"
-              decoding="async"
-              style={{ width: "100%" }}
-            />
+            <PhoneTrio shots={sahaShots} className="is-light" />
+            <PhoneTrio shots={sahaShotsDark} className="is-dark" />
             <div className="preview-meta">
               <span>{tg.previewLabel}</span>
               <span>{tg.previewMeta}</span>

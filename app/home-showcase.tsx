@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "./icons";
+import { DuoFrame, PhoneFrame, portalShots, salesDuo, salesShots, trio, type Shot } from "./phone-frame";
 import { halkaLinks, links } from "./site-config";
 import type { Locale } from "./locale";
 
@@ -28,7 +29,7 @@ const l = (tr: string, en: string): L => ({ tr, en });
 type Chip = { label: L; live?: boolean };
 
 type Visual =
-  | { kind: "phones"; shots: string[]; height?: number }
+  | { kind: "phones"; shots: Shot[]; duo?: [Shot, Shot] }
   | { kind: "site"; src: string; host: string }
   | { kind: "icon"; src: string }
   | { kind: "shots"; srcs: string[] };
@@ -46,10 +47,6 @@ type Slide = {
   visual: Visual;
 };
 
-const scr = (app: string, name: string) => `/images/screens/v2/${app}/${name}.webp`;
-/** Tekno Satış: demo sunucusunun uydurma verili görüntüleri (/tr/tanitim ile ortak). */
-const demo = (name: string) => `/images/tanitim/v1/${name}.webp`;
-
 const SLIDES: Slide[] = [
   {
     id: "teknosales",
@@ -66,7 +63,7 @@ const SLIDES: Slide[] = [
       { label: l("Windows · Yayında", "Windows · Live"), live: true }
     ],
     ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/teknosales/", primary: true }],
-    visual: { kind: "phones", height: 1140, shots: [demo("teklif-hazirla"), demo("ana-sayfa"), demo("kar-zarar")] }
+    visual: { kind: "phones", shots: salesShots.slice(0, 2), duo: salesDuo }
   },
   {
     id: "teknoportal",
@@ -83,7 +80,7 @@ const SLIDES: Slide[] = [
       { label: l("Android · Yayında", "Android · Live"), live: true }
     ],
     ctas: [{ label: l("Uygulamayı incele", "View the app"), href: "/apps/teknoportal/", primary: true }],
-    visual: { kind: "phones", shots: [scr("teknoportal", "home2"), scr("teknoportal", "home"), scr("teknoportal", "katalog")] }
+    visual: { kind: "phones", shots: portalShots }
   },
   {
     id: "gumrahsaha",
@@ -134,8 +131,12 @@ const SLIDES: Slide[] = [
     ],
     visual: {
       kind: "phones",
-      height: 1173,
-      shots: ["/images/showcase/halka-1.webp", "/images/showcase/halka-2.webp", "/images/showcase/halka-3.webp"]
+      // Yalnız App Store'da: üçü de iPhone.
+      shots: trio([540, 1173], [
+        ["/images/showcase/halka-1.webp"],
+        ["/images/showcase/halka-2.webp"],
+        ["/images/showcase/halka-3.webp"]
+      ]).map((shot) => ({ ...shot, device: "iphone" }))
     }
   },
   {
@@ -151,8 +152,11 @@ const SLIDES: Slide[] = [
     ctas: [{ label: l("Oyunlar", "Games"), href: "/games/", primary: true }],
     visual: {
       kind: "phones",
-      height: 1170,
-      shots: ["/images/showcase/arena2d-savas.webp", "/images/showcase/arena2d-menu.webp", "/images/showcase/arena2d-boss.webp"]
+      shots: trio([540, 1170], [
+        ["/images/showcase/arena2d-savas.webp"],
+        ["/images/showcase/arena2d-menu.webp", "#0b1d37", true],
+        ["/images/showcase/arena2d-boss.webp"]
+      ])
     }
   },
   {
@@ -229,19 +233,11 @@ function Visual({ v, first }: { v: Visual; first: boolean }) {
   const lazy = first ? undefined : ("lazy" as const);
   if (v.kind === "phones") {
     return (
-      <div className="sx-visual sx-phones" aria-hidden="true">
-        {v.shots.map((src, i) => (
-          <img
-            key={src}
-            className={`sx-phone p${i + 1}`}
-            src={src}
-            alt=""
-            width={540}
-            height={v.height ?? 1099}
-            loading={lazy}
-            decoding="async"
-          />
+      <div className={v.duo ? "sx-visual sx-phones has-duo" : "sx-visual sx-phones"} aria-hidden="true">
+        {v.shots.map((shot, i) => (
+          <PhoneFrame key={shot.src} shot={shot} className={`sx-phone p${i + 1}`} lazy={!first} />
         ))}
+        {v.duo ? <DuoFrame halves={v.duo} className="sx-duo" lazy={!first} /> : null}
       </div>
     );
   }

@@ -49,7 +49,7 @@ test("fotoğraf ve belgeler bir hafta saklanır (ad değişmeden içerik değiş
   for (const yol of [
     "/images/note/1-lg.jpg",
     "/images/civic/5253-sm.jpg",
-    "/images/apps/teknosales-demo.webp",
+    "/images/tanitim/v1/ana-sayfa.webp",
     "/images/screens/v2/gumrahsaha/home.webp",
     "/belgeler/civic/bakim-2026.pdf"
   ]) {

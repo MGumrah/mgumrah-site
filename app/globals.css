@@ -570,21 +570,136 @@ a { color: inherit; text-decoration: none; }
    leftover space above and below it, so the artwork centres while the caption
    stays put at the bottom. */
 .preview-card-inner > img { margin-block: auto; }
-.phone-img {
-  /* ceiling was 320px at a 1180px shell; hard-stopped at 420 because the
-     source is 720px wide and shouldn't be upscaled past ~1.7x. */
-  width: clamp(180px, 100%, min(420px, calc(var(--container) * 0.271)));
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 30px 60px rgba(20, 8, 0, 0.18));
+/* ── Telefon çerçevesi (phone-frame.tsx) ─────────────────────────────
+   .ph kendi genişliğine göre bir kapsayıcı; içerideki bütün ölçüler onun
+   yüzdesi (cqw), böylece vitrinde de kartta da aynı oran kalır. */
+.ph { container-type: inline-size; }
+.ph-body {
+  position: relative;
+  box-shadow: 0 10cqw 18cqw -6cqw rgba(0, 0, 0, 0.55);
 }
-.phone-img.is-dark { display: none; }
-:root[data-theme="dark"] .phone-img.is-light { display: none; }
-:root[data-theme="dark"] .phone-img.is-dark { display: block; }
+.ph-screen { position: relative; overflow: hidden; background: #000; }
+.ph-screen img { display: block; width: 100%; max-width: none; height: auto; }
+/* Yan tuşlar: güç sağda, ses solda (Android'de ikisi de sağda). */
+.ph-body::before, .ph-body::after {
+  content: "";
+  position: absolute;
+  width: 0.9cqw;
+  background: linear-gradient(90deg, #6d6b67, #a5a29c);
+}
+.ph-body::before { left: -0.8cqw; top: 38cqw; height: 28cqw; border-radius: 0.6cqw 0 0 0.6cqw; }
+.ph-body::after { right: -0.8cqw; top: 46cqw; height: 20cqw; border-radius: 0 0.6cqw 0.6cqw 0; }
+
+.ph-iphone .ph-body {
+  padding: 3.4cqw;
+  border-radius: 16.5cqw;
+  background: #050506;
+  box-shadow:
+    inset 0 0 0 0.35cqw #d8d4cc,
+    inset 0 0 0 1.1cqw #8b8780,
+    inset 0 0 0 1.4cqw #3b3a38,
+    0 10cqw 18cqw -6cqw rgba(0, 0, 0, 0.55);
+}
+.ph-iphone .ph-screen { border-radius: 13.2cqw; }
+.ph-iphone .ph-cam {
+  position: absolute;
+  z-index: 2;
+  top: 2.7cqw;
+  left: 50%;
+  width: 28cqw;
+  height: 8.2cqw;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle at 86% 50%, #1d2b4a 0 1cqw, #0b0d14 1.1cqw 1.9cqw, #000 2cqw);
+}
+
+.ph-android .ph-body {
+  padding: 2.3cqw;
+  border-radius: 8.5cqw;
+  background: #050506;
+  box-shadow:
+    inset 0 0 0 0.3cqw #b9bcc2,
+    inset 0 0 0 0.95cqw #5b5e65,
+    inset 0 0 0 1.2cqw #26282c,
+    0 10cqw 18cqw -6cqw rgba(0, 0, 0, 0.55);
+}
+.ph-android .ph-body::before { left: auto; right: -0.8cqw; top: 30cqw; height: 24cqw; border-radius: 0 0.6cqw 0.6cqw 0; }
+.ph-android .ph-body::after { top: 62cqw; height: 13cqw; }
+.ph-android .ph-screen { border-radius: 6.4cqw; }
+.ph-android .ph-cam {
+  position: absolute;
+  z-index: 2;
+  top: 2.4cqw;
+  left: 50%;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #22335a 0 0.7cqw, #000 0.9cqw);
+}
+
+.ph-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #16181d;
+  font-weight: 650;
+  line-height: 1;
+}
+.ph-bar.on-dark { color: #fff; }
+.ph-iphone .ph-bar { height: 13.4cqw; padding: 0 7.5cqw 0 10cqw; font-size: 4.3cqw; }
+.ph-android .ph-bar { height: 9.4cqw; padding: 0 4.6cqw 0 5.4cqw; font-size: 3.7cqw; }
+.ph-icons { width: 18cqw; height: auto; }
+.ph-android .ph-icons { width: 15cqw; }
+
+/* Yarı kapalı iPhone Duo: iki yarı menteşeden öne doğru bükülür. */
+.duo { container-type: inline-size; }
+.duo-stage {
+  display: flex;
+  perspective: 190cqw;
+  perspective-origin: 50% 30%;
+  filter: drop-shadow(0 4cqw 5cqw rgba(0, 0, 0, 0.5));
+}
+.duo-half {
+  position: relative;
+  flex: 0 0 50%;
+  background: #050506;
+  box-shadow: inset 0 0 0 0.2cqw #d8d4cc, inset 0 0 0 0.55cqw #8b8780, inset 0 0 0 0.75cqw #3b3a38;
+}
+.duo-half.is-left { padding: 1.7cqw 0 1.7cqw 1.7cqw; border-radius: 6cqw 0 0 6cqw; transform-origin: 100% 50%; transform: rotateY(26deg); }
+.duo-half.is-right { padding: 1.7cqw 1.7cqw 1.7cqw 0; border-radius: 0 6cqw 6cqw 0; transform-origin: 0 50%; transform: rotateY(-26deg); }
+.duo-screen { position: relative; overflow: hidden; aspect-ratio: 1335 / 1878; }
+.is-left .duo-screen { border-radius: 4.4cqw 0 0 4.4cqw; }
+.is-right .duo-screen { border-radius: 0 4.4cqw 4.4cqw 0; }
+.duo-screen img { display: block; width: 100%; max-width: none; height: auto; }
+/* Kat yerinin ışığı */
+.duo-screen::after { content: ""; position: absolute; inset: 0; }
+.is-left .duo-screen::after { background: linear-gradient(90deg, transparent 55%, rgba(8, 14, 26, 0.2)); }
+.is-right .duo-screen::after { background: linear-gradient(270deg, rgba(8, 14, 26, 0.05) 55%, rgba(8, 14, 26, 0.28)); }
+.duo-bar { display: flex; align-items: center; height: 4.6cqw; padding: 0 3.6cqw; color: #16181d; font-size: 1.9cqw; font-weight: 650; line-height: 1; }
+.is-right .duo-bar { justify-content: flex-end; }
+.duo-bar .ph-icons { width: 7.6cqw; }
+
+/* Uygulama kartındaki üçlü */
+.ph-trio {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  margin-block: auto;
+}
+.ph-trio::before { content: ""; display: block; padding-top: 85%; }
+.ph-trio .ph { position: absolute; }
+.ph-trio .t2 { width: 38cqw; left: 31cqw; top: 0; z-index: 2; }
+.ph-trio .t1 { width: 32cqw; left: 2cqw; top: 8cqw; }
+.ph-trio .t3 { width: 32cqw; right: 2cqw; top: 8cqw; }
+.ph-trio.is-dark { display: none; }
+:root[data-theme="dark"] .ph-trio.is-light { display: none; }
+:root[data-theme="dark"] .ph-trio.is-dark { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .phone-img.is-light { display: none; }
-  :root:not([data-theme="light"]) .phone-img.is-dark { display: block; }
+  :root:not([data-theme="light"]) .ph-trio.is-light { display: none; }
+  :root:not([data-theme="light"]) .ph-trio.is-dark { display: block; }
 }
+
 .site-img {
   width: 100%;
   /* ceiling was 520px at a 1180px shell; source is 1040px wide */
@@ -2802,16 +2917,13 @@ html:has(.galeri-perde[open]) { overflow: hidden; }
 }
 .sx-visual img { display: block; max-width: none; }
 
-.sx-phone {
-  position: absolute;
-  height: auto;
-  border-radius: 4cqw 4cqw 0 0;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.16);
-  background: #fff;
-}
+.sx-phone { position: absolute; }
 .sx-phone.p2 { width: 46cqw; left: 27cqw; bottom: -16cqw; z-index: 3; }
-.sx-phone.p1 { width: 38cqw; left: 2cqw; bottom: -30cqw; z-index: 2; opacity: 0.96; }
-.sx-phone.p3 { width: 38cqw; right: 2cqw; bottom: -30cqw; z-index: 2; opacity: 0.96; }
+.sx-phone.p1 { width: 38cqw; left: 2cqw; bottom: -30cqw; z-index: 2; }
+.sx-phone.p3 { width: 38cqw; right: 2cqw; bottom: -30cqw; z-index: 2; }
+.has-duo .sx-phone.p1 { width: 38cqw; left: 9cqw; top: 10cqw; bottom: auto; }
+.has-duo .sx-phone.p2 { width: 38cqw; left: auto; right: 9cqw; top: 6cqw; bottom: auto; z-index: 2; }
+.sx-duo { position: absolute; z-index: 4; width: 88cqw; left: 6cqw; bottom: -5cqw; }
 
 .sx-browser {
   position: absolute;
@@ -3045,6 +3157,9 @@ html:has(.galeri-perde[open]) { overflow: hidden; }
   .sx-phone.p2 { width: 36cqw; left: 32cqw; bottom: -6cqw; }
   .sx-phone.p1 { width: 30cqw; left: 6cqw; bottom: -14cqw; }
   .sx-phone.p3 { width: 30cqw; right: 6cqw; bottom: -14cqw; }
+  .has-duo .sx-phone.p1 { width: 30cqw; left: 14cqw; top: 5cqw; }
+  .has-duo .sx-phone.p2 { width: 30cqw; right: 14cqw; top: 2cqw; }
+  .sx-duo { width: 70cqw; left: 15cqw; bottom: -4cqw; }
   .sx-shot.s1 { width: 78cqw; top: 8cqw; }
   .sx-shot.s2 { width: 58cqw; bottom: 6cqw; }
   .sx-icon img { width: min(40cqw, 200px); }
