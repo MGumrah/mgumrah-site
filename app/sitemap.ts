@@ -37,6 +37,8 @@ const paths = [
   "/games/gezegen/support/",
   "/games/halka/privacy/",
   "/games/halka/support/",
+  "/games/minikparmak/privacy/",
+  "/games/minikparmak/support/",
   "/games/prismfit/privacy/",
   "/games/prismfit/support/",
   "/games/tugla/privacy/",

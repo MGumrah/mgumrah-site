@@ -26,6 +26,7 @@ export type PrivacyApp =
   | "prismfit"
   | "tugla"
   | "halka"
+  | "minikparmak"
   | "arena2d"
   | "arena2d-delete-account"
   | "arena2d-terms";
@@ -64,6 +65,7 @@ const routes: Record<
   prismfit: { app: "prismfit", segment: "privacy", section: "games", noDetailPage: true },
   tugla: { app: "tugla", segment: "privacy", section: "games", noDetailPage: true },
   halka: { app: "halka", segment: "privacy", section: "games", noDetailPage: true },
+  minikparmak: { app: "minikparmak", segment: "privacy", section: "games", noDetailPage: true },
   arena2d: { app: "arena2d", segment: "privacy", section: "games", noDetailPage: true },
   "arena2d-delete-account": { app: "arena2d", segment: "delete-account", section: "games", noDetailPage: true },
   "arena2d-terms": { app: "arena2d", segment: "terms", section: "games", noDetailPage: true }
@@ -198,6 +200,20 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
       intro:
         "Applies to the Halka game (iOS, iPadOS and Android, version 1.1 and later), published on the App Store and Google Play as “Halka Rush”. No account is required; your progress and settings are stored only on your own device. The game contains ads: they are served by Google AdMob, which may collect limited data while doing so.",
       lastUpdated: "Effective date: 22 December 2026"
+    }
+  },
+  minikparmak: {
+    tr: {
+      name: "MinikParmak",
+      intro:
+        "MinikParmak çocuk uygulaması (Android, iPhone ve iPad) için geçerlidir. Hesap, reklam ve satın alma yoktur; ayarlar, fotoğraflar ve ses kayıtları yalnızca kendi cihazınızda kalır.",
+      lastUpdated: "Yürürlük tarihi: 26 Aralık 2026"
+    },
+    en: {
+      name: "MinikParmak",
+      intro:
+        "Applies to the MinikParmak children’s app (Android, iPhone and iPad). There is no account, advertising or purchase; settings, photos and recordings stay only on your own device.",
+      lastUpdated: "Effective date: 26 December 2026"
     }
   },
   arena2d: {
