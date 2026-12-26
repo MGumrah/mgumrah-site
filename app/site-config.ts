@@ -8,8 +8,10 @@
  * of the personal site. The site header and footer step aside on these —
  * /balim is a family planning tool, and the "Apps / Websites / GitHub" bar
  * above it would only be something to mis-tap.
+ * /tr/tanitim is the product tour shown to a prospect: it has no English twin
+ * for the language switcher to open, and carries its own small header.
  */
-const OWN_SHELL_ROUTES = ["/balim", "/borc"];
+const OWN_SHELL_ROUTES = ["/balim", "/borc", "/tr/tanitim"];
 
 export function hasOwnShell(pathname: string | null) {
   return OWN_SHELL_ROUTES.some((route) => pathname === route || pathname?.startsWith(`${route}/`));
