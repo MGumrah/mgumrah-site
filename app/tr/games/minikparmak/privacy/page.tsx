@@ -29,30 +29,27 @@ export default function TurkishMinikParmakPrivacyPage() {
           oyun süresi ve her oyunun zorluk basamağı.
         </li>
         <li>
-          <strong>Aile albümü (isteğe bağlı):</strong> ebeveyn fotoğraf ekler ve isimleri kendi sesiyle kaydederse
-          uygulama, fotoğrafın küçültülmüş bir kopyasını ve ses kaydını kendi alanında tutar. Bunlar bize ya da başka
+          <strong>Aile albümü (isteğe bağlı):</strong> ebeveyn fotoğraf eklerse uygulama, fotoğrafın küçültülmüş bir kopyasını kendi alanında tutar. Fotoğraflar bize ya da başka
           birine asla gönderilmez.
         </li>
       </ul>
       <p>
-        Bir fotoğrafı ve kaydını ebeveyn ayarlarından istediğiniz zaman silebilirsiniz. Uygulamayı silerseniz
+        Bir fotoğrafı ebeveyn ayarlarından istediğiniz zaman silebilirsiniz. Uygulamayı silerseniz
         yukarıdakilerin hepsi silinir. Cihazınızın kendi yedeklemesi açıksa bir kopya, sizin denetiminizdeki o yedekte
         kalabilir.
       </p>
 
       <h2>İzinler</h2>
       <p>
-        <strong>Mikrofon:</strong> yalnızca ebeveyn aile albümünde kayıt düğmesine dokunduğunda istenir. İzin
-        vermezseniz uygulama eksiksiz çalışmaya devam eder. <strong>Fotoğraflar:</strong> resimleri sistemin kendi
+        <strong>Fotoğraflar:</strong> resimleri sistemin kendi
         seçicisiyle tek tek siz seçersiniz; uygulama arşivinizin geri kalanını göremez. Uygulama konumunuzu,
-        kişilerinizi, kameranızı ve reklam kimliğinizi kullanmaz.
+        kişilerinizi, kameranızı, mikrofonunuzu ve reklam kimliğinizi kullanmaz.
       </p>
 
       <h2>İnternet kullanımı</h2>
       <p>
-        Oyunlar internetsiz çalışır. Google Play sürümünde Türkçe ve İngilizce dışındaki dillerin seslendirmesi, dil
-        seçildiğinde ya da cihaz zaten o dildeyse bir kez indirilir. İndirmeyi, uygulamayı dağıtan Google Play{" "}
-        <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>’na göre yapar; bize bununla ilgili
+        Oyunlar internetsiz çalışır. Türkçe ve İngilizce dışındaki dillerin seslendirmesi, dil
+        seçildiğinde ya da cihaz zaten o dildeyse bir kez indirilir. İndirmeyi, uygulamayı aldığınız mağaza kendi gizlilik politikasına göre yapar: Google Play (<a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>) ya da App Store (<a href="https://www.apple.com/legal/privacy/">Apple Gizlilik Politikası</a>); bize bununla ilgili
         bilgi gelmez. Google ve Apple bize yükleme sayısı gibi, kimseyi tanıtmayan toplu mağaza rakamları gösterebilir.
       </p>
 

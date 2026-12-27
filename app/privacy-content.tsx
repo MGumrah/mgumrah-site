@@ -206,14 +206,14 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
     tr: {
       name: "MinikParmak",
       intro:
-        "MinikParmak çocuk uygulaması (Android, iPhone ve iPad) için geçerlidir. Hesap, reklam ve satın alma yoktur; ayarlar, fotoğraflar ve ses kayıtları yalnızca kendi cihazınızda kalır.",
-      lastUpdated: "Yürürlük tarihi: 26 Aralık 2026"
+        "MinikParmak çocuk uygulaması (Android, iPhone ve iPad) için geçerlidir. Hesap, reklam ve satın alma yoktur; ayarlar ve fotoğraflar yalnızca kendi cihazınızda kalır.",
+      lastUpdated: "Yürürlük tarihi: 27 Aralık 2026"
     },
     en: {
       name: "MinikParmak",
       intro:
-        "Applies to the MinikParmak children’s app (Android, iPhone and iPad). There is no account, advertising or purchase; settings, photos and recordings stay only on your own device.",
-      lastUpdated: "Effective date: 26 December 2026"
+        "Applies to the MinikParmak children’s app (Android, iPhone and iPad). There is no account, advertising or purchase; settings and photos stay only on your own device.",
+      lastUpdated: "Effective date: 27 December 2026"
     }
   },
   arena2d: {

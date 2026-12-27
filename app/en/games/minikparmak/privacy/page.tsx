@@ -29,31 +29,26 @@ export default function EnglishMinikParmakPrivacyPage() {
           time has been used and the difficulty step of each game.
         </li>
         <li>
-          <strong>Family album (optional):</strong> if a parent adds photos and records names in their own voice, the
-          app keeps a smaller copy of the photo and the recording in its own storage. They are never sent to us or to
+          <strong>Family album (optional):</strong> if a parent adds photos, the app keeps a smaller copy of each photo in its own storage. The photos are never sent to us or to
           anyone else.
         </li>
       </ul>
       <p>
-        You can delete a photo and its recording at any time in the parent settings. Deleting the app deletes
+        You can delete a photo at any time in the parent settings. Deleting the app deletes
         everything above. If you have turned on your device’s own backup, a copy may remain in that backup under your
         control.
       </p>
 
       <h2>Permissions</h2>
       <p>
-        <strong>Microphone:</strong> requested only when a parent taps the record button in the family album. The app
-        works fully if you decline. <strong>Photos:</strong> you choose individual pictures with the system’s own
-        picker; the app cannot see the rest of your library. The app does not use your location, contacts, camera or
-        advertising identifier.
+        <strong>Photos:</strong> you choose individual pictures with the system’s own
+        picker; the app cannot see the rest of your library. The app does not use your location, contacts, camera, microphone or advertising identifier.
       </p>
 
       <h2>Internet use</h2>
       <p>
-        The games work offline. In the Google Play version, the narration for languages other than Turkish and
-        English is downloaded once, when the language is chosen or when the device is already set to it. Google Play
-        performs this download as part of delivering the app, under the{" "}
-        <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; we receive no information about it.
+        The games work offline. The narration for languages other than Turkish and
+        English is downloaded once, when the language is chosen or when the device is already set to it. The store you got the app from performs this download under its own privacy policy: Google Play (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>) or the App Store (<a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>); we receive no information about it.
         Google and Apple may also give us aggregate store figures, such as the number of installs, which do not
         identify anyone.
       </p>

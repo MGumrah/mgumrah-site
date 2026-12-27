@@ -39,11 +39,11 @@ const copy = {
       },
       {
         q: "Dili değiştirdim ama ses gelmiyor. Ne yapmalıyım?",
-        a: "Android’de Türkçe ve İngilizce dışındaki seslendirmeler bir kez iner. Cihaz internete bağlıyken ayarlardaki dil bölümüne bakın; indirme durumu orada yazar, gerekirse yeniden deneyebilirsiniz. İndikten sonra internet gerekmez."
+        a: "Türkçe ve İngilizce dışındaki seslendirmeler bir kez iner. Cihaz internete bağlıyken ayarlardaki dil bölümüne bakın; indirme durumu orada yazar, gerekirse yeniden deneyebilirsiniz. İndikten sonra internet gerekmez."
       },
       {
         q: "Aile albümündeki fotoğraflar nereye gidiyor?",
-        a: "Hiçbir yere. Fotoğraflar ve ses kayıtları yalnızca sizin cihazınızda durur; ayarlardan silebilirsiniz."
+        a: "Hiçbir yere. Fotoğraflar yalnızca sizin cihazınızda durur; ayarlardan silebilirsiniz."
       },
       {
         q: "Reklam ya da satın alma var mı?",
@@ -86,11 +86,11 @@ const copy = {
       },
       {
         q: "I changed the language but there is no voice. What should I do?",
-        a: "On Android, narration other than Turkish and English is downloaded once. Connect the device to the internet and open the language section in the settings: it shows the download status and lets you try again. After that no connection is needed."
+        a: "Narration other than Turkish and English is downloaded once. Connect the device to the internet and open the language section in the settings: it shows the download status and lets you try again. After that no connection is needed."
       },
       {
         q: "Where do the family album photos go?",
-        a: "Nowhere. Photos and recordings stay only on your device, and you can delete them in the settings."
+        a: "Nowhere. Photos stay only on your device, and you can delete them in the settings."
       },
       {
         q: "Are there ads or purchases?",
