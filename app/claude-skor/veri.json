@@ -1,0 +1,156 @@
+{
+  "sonGuncelleme": "2026-12-24",
+  "ozet": [
+    {
+      "baslik": "En yüksek puan: Opus 5.6",
+      "metin": "Eforu yükseltmek puanı az artırıyor: low 57, xhigh 60. Max, xhigh ile aynı puanı yaklaşık 3,5 kat maliyetle veriyor."
+    },
+    {
+      "baslik": "Sonnet 5.6'da efor önemli",
+      "metin": "Düşük eforda belirgin geriliyor: low 48, xhigh 57. Max'ta puan artmıyor, maliyet iki katından fazla."
+    },
+    {
+      "baslik": "Opus low ≈ Sonnet xhigh",
+      "metin": "İkisi de 57 puan ve maliyetleri yakın (1,56 $ ve 1,68 $). Opus daha hızlı: 13 dakikaya karşı 24 dakika."
+    },
+    {
+      "baslik": "En ucuz makul seçenek: Sonnet medium",
+      "metin": "50 puan, görev başına 0,66 $."
+    },
+    {
+      "baslik": "Fable 5.2'yi high'da kullanın",
+      "metin": "High altında zayıf kalıyor, high üstünde puan artmıyor ama maliyet katlanıyor."
+    }
+  ],
+  "ozetKaynagi": "Bu özetteki sayılar Artificial Analysis tablosundan.",
+  "eforlar": ["Low", "Medium", "High", "Xhigh", "Max"],
+  "testler": [
+    {
+      "ad": "Coding Agent Index v2.1",
+      "olcen": "Artificial Analysis",
+      "bagimsiz": true,
+      "birim": "puan",
+      "ondalik": 0,
+      "aciklama": "Claude Code içinde ölçüldü. Üç testin ortalaması: FrontierCode-AA 2.0, Terminal-Bench 4.1 ve SWE-Atlas-QnA-AA. Puanın altında görev başına maliyet ve süre yazar.",
+      "kaynak": "https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-codex",
+      "altTestler": [
+        {
+          "alan": "frontierCode",
+          "ad": "FrontierCode"
+        },
+        {
+          "alan": "terminalBench",
+          "ad": "Terminal-Bench"
+        },
+        {
+          "alan": "sweAtlas",
+          "ad": "SWE-Atlas"
+        }
+      ],
+      "modeller": {
+        "Opus 5.6": {
+          "Low": { "puan": 57, "frontierCode": 54, "terminalBench": 59, "sweAtlas": 60, "maliyet": 1.56, "dakika": 13.4 },
+          "Medium": { "puan": 58, "frontierCode": 53, "terminalBench": 63, "sweAtlas": 57, "maliyet": 1.64, "dakika": 14.9 },
+          "High": { "puan": 59, "frontierCode": 54, "terminalBench": 65, "sweAtlas": 58, "maliyet": 2.06, "dakika": 18.2 },
+          "Xhigh": { "puan": 60, "frontierCode": 55, "terminalBench": 67, "sweAtlas": 58, "maliyet": 3.11, "dakika": 24.3 },
+          "Max": { "puan": 60, "frontierCode": 53, "terminalBench": 69, "sweAtlas": 58, "maliyet": 10.92, "dakika": 66 }
+        },
+        "Sonnet 5.6": {
+          "Low": { "puan": 48, "frontierCode": 43, "terminalBench": 54, "sweAtlas": 48, "maliyet": 0.51, "dakika": 12.9 },
+          "Medium": { "puan": 50, "frontierCode": 43, "terminalBench": 57, "sweAtlas": 51, "maliyet": 0.66, "dakika": 15.4 },
+          "High": { "puan": 54, "frontierCode": 51, "terminalBench": 58, "sweAtlas": 52, "maliyet": 1.0, "dakika": 17.6 },
+          "Xhigh": { "puan": 57, "frontierCode": 51, "terminalBench": 65, "sweAtlas": 56, "maliyet": 1.68, "dakika": 24.1 },
+          "Max": { "puan": 57, "frontierCode": 50, "terminalBench": 68, "sweAtlas": 54, "maliyet": 3.93, "dakika": 42.1 }
+        },
+        "Fable 5.2": {
+          "Low": { "puan": 48, "frontierCode": 31, "terminalBench": 53, "sweAtlas": 60, "maliyet": 2.49, "dakika": 13.4 },
+          "Medium": { "puan": 53, "frontierCode": 36, "terminalBench": 60, "sweAtlas": 64, "maliyet": 2.89, "dakika": 15.1 },
+          "High": { "puan": 58, "frontierCode": 49, "terminalBench": 64, "sweAtlas": 62, "maliyet": 7.51, "dakika": 31.3 },
+          "Xhigh": { "puan": 58, "frontierCode": 49, "terminalBench": 64, "sweAtlas": 62, "maliyet": 15.47, "dakika": 53.3 },
+          "Max": { "puan": 56, "frontierCode": 44, "terminalBench": 63, "sweAtlas": 60, "maliyet": 44.22, "dakika": 132 }
+        },
+        "Opus 5.5": {
+          "Medium": { "puan": 47, "frontierCode": 26, "terminalBench": 54, "sweAtlas": 60, "maliyet": 1.88, "dakika": 17.4 },
+          "Max": { "puan": 58, "frontierCode": 44, "terminalBench": 65, "sweAtlas": 66, "maliyet": 12.61, "dakika": 66 }
+        },
+        "Sonnet 5.5": {
+          "Medium": { "puan": 29, "frontierCode": 12, "terminalBench": 34, "sweAtlas": 42, "maliyet": 0.63, "dakika": 11.1 },
+          "Max": { "puan": 56, "frontierCode": 39, "terminalBench": 66, "sweAtlas": 64, "maliyet": 11.4, "dakika": 84 }
+        },
+        "Haiku 5.5": {
+          "Max": { "puan": 30, "frontierCode": 23, "terminalBench": 32, "sweAtlas": 34, "maliyet": 2.25, "dakika": 78 }
+        }
+      }
+    },
+    {
+      "ad": "CursorBench 4.1",
+      "olcen": "Cursor",
+      "bagimsiz": false,
+      "birim": "%",
+      "ondalik": 1,
+      "aciklama": "Gerçek Cursor oturumlarından alınmış çok dosyalı işler. Puanın altında görev başına maliyet yazar.",
+      "kaynak": "https://cursor.com/cursorbench",
+      "modeller": {
+        "Opus 5.6": {
+          "Low": { "puan": 58.9, "maliyet": 2.27 },
+          "Medium": { "puan": 58.6, "maliyet": 2.56 },
+          "High": { "puan": 61.0, "maliyet": 3.25 },
+          "Xhigh": { "puan": 60.9, "maliyet": 4.62 },
+          "Max": { "puan": 63.9, "maliyet": 15.62 }
+        },
+        "Sonnet 5.6": {
+          "Low": { "puan": 48.5, "maliyet": 0.72 },
+          "Medium": { "puan": 51.1, "maliyet": 0.92 },
+          "High": { "puan": 53.7, "maliyet": 1.57 },
+          "Xhigh": { "puan": 57.0, "maliyet": 2.57 },
+          "Max": { "puan": 58.9, "maliyet": 6.24 }
+        }
+      }
+    },
+    {
+      "ad": "Terminal-Bench 4.1",
+      "olcen": "Vals AI",
+      "bagimsiz": true,
+      "birim": "%",
+      "ondalik": 1,
+      "aciklama": "198 koşudan kaçının geçtiği. Yüzde, geçen koşu sayısından hesaplandı.",
+      "ekNot": "Aynı kuruluşun kod taşıma testinde (Code Migration v1.1) Opus 5.6 high %85,7, max %68,2 aldı: max'ta işler 5 saatlik süre sınırına takılıyor.",
+      "kaynak": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+      "modeller": {
+        "Opus 5.6": {
+          "Low": { "puan": 64.6, "not": "128/198" },
+          "High": { "puan": 67.2, "not": "133/198" },
+          "Max": { "puan": 68.7, "not": "136/198" }
+        },
+        "Sonnet 5.6": {
+          "Low": { "puan": 47.5, "not": "94/198" },
+          "High": { "puan": 62.6, "not": "124/198" },
+          "Max": { "puan": 68.7, "not": "136/198" }
+        }
+      }
+    },
+    {
+      "ad": "Kod incelemesi",
+      "olcen": "CodeRabbit",
+      "bagimsiz": false,
+      "birim": "%",
+      "ondalik": 1,
+      "aciklama": "Kod incelemesinde bilinen hataların yüzde kaçının bulunduğu.",
+      "kaynak": "https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review",
+      "modeller": {
+        "Opus 5.6": {
+          "Low": { "puan": 73.0 },
+          "Medium": { "puan": 73.8 },
+          "High": { "puan": 75.5 },
+          "Xhigh": { "puan": 74.3 }
+        },
+        "Sonnet 5.6": {
+          "Low": { "puan": 70.3 },
+          "Medium": { "puan": 70.3 },
+          "High": { "puan": 70.3 },
+          "Xhigh": { "puan": 71.6 }
+        }
+      }
+    }
+  ]
+}

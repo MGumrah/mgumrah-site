@@ -1,0 +1,60 @@
+/* /claude-skor — renkler ve ölçüler globals.css değişkenlerinden. */
+.skor { padding-block: clamp(2rem, 5vw, 4rem); color: var(--ink-2); line-height: 1.55; }
+.skor p { margin: 0; max-width: 44rem; }
+.skor h1, .skor h2, .skor h3 { color: var(--ink); margin: 0; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.skor h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; }
+.skor h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 750; }
+.skor h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; }
+.skor a { color: var(--acc-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+
+.skor-bas { margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.skor-bas p { margin-top: 0.6rem; color: var(--muted); }
+
+.skor-ozet {
+  list-style: none; margin: 1rem 0 0.9rem; padding: 0;
+  display: grid; gap: 1.1rem 2.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.skor-ozet li { border-top: 1px solid var(--line-strong); padding-top: 0.8rem; }
+.skor-ozet p { margin-top: 0.3rem; }
+
+.skor-not { font-size: 0.9rem; color: var(--muted); }
+.skor p.skor-uyari {
+  margin-top: clamp(1.5rem, 4vw, 2.25rem); max-width: none;
+  padding: 0.9rem 1.1rem; border-radius: var(--radius-sm);
+  background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--ink);
+}
+
+.skor-test { margin-top: clamp(2.25rem, 6vw, 3.75rem); }
+.skor .skor-olcen { margin: 0.35rem 0 0.7rem; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+.skor-test > .skor-not { margin-top: 0.75rem; }
+
+.skor-kaydir {
+  margin-top: 1rem; overflow-x: auto;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface);
+}
+.skor-tablo { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
+.skor-tablo th, .skor-tablo td {
+  padding: 0.65rem 0.9rem; text-align: left; white-space: nowrap; vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.skor-tablo tbody tr:last-child > * { border-bottom: 0; }
+.skor-tablo thead th { font-size: 0.88rem; color: var(--muted); font-weight: 650; }
+.skor-tablo tbody th { color: var(--ink); font-weight: 650; }
+.skor-tablo tbody th span { color: var(--muted); font-weight: 500; }
+/* Yana kaydırırken satırın adı görünür kalsın. */
+.skor-tablo th:first-child { position: sticky; left: 0; background: var(--surface); border-right: 1px solid var(--line); }
+.skor-tablo td strong { display: block; font-size: 1.15rem; line-height: 1.3; color: var(--ink); }
+.skor-tablo td small { display: block; font-size: 0.8rem; color: var(--muted); }
+.skor-tablo td.skor-iyi { background: var(--acc-soft); }
+.skor-tablo td.skor-iyi, .skor-tablo td.skor-iyi strong { color: var(--acc-strong); font-weight: 800; }
+.skor-tablo td.skor-iyi small { color: var(--ink-2); font-weight: 400; }
+.skor-tablo td.skor-yok { color: var(--muted-2); }
+.skor-dar th, .skor-dar td { padding-block: 0.45rem; }
+
+.skor-ayrinti { margin-top: 0.9rem; }
+.skor-ayrinti summary { cursor: pointer; color: var(--acc-strong); font-weight: 600; padding-block: 0.4rem; width: fit-content; }
+
+@media (max-width: 600px) {
+  .skor-tablo th, .skor-tablo td { padding-inline: 0.7rem; }
+}
