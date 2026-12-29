@@ -61,7 +61,11 @@ const tarih = (iso: string) =>
 
 function PuanTablosu({ test }: { test: Test }) {
   const modeller = Object.entries(test.modeller);
-  const enIyi = Math.max(...modeller.flatMap(([, m]) => Object.values(m).map((o) => o!.puan)));
+  const olcumler = modeller.flatMap(([, m]) => Object.values(m).map((o) => o!));
+  const enIyi = Math.max(...olcumler.map((o) => o.puan));
+  /** Bir dolara düşen puan: maliyeti yayımlanmış her hücrede hesaplanır. */
+  const verim = (o: Olcum) => (o.maliyet ? o.puan / o.maliyet : undefined);
+  const enVerimli = Math.max(...olcumler.map((o) => verim(o) ?? 0));
   return (
     <div className="skor-kaydir" tabIndex={0} role="region" aria-label={`${test.ad} puan tablosu`}>
       <table className="skor-tablo">
@@ -89,6 +93,12 @@ function PuanTablosu({ test }: { test: Test }) {
                   <td key={ad} className={o.puan === enIyi ? "skor-iyi" : undefined}>
                     <strong>{puan(o.puan, test)}</strong>
                     {alt.length > 0 && <small>{alt.join(" · ")}</small>}
+                    {verim(o) !== undefined && (
+                      <small className={verim(o) === enVerimli ? "skor-verim skor-verim-iyi" : "skor-verim"}>
+                        1 $ başına {sayi(verim(o)!, 1)} {test.birim === "%" ? "puan" : test.birim}
+                        {verim(o) === enVerimli && " · en verimli"}
+                      </small>
+                    )}
                   </td>
                 );
               })}
@@ -163,7 +173,8 @@ export default function ClaudeSkorSayfasi() {
 
       <p className="skor-uyari">
         Her tablo kendi içinde okunur: farklı testlerin puanları birbiriyle kıyaslanmaz. 1-2 puanlık farklar anlamlı
-        sayılmaz. Renkli kutu o tablonun en yüksek puanıdır, “–” yayımlanmamış demektir.
+        sayılmaz. Renkli kutu o tablonun en yüksek puanıdır, “–” yayımlanmamış demektir. “1 $ başına” satırı puanın
+        görev maliyetine bölümüdür; maliyeti yayımlanmayan testlerde yoktur.
       </p>
 
       {veri.testler.map((test) => (

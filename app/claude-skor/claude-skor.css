@@ -72,3 +72,7 @@
   .skor-tablo tbody td:not(.skor-yok):hover strong { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { .skor-tablo td, .skor-tablo tbody th { transition: none; } }
+
+/* Dolar başına puan: maliyet satırının altında, ondan ayırt edilsin. */
+.skor-tablo td small.skor-verim { color: var(--ink-2); font-weight: 600; margin-top: 0.15rem; }
+.skor-tablo td small.skor-verim-iyi { color: var(--acc-strong); font-weight: 800; }
