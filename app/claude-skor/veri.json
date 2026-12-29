@@ -68,17 +68,6 @@
           "High": { "puan": 58, "frontierCode": 49, "terminalBench": 64, "sweAtlas": 62, "maliyet": 7.51, "dakika": 31.3 },
           "Xhigh": { "puan": 58, "frontierCode": 49, "terminalBench": 64, "sweAtlas": 62, "maliyet": 15.47, "dakika": 53.3 },
           "Max": { "puan": 56, "frontierCode": 44, "terminalBench": 63, "sweAtlas": 60, "maliyet": 44.22, "dakika": 132 }
-        },
-        "Opus 5.5": {
-          "Medium": { "puan": 47, "frontierCode": 26, "terminalBench": 54, "sweAtlas": 60, "maliyet": 1.88, "dakika": 17.4 },
-          "Max": { "puan": 58, "frontierCode": 44, "terminalBench": 65, "sweAtlas": 66, "maliyet": 12.61, "dakika": 66 }
-        },
-        "Sonnet 5.5": {
-          "Medium": { "puan": 29, "frontierCode": 12, "terminalBench": 34, "sweAtlas": 42, "maliyet": 0.63, "dakika": 11.1 },
-          "Max": { "puan": 56, "frontierCode": 39, "terminalBench": 66, "sweAtlas": 64, "maliyet": 11.4, "dakika": 84 }
-        },
-        "Haiku 5.5": {
-          "Max": { "puan": 30, "frontierCode": 23, "terminalBench": 32, "sweAtlas": 34, "maliyet": 2.25, "dakika": 78 }
         }
       }
     },
