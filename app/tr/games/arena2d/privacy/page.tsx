@@ -35,7 +35,10 @@ export default function TurkishArena2dPrivacyPage() {
         <li>oyun kaydınızın yedeği ve bir önceki yedek (ilerleme, altın, eşyalar, görevler, seçtiğiniz karakter);</li>
         <li>arkadaşlarınız, gönderdiğiniz ve size gelen istekler, engelledikleriniz;</li>
         <li>takas: sunucunun ürettiği eşyalar, satış ilanlarınız, hediye kutunuz, takas paranız, günlük işlem sayılarınız;</li>
-        <li>kullandığınız promosyon kodları ve kullanım zamanı.</li>
+        <li>kullandığınız promosyon kodları ve kullanım zamanı;</li>
+        <li>bildirimleri açarsanız: telefonunuza bildirim göndermeye yarayan cihaz belirteci, bildirim dili ve kısa süreli gönderim kaydı (türü, zamanı, hangi oyuncudan kaynaklandığı);</li>
+        <li>ana menüde en son ne zaman çevrimiçi olduğunuz ve oyunun ağ sürümü (arkadaşınızın sizi takıma çağırabilmesi için);</li>
+        <li>takım davetleriniz, takımınız ve birlikte oynadığınız geçici oda (iki oyuncunun kimliği ve takma adı).</li>
       </ul>
 
       <h2>Başka oyuncular ne görür</h2>
@@ -44,11 +47,20 @@ export default function TurkishArena2dPrivacyPage() {
         <li><strong>Pazarda:</strong> satışa koyduğunuz eşyayla birlikte takma adınızı.</li>
         <li><strong>Arkadaşlık isteği gönderdiğiniz kişi:</strong> takma adınızı.</li>
         <li><strong>Kabul ettiğiniz arkadaşlar:</strong> ayrıca karakterinizin görünümünü ve gücünü, en ileri odanızı ve haftalık sıranızı. Sizi yoldaş olarak çağırabilirler.</li>
+        <li><strong>Takım arkadaşınız:</strong> ana menüde olup olmadığınızı ve birlikte oynarken karakterinizi, hareketlerinizi, eşyalarınızın etkisini.</li>
       </ul>
       <p>Takma ad olarak gerçek adınızı yazmayın. Uygunsuz bir ad görürseniz oyuncuyu gizleyebilir, engelleyebilir ya da bize bildirebilirsiniz. “Bildir” e-posta uygulamanızı açar; gönderip göndermemek size kalır.</p>
 
       <h2>Google ile giriş (isteğe bağlı)</h2>
       <p>Giriş yaparsanız kaydınızı başka bir Android cihaza getirebilirsiniz; hediye göndermek için de giriş gerekir. Giriş penceresini Google açar; şifrenizi biz görmeyiz. Google’ın bize verdiği kimlik belirtecinde adınız ve e-posta adresiniz de bulunabilir. Sunucumuz belirteci doğrular ve yalnız Google kullanıcı numaranızın geri döndürülemeyen özetini saklar; adınızı, e-postanızı ve fotoğrafınızı kaydetmez.</p>
+
+      <h2>Bildirimler (isteğe bağlı, yalnız Android)</h2>
+      <p>Bildirimleri yalnız siz açarsanız göndeririz: arkadaşlık isteği ve kabulü, hediye, satılan eşya, oyuna ya da takıma çağrı ve en çok günde bir hatırlatma.</p>
+      <p>Bildirimler Google’ın Firebase Cloud Messaging hizmetiyle gönderilir. Bunun için Google cihazınıza bir belirteç verir; bildirimin metni (içinde sizi çağıran ya da size hediye gönderen oyuncunun takma adı olabilir) Google üzerinden geçer.</p>
+      <p>İstediğiniz zaman oyunda <strong>AYARLAR › BİLDİRİMLER</strong>’den ya da telefonunuzun ayarlarından kapatabilirsiniz. Oyundan kapattığınızda belirteci sunucumuzdan sileriz; telefon ayarlarından kapattığınızda oyunu bir sonraki açışınızda silinir.</p>
+
+      <h2>Birlikte oynama (isteğe bağlı, yalnız Android)</h2>
+      <p>Bir arkadaşınızla oynarken iki telefon arasındaki oyun verisi (hareket, atış, can gibi) sunucumuz üzerinden karşı tarafa iletilir; bu akışı kaydetmeyiz. Oyunda sesli ya da yazılı sohbet yoktur.</p>
 
       <h2>Satın alma</h2>
       <p>Ödemeyi Google Play (iPhone’da App Store) alır; kart bilginiz bize gelmez. Mağaza, geliştirici panelinde bize sipariş bilgisini (sipariş numarası, ürün, tutar, ülke) gösterir.</p>
@@ -60,7 +72,7 @@ export default function TurkishArena2dPrivacyPage() {
       <h2>Kimlerden hizmet alıyoruz</h2>
       <ul>
         <li><strong>Cloudflare:</strong> çevrimiçi özelliklerin sunucusu ve veritabanı. Veriler yurt dışındaki sunucularda tutulabilir.</li>
-        <li><strong>Google ve Apple:</strong> uygulama mağazası, ödeme ve (Android’de) Google ile giriş. Mağazaların paylaştığı çökme raporlarını görebiliriz.</li>
+        <li><strong>Google ve Apple:</strong> uygulama mağazası, ödeme; Android’de ayrıca Google ile giriş ve bildirimler (Firebase Cloud Messaging). Mağazaların paylaştığı çökme raporlarını görebiliriz.</li>
         <li><strong>Unity:</strong> oyun motoru ve satın alma kitaplığı. Unity’ye göre satın alma kitaplığı teknik tanı ve başarım verisi gönderebilir.</li>
       </ul>
       <p>Verilerinizi satmayız ve reklam için kimseyle paylaşmayız.</p>
@@ -72,6 +84,9 @@ export default function TurkishArena2dPrivacyPage() {
         <li>IP özetli sayaçlar: genellikle en çok bir saat.</li>
         <li>Hesap silindikten sonra veritabanı yedeklerinde: en çok 30 gün.</li>
         <li>Doğrulanmış satın almanın özeti: süresiz (hesapla bağı silinir).</li>
+        <li>Bildirim belirteci: bildirimleri kapatana, hesabınızı silene ya da Google belirtecin geçersiz olduğunu bildirene kadar. Gönderim kayıtları yaklaşık 2 gün.</li>
+        <li>Son çevrimiçi zamanı: hesabınızı silene kadar (her girişte yenisi eskisinin yerine yazılır).</li>
+        <li>Takım davetleri, takım ve oda bilgileri: kullanılmadığında genellikle bir gün içinde.</li>
       </ul>
 
       <h2>Silme ve haklarınız</h2>

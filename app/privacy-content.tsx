@@ -221,13 +221,13 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
       name: "Baron’s City",
       intro:
         "Baron’s City oyunu (iPhone, iPad ve Android) için geçerlidir; test sürümleri dahil App Store ve Google Play üzerinden “Baron’s City” adıyla dağıtılır. Hesap açmadan oynanır, reklam yoktur, isteğe bağlı satın alma vardır. Android’de isteğe bağlı çevrimiçi özellikler bulunur.",
-      lastUpdated: "Yürürlük tarihi: 24 Aralık 2026"
+      lastUpdated: "Yürürlük tarihi: 2 Ocak 2027"
     },
     en: {
       name: "Baron’s City",
       intro:
         "Applies to the Baron’s City game (iPhone, iPad and Android), distributed as “Baron’s City” through the App Store and Google Play, including test versions. It can be played without an account, has no ads and has optional purchases. The Android version has optional online features.",
-      lastUpdated: "Effective date: 24 December 2026"
+      lastUpdated: "Effective date: 2 January 2027"
     }
   },
   "arena2d-delete-account": {
