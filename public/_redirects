@@ -27,6 +27,11 @@
 /teknoportal/releases/gizlilik.html  /tr/apps/teknoportal/privacy/  301
 /teknoportal/releases/destek.html    /tr/apps/teknoportal/support/  301
 
+# Müşteriye gönderilen tanıtım adresi: asıl tanıtım gumrah.app (ayrı repo). Burada
+# kopya tutulmaz; orası değişince bu adres de aynı anda yenisini gösterir.
+/tr/tanitim                https://gumrah.app/        302
+/tr/tanitim/               https://gumrah.app/        302
+
 # /merve altında şimdilik tek sayfa var: İngilizce çalışma sayfası.
 /merve                     /merve/ingilizce/          302
 /merve/                    /merve/ingilizce/          302

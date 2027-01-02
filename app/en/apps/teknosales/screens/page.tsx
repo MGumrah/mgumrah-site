@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
   description: "Customers, stock, quotes, orders, invoices and collections: Tekno Sales screen by screen, with a full-screen presentation."
 });
 
-/** /tr/tanitim ile aynı içerik ve görüntüler (tanitim-data.ts), sitenin menüsü içinde. */
+/** İçerik tanitim-data.ts, görüntüler tanitim-gorsel.ts. */
 export default function EnglishTeknoSalesScreensPage() {
   const bolumler = gorunenBolumler("en");
 

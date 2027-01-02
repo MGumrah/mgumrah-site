@@ -120,7 +120,7 @@ export function trio(size: [number, number], items: [src: string, bar?: string, 
 const v2 = (app: string, name: string) => `/images/screens/v2/${app}/${name}.webp`;
 const demo = (name: string) => `/images/tanitim/v1/${name}.webp`;
 
-/** Demo sunucusunun uydurma verili görüntüleri (/tr/tanitim ile ortak). */
+/** Demo sunucusunun uydurma verili görüntüleri (Tekno Satış ekran turuyla ortak). */
 export const salesShots = trio([720, 1520], [
   [demo("teklif-hazirla"), "#ffffff"],
   [demo("ana-sayfa"), "#f2f4f5"],

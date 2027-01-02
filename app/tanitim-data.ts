@@ -1,5 +1,5 @@
 /**
- * /tr/tanitim/ — müşteriye gösterilen ürün tanıtımının içeriği. Yalnız veri:
+ * Tekno Satış ekran turunun (/tr ve /en/apps/teknosales/screens/) içeriği. Yalnız veri:
  * bölümler, sıraları ve her ekranın başlığı ile en çok iki kısa cümlesi.
  *
  * `id` aynı zamanda görüntünün adıdır: public/images/tanitim/<GORSEL_SURUMU>/<id>.webp

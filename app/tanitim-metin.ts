@@ -1,6 +1,6 @@
 import type { Locale } from "./locale";
 
-/** Tanıtımın düğme ve sabit metinleri; /tr/tanitim yalnız Türkçeyi, ekran turu iki dili de kullanır. */
+/** Tanıtımın düğme ve sabit metinleri, iki dilde. */
 const tr = {
   baslik: "Satış, sevkiyat ve finans tek uygulamada",
   giris: "Ekibiniz müşteriye, stoğa, teklife, faturaya ve tahsilata telefondan ya da bilgisayardan ulaşır.",

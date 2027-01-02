@@ -1,13 +1,12 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowIcon } from "./icons";
 import type { Locale } from "./locale";
 import { links } from "./site-config";
 import type { Kart, KartBolumu } from "./tanitim-gorsel";
 import { tanitimMetni } from "./tanitim-metin";
 import Sunum from "./tanitim-sunum";
-import ThemeToggle from "./theme-toggle";
 
 const ON_EK = "#sunum-";
 
@@ -38,8 +37,8 @@ export default function Tanitim({
   bolumler: KartBolumu[];
   kapak: Kart[];
   locale?: Locale;
-  /** Sitenin kendi üst menüsü olan sayfada (ekran turu) marka satırının yerini alır. */
-  ust?: ReactNode;
+  /** Tanıtımın üstünde duran kırıntı menü. */
+  ust: ReactNode;
   alt?: ReactNode;
 }) {
   const t = tanitimMetni[locale];
@@ -131,16 +130,8 @@ export default function Tanitim({
 
   return (
     <>
-      <main className={ust ? "tn tn-gomulu" : "tn"} id="ust">
-        {ust ? <Fragment key="ust">{ust}</Fragment> : <div className="tn-ust container">
-          <a className="brand" href="#ust">
-            <span className="brand-mark" aria-hidden="true">
-              M
-            </span>
-            <span className="brand-name">MGumrah</span>
-          </a>
-          <ThemeToggle />
-        </div>}
+      <main className="tn tn-gomulu" id="ust">
+        {ust}
 
         <header className="tn-giris container">
           <div className="tn-giris-yazi">
@@ -209,7 +200,7 @@ export default function Tanitim({
           </div>
         </section>
 
-        {ust ? <Fragment key="alt">{alt}</Fragment> : <div className="tn-imza container">© 2026 Mehmet Gümrah · Denizli</div>}
+        {alt}
       </main>
 
       {sunum !== null && kartlar.length > 0 && (

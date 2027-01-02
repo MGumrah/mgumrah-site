@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
   description: "Müşteri, stok, teklif, sipariş, fatura ve tahsilat: Tekno Satış ekran ekran, tam ekran sunumla."
 });
 
-/** /tr/tanitim ile aynı içerik ve görüntüler (tanitim-data.ts), sitenin menüsü içinde. */
+/** İçerik tanitim-data.ts, görüntüler tanitim-gorsel.ts. */
 export default function TurkishTeknoSalesScreensPage() {
   const bolumler = gorunenBolumler("tr");
 

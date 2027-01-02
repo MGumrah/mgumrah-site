@@ -1,5 +1,5 @@
 /* =========================================================================
-   /tr/tanitim — ürün tanıtımı. Renk, yazı tipi ve düğmeler globals.css'ten
+   Tekno Satış ekran turu. Renk, yazı tipi ve düğmeler globals.css'ten
    gelir; burada yalnız bu sayfanın düzeni var (önek: tn-).
    ========================================================================= */
 
@@ -11,14 +11,6 @@
 }
 .tn h1, .tn h2, .tn h3, .tn p { margin: 0; }
 
-.tn-ust {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: 0.9rem;
-}
-/* Site genelinde telefonda gizlenen ad burada görünür: markayı taşıyan tek yer bu. */
-.tn-ust .brand-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 
 /* ── Giriş ─────────────────────────────────────────────────────────────── */
 
@@ -221,11 +213,6 @@
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
-}
-.tn-imza {
-  padding-block: 1.75rem 2.25rem;
-  color: var(--muted);
-  font-size: 0.85rem;
 }
 
 @media (hover: hover) {
