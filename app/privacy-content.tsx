@@ -150,14 +150,14 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
     tr: {
       name: "Gümrah Saha",
       intro:
-        "Gümrah Saha saha satış uygulamasının iOS sürümü için geçerlidir. Uygulama çok firmalıdır: çalıştığınız işletmenin kendi sunucu kurulumuna bağlanır. Verileriniz geliştiriciye değil, o işletmenin sunucusuna gider; uygulamada üçüncü taraf reklam, izleme ya da analitik bulunmaz.",
-      lastUpdated: "Yürürlük tarihi: 7 Eylül 2026"
+        "Gümrah Saha saha satış uygulamasının Android ve iOS sürümleri için geçerlidir. Uygulama çok firmalıdır: çalıştığınız işletmenin kendi sunucu kurulumuna bağlanır ve iş verileriniz o işletmenin sunucusunda durur; uygulamada üçüncü taraf reklam, izleme ya da analitik bulunmaz.",
+      lastUpdated: "Yürürlük tarihi: 2 Ocak 2027"
     },
     en: {
       name: "Gümrah Saha",
       intro:
-        "Applies to the iOS version of the Gümrah Saha field sales application. The app is multi-tenant: it connects to the server installation run by the business you work for. Your data goes to that business’s server, not to the developer, and the app contains no third-party advertising, tracking, or analytics.",
-      lastUpdated: "Effective date: 7 September 2026"
+        "Applies to the Android and iOS versions of the Gümrah Saha field sales application. The app is multi-tenant: it connects to the server installation run by the business you work for, and your business data stays on that business’s server. The app contains no third-party advertising, tracking, or analytics.",
+      lastUpdated: "Effective date: 2 January 2027"
     }
   },
   prismfit: {

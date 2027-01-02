@@ -1,4 +1,5 @@
 import PrivacyDocument from "../../../../privacy-content";
+import AndroidPolicy from "./android-policy";
 import { buildMetadata } from "../../../../site-metadata";
 
 export const metadata = buildMetadata({
@@ -6,12 +7,20 @@ export const metadata = buildMetadata({
   path: "/apps/gumrahsaha/privacy",
   title: "Gümrah Saha Privacy Policy",
   description:
-    "Privacy policy for the iOS version of the Gümrah Saha field sales application. The app bundles no third-party SDK, advertising, or tracking, and your data goes to your own company's server."
+    "Privacy policy for the Android and iOS versions of the Gümrah Saha field sales app. No advertising or tracking; business data stays on your own company's server."
 });
 
 export default function EnglishGumrahSahaPrivacyPage() {
   return (
     <PrivacyDocument locale="en" app="gumrahsaha">
+      <p>
+        This page covers the <strong>Android</strong> and <strong>iOS</strong> versions of Gümrah Saha separately: <a href="#android">Android version</a>, <a href="#ios">iOS version</a>.
+      </p>
+
+      <h2 id="android">Android version</h2>
+      <AndroidPolicy />
+
+      <h2 id="ios">iOS version</h2>
       <p>
         This Privacy Policy explains what information the Gümrah Saha application (the &ldquo;App&rdquo;)
         processes, where that information goes, what it is used for, and how it is protected. The policy applies
@@ -29,7 +38,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         by the business you use the App with, and are given to you by that business.
       </p>
 
-      <h2>1. Summary</h2>
+      <h3>1. Summary</h3>
       <ul>
         <li>
           The App contains <strong>no</strong> advertising, advertising identifier, third-party tracking,
@@ -52,7 +61,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         </li>
       </ul>
 
-      <h2>2. Who the Data Controller Is</h2>
+      <h3>2. Who the Data Controller Is</h3>
       <p>
         The data controller for commercial and personal data is <strong>the business you use the App with</strong>.
         That business opens your account, its server decides which customer accounts you may see, and the data is
@@ -65,9 +74,9 @@ export default function EnglishGumrahSahaPrivacyPage() {
         to send by email.
       </p>
 
-      <h2>3. Data Processed</h2>
+      <h3>3. Data Processed</h3>
 
-      <h3>Account and Session Information</h3>
+      <h4>Account and Session Information</h4>
       <ul>
         <li>Username and password (sent to the business&apos;s server with the sign-in request)</li>
         <li>User ID, full name, role, and representative code where applicable</li>
@@ -75,7 +84,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         <li>Session token and its expiry</li>
       </ul>
 
-      <h3>Firm Connection Information</h3>
+      <h4>Firm Connection Information</h4>
       <ul>
         <li>Firm code and firm name</li>
         <li>Server address</li>
@@ -84,7 +93,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         <li>The modules enabled for the firm and its screen visibility settings</li>
       </ul>
 
-      <h3>Commercial Data</h3>
+      <h4>Commercial Data</h4>
       <p>
         The data below is fetched from the business&apos;s server and displayed on screen; the App does not
         produce it, modify it, or send it anywhere else. What arrives depends on the modules enabled for the firm
@@ -101,7 +110,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         the server.
       </p>
 
-      <h3>Technical Data</h3>
+      <h4>Technical Data</h4>
       <ul>
         <li>
           Application identifier and application version. Sent with every request{" "}
@@ -118,14 +127,14 @@ export default function EnglishGumrahSahaPrivacyPage() {
         collected.
       </p>
 
-      <h3>Permissions Not Requested</h3>
+      <h4>Permissions Not Requested</h4>
       <p>
         The App <strong>does not request</strong> access to location, camera, microphone, contacts, calendar,
         photos, health, or sensor data, and does not collect such data. App Tracking Transparency permission is not
         requested; the App does not track.
       </p>
 
-      <h2>4. Data Stored on the Device</h2>
+      <h3>4. Data Stored on the Device</h3>
       <p>
         The only data the App stores persistently is what is needed to keep your session and firm connection alive.
         It is held in two separate vaults in the device <strong>Keychain</strong>:
@@ -154,7 +163,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         App removes all local data, including the Keychain entries.
       </p>
 
-      <h2>5. Purposes of Processing</h2>
+      <h3>5. Purposes of Processing</h3>
       <ul>
         <li>Connecting to the firm installation and applying its configuration (modules, screens, branding)</li>
         <li>Authenticating the user and managing the session</li>
@@ -167,7 +176,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         Data is <strong>not</strong> used for advertising, ad targeting, profiling, or third-party marketing.
       </p>
 
-      <h2>6. Network Communication and Security</h2>
+      <h3>6. Network Communication and Security</h3>
       <ul>
         <li>
           All server communication uses <strong>HTTPS (TLS)</strong>. Even if you type the server address with{" "}
@@ -188,7 +197,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         </li>
       </ul>
 
-      <h2>7. Advertising, Analytics, and Tracking</h2>
+      <h3>7. Advertising, Analytics, and Tracking</h3>
       <p>
         Gümrah Saha shows no advertising and <strong>uses no</strong> ad network, social media tracking SDK, usage
         analytics, or crash reporting service. Because the App bundles no third-party library, no data flows from
@@ -200,7 +209,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
         functionality.
       </p>
 
-      <h2>8. Third Parties</h2>
+      <h3>8. Third Parties</h3>
       <p>There is no third party the App shares data with. The parties involved are:</p>
       <ul>
         <li>
@@ -214,7 +223,7 @@ export default function EnglishGumrahSahaPrivacyPage() {
       </ul>
       <p>Data is never sold or transferred to third parties for marketing purposes.</p>
 
-      <h2>9. Data Retention</h2>
+      <h3>9. Data Retention</h3>
       <p>
         Session information stored on the device is deleted when you sign out. The firm connection stays on the
         device until you switch firms or uninstall the App. Uninstalling removes all local data, including the
@@ -226,14 +235,14 @@ export default function EnglishGumrahSahaPrivacyPage() {
         legislation on the retention of commercial books and records).
       </p>
 
-      <h2>10. Account Creation and Closure</h2>
+      <h3>10. Account Creation and Closure</h3>
       <p>
         New accounts cannot be created in the App. Accounts are defined by the business you use the App with. To
         request that your account be closed or your access revoked, contact that business; the developer has
         neither authority over nor access to those accounts.
       </p>
 
-      <h2>11. User Rights</h2>
+      <h3>11. User Rights</h3>
       <p>Users can:</p>
       <ul>
         <li>Sign out to delete the session information stored on the device.</li>
@@ -245,19 +254,19 @@ export default function EnglishGumrahSahaPrivacyPage() {
         </li>
       </ul>
 
-      <h2>12. Children&apos;s Privacy</h2>
+      <h3>12. Children&apos;s Privacy</h3>
       <p>
         This application is intended solely for corporate users — employees authorised by a business. No data is
         knowingly collected from anyone under 18.
       </p>
 
-      <h2>13. Changes to This Policy</h2>
+      <h3>13. Changes to This Policy</h3>
       <p>
         This Privacy Policy may be updated as new modules are added to the App. The updated version is published on
         this page and the &ldquo;Effective date&rdquo; is changed.
       </p>
 
-      <h2>14. Contact</h2>
+      <h3>14. Contact</h3>
       <p>
         <strong>Data controller:</strong> the business you use the App with. Contact the person who opened your
         account, or your company&apos;s system administrator.

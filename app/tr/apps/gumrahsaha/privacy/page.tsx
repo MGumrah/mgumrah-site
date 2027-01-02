@@ -1,4 +1,5 @@
 import PrivacyDocument from "../../../../privacy-content";
+import AndroidPolicy from "./android-policy";
 import { buildMetadata } from "../../../../site-metadata";
 
 export const metadata = buildMetadata({
@@ -6,12 +7,20 @@ export const metadata = buildMetadata({
   path: "/apps/gumrahsaha/privacy",
   title: "Gümrah Saha Gizlilik Politikası",
   description:
-    "Gümrah Saha saha satış uygulamasının iOS sürümü için gizlilik politikası. Uygulamada üçüncü taraf SDK, reklam ve izleme yoktur; veriler çalıştığınız işletmenin kendi sunucusuna gider."
+    "Gümrah Saha saha satış uygulamasının Android ve iOS sürümleri için gizlilik politikası. Reklam ve izleme yoktur; iş verileri çalıştığınız firmanın kendi sunucusunda durur."
 });
 
 export default function TurkishGumrahSahaPrivacyPage() {
   return (
     <PrivacyDocument locale="tr" app="gumrahsaha">
+      <p>
+        Bu sayfa Gümrah Saha uygulamasının <strong>Android</strong> ve <strong>iOS</strong> sürümlerini ayrı ayrı anlatır: <a href="#android">Android sürümü</a>, <a href="#ios">iOS sürümü</a>.
+      </p>
+
+      <h2 id="android">Android sürümü</h2>
+      <AndroidPolicy />
+
+      <h2 id="ios">iOS sürümü</h2>
       <p>
         Bu Gizlilik Politikası, Gümrah Saha uygulamasının (&ldquo;Uygulama&rdquo;) hangi bilgileri işlediğini, bu
         bilgilerin nereye gittiğini, hangi amaçlarla kullanıldığını ve nasıl korunduğunu açıklar. Politika,
@@ -29,7 +38,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         uygulamayı kullandığınız işletme tarafından tanımlanır ve size o işletme tarafından iletilir.
       </p>
 
-      <h2>1. Özet</h2>
+      <h3>1. Özet</h3>
       <ul>
         <li>
           Uygulamada reklam, reklam kimliği, üçüncü taraf izleme (tracking), analitik ve çökme raporlama{" "}
@@ -53,7 +62,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         </li>
       </ul>
 
-      <h2>2. Veri Sorumlusu Kimdir</h2>
+      <h3>2. Veri Sorumlusu Kimdir</h3>
       <p>
         Ticari ve kişisel verilerin veri sorumlusu, <strong>uygulamayı kullandığınız işletmedir</strong>. Hesabınızı
         o işletme açar, hangi cari hesapları görebileceğinize o işletmenin sunucusu karar verir ve veriler o
@@ -66,9 +75,9 @@ export default function TurkishGumrahSahaPrivacyPage() {
         talepleridir.
       </p>
 
-      <h2>3. İşlenen Veriler</h2>
+      <h3>3. İşlenen Veriler</h3>
 
-      <h3>Hesap ve Oturum Bilgileri</h3>
+      <h4>Hesap ve Oturum Bilgileri</h4>
       <ul>
         <li>Kullanıcı adı ve şifre (giriş isteğinde işletmenin sunucusuna iletilir)</li>
         <li>Kullanıcı kimliği, ad soyad, rol ve varsa temsilci kodu</li>
@@ -76,7 +85,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         <li>Oturum jetonu ve jetonun geçerlilik süresi</li>
       </ul>
 
-      <h3>Firma Bağlantı Bilgileri</h3>
+      <h4>Firma Bağlantı Bilgileri</h4>
       <ul>
         <li>Firma kodu ve firma adı</li>
         <li>Sunucu adresi</li>
@@ -85,7 +94,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         <li>Firmada açık olan modüller ve ekran görünürlük ayarları</li>
       </ul>
 
-      <h3>Ticari Veriler</h3>
+      <h4>Ticari Veriler</h4>
       <p>
         Aşağıdaki veriler işletmenin sunucusundan alınır ve ekranda gösterilir; uygulama bunları üretmez,
         değiştirmez ve başka bir yere göndermez. Hangi verilerin geleceği, firmada açık olan modüllere ve
@@ -102,7 +111,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         sunucu tarafından reddedilir.
       </p>
 
-      <h3>Teknik Veriler</h3>
+      <h4>Teknik Veriler</h4>
       <ul>
         <li>
           Uygulama kimliği ve uygulama sürümü. Her istekte <strong>yalnızca işletmenin kendi sunucusuna</strong>{" "}
@@ -119,14 +128,14 @@ export default function TurkishGumrahSahaPrivacyPage() {
         tanımlayıcılar toplanmaz.
       </p>
 
-      <h3>İstenmeyen İzinler</h3>
+      <h4>İstenmeyen İzinler</h4>
       <p>
         Uygulama; konum, kamera, mikrofon, rehber, takvim, fotoğraf, sağlık ve sensör verilerine erişim{" "}
         <strong>talep etmez</strong> ve bu verileri toplamaz. App Tracking Transparency izni istenmez; uygulama
         izleme (tracking) yapmaz.
       </p>
 
-      <h2>4. Cihazda Saklanan Veriler</h2>
+      <h3>4. Cihazda Saklanan Veriler</h3>
       <p>
         Uygulamanın kalıcı olarak sakladığı tek veri, oturumun ve firma bağlantısının sürmesi için gereken
         bilgilerdir. Bunlar iki ayrı kasada, cihazın <strong>Anahtar Zinciri&apos;nde</strong> tutulur:
@@ -153,7 +162,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         Uygulama kaldırıldığında Anahtar Zinciri kayıtları dahil cihazdaki tüm veriler silinir.
       </p>
 
-      <h2>5. Verilerin Kullanım Amaçları</h2>
+      <h3>5. Verilerin Kullanım Amaçları</h3>
       <ul>
         <li>Firma kurulumuna bağlanmak ve firmaya özgü yapılandırmayı (modüller, ekranlar, marka) uygulamak</li>
         <li>Kullanıcının kimliğini doğrulamak ve oturumu yönetmek</li>
@@ -167,7 +176,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         <strong>kullanılmaz</strong>.
       </p>
 
-      <h2>6. Ağ İletişimi ve Güvenlik</h2>
+      <h3>6. Ağ İletişimi ve Güvenlik</h3>
       <ul>
         <li>
           Tüm sunucu iletişimi <strong>HTTPS (TLS)</strong> üzerinden yapılır. Sunucu adresini{" "}
@@ -191,7 +200,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         </li>
       </ul>
 
-      <h2>7. Reklam, Analitik ve İzleme</h2>
+      <h3>7. Reklam, Analitik ve İzleme</h3>
       <p>
         Gümrah Saha&apos;da reklam gösterilmez; reklam ağı, sosyal medya takip SDK&apos;sı, kullanım analitiği ve
         çökme raporlama hizmeti <strong>kullanılmaz</strong>. Uygulama üçüncü taraf bir kütüphane içermediği için
@@ -203,7 +212,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
         kimliğidir.
       </p>
 
-      <h2>8. Üçüncü Taraflar</h2>
+      <h3>8. Üçüncü Taraflar</h3>
       <p>Uygulamanın veri paylaştığı üçüncü taraf yoktur. İlişkide olduğu taraflar şunlardır:</p>
       <ul>
         <li>
@@ -217,7 +226,7 @@ export default function TurkishGumrahSahaPrivacyPage() {
       </ul>
       <p>Veriler pazarlama amacıyla üçüncü taraflara satılmaz veya devredilmez.</p>
 
-      <h2>9. Veri Saklama Süresi</h2>
+      <h3>9. Veri Saklama Süresi</h3>
       <p>
         Cihazda saklanan oturum bilgileri, çıkış yaptığınızda silinir. Firma bağlantısı, firmayı değiştirene ya da
         uygulamayı kaldırana kadar cihazda kalır. Uygulama kaldırıldığında cihazdaki tüm yerel veriler (Anahtar
@@ -229,14 +238,14 @@ export default function TurkishGumrahSahaPrivacyPage() {
         belgelerin saklanmasına ilişkin mevzuat) tabidir.
       </p>
 
-      <h2>10. Hesap Oluşturma ve Kapatma</h2>
+      <h3>10. Hesap Oluşturma ve Kapatma</h3>
       <p>
         Uygulama üzerinden yeni hesap oluşturulamaz. Hesaplar, uygulamayı kullandığınız işletme tarafından
         tanımlanır. Hesabınızın kapatılmasını ya da erişiminizin durdurulmasını talep etmek için o işletmenin
         yetkilisine başvurmanız gerekir; geliştiricinin bu hesaplar üzerinde yetkisi ve erişimi yoktur.
       </p>
 
-      <h2>11. Kullanıcı Hakları</h2>
+      <h3>11. Kullanıcı Hakları</h3>
       <p>Kullanıcılar:</p>
       <ul>
         <li>Uygulamadan çıkış yaparak cihazda saklanan oturum bilgilerini silebilir.</li>
@@ -247,19 +256,19 @@ export default function TurkishGumrahSahaPrivacyPage() {
         </li>
       </ul>
 
-      <h2>12. Çocukların Gizliliği</h2>
+      <h3>12. Çocukların Gizliliği</h3>
       <p>
         Bu uygulama yalnızca kurumsal kullanıcılara, işletmelerin yetkilendirdiği çalışanlara yöneliktir. 18 yaş
         altı bireylerden bilerek veri toplanmaz.
       </p>
 
-      <h2>13. Politika Değişiklikleri</h2>
+      <h3>13. Politika Değişiklikleri</h3>
       <p>
         Bu Gizlilik Politikası, uygulamaya yeni modüller eklendikçe güncellenebilir. Güncellenmiş sürüm bu sayfada
         yayımlanır ve &ldquo;Yürürlük tarihi&rdquo; değiştirilir.
       </p>
 
-      <h2>14. İletişim</h2>
+      <h3>14. İletişim</h3>
       <p>
         <strong>Veri sorumlusu:</strong> Uygulamayı kullandığınız işletme. Hesabınızı açan yetkiliye ya da
         firmanızın sistem sorumlusuna başvurun.
