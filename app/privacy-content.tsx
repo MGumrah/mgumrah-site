@@ -122,14 +122,14 @@ const apps: Record<PrivacyApp, Record<Locale, PrivacyCopy>> = {
     tr: {
       name: "Tomar",
       intro:
-        "Tomar masaüstü PDF görüntüleyici ve düzenleyici (Windows) için geçerlidir; Microsoft Store’da “Tomar PDF” adıyla yayımlanır. Tomar hiçbir kişisel veri toplamaz; belgeleriniz yalnızca kendi cihazınızda işlenir.",
-      lastUpdated: "Yürürlük tarihi: 22 Temmuz 2026"
+        "Tomar PDF uygulamasının Windows, Mac, iPhone, iPad ve Android sürümleri için geçerlidir. Belgeleriniz cihazınızda işlenir; yalnızca iPhone, iPad ve Android’deki isteğe bağlı yapay zekayı kullanırsanız belgenin yazısı seçtiğiniz hizmete gönderilir.",
+      lastUpdated: "Yürürlük tarihi: 2 Ocak 2027"
     },
     en: {
       name: "Tomar",
       intro:
-        "Applies to the Tomar desktop PDF viewer and editor for Windows, published on the Microsoft Store as “Tomar PDF”. Tomar collects no personal data; your documents are processed only on your own device.",
-      lastUpdated: "Effective date: 22 July 2026"
+        "Applies to the Tomar PDF app on Windows, Mac, iPhone, iPad and Android. Your documents are processed on your device; document text is sent to the service you choose only if you use the optional AI feature on iPhone, iPad or Android.",
+      lastUpdated: "Effective date: 2 January 2027"
     }
   },
   gezegen: {
